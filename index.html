@@ -69,6 +69,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,25
   .nav-cta .btn{height:52px;padding:0 26px;font-size:18.5px}
 }
 @media(max-width:1060px){.nav-links{display:none}}
+/* 12-03 디자인 점검 — PC 메뉴 9개가 두 줄로 꺾이던 것: 한 줄 고정, 화면이 좁으면 간격·글자를 줄인다 */
+.nav-links a,.logo b,.logo span{white-space:nowrap}
+@media(min-width:1061px) and (max-width:1700px){.nav{gap:20px}.nav-links{gap:20px;font-size:15px}.logo b{font-size:25px}.logo span{font-size:13.5px}}
+@media(min-width:1061px) and (max-width:1360px){.nav-links{gap:14px;font-size:14px}.logo span{display:none}.nav-cta .btn{padding:0 16px;font-size:15px}}
 
 /* ───────── 히어로 : 왼쪽 말·오른쪽 가전 벽 ───────── */
 .hero{background:var(--stone);padding:clamp(40px,6vw,88px) 0 0;overflow:hidden}
