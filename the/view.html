@@ -197,6 +197,80 @@ section{scroll-margin-top:72px}
 .cm-ok{background:var(--navy);color:#fff}
 
 
+.ap-back{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.ap-back[hidden]{display:none}
+/* 셀프 가입 신청 — 3단계(상품 확인 → 내 정보 → 접수) (12-03 대표님 "여기도 만들어줘" · 보람 사이트 셀프 가입 신청과 같은 짜임) */
+/* 12-03 대표님 "셀프 가입신청이 돋보이게" — 버튼 줄 맨 위 한 줄 통째, 황동색 채움, 두 줄 글자 */
+.pbtns .btn-self{order:-1;flex:1 1 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:12px 16px;background:#9a6f33;color:#fff;border:0;border-radius:12px;box-shadow:0 6px 16px rgba(138,106,60,.28);cursor:pointer;font-family:inherit;line-height:1.25}
+.pbtns .btn-self b{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.pbtns .btn-self small{font-size:12.5px;font-weight:500;opacity:.92}
+.pbtns .btn-self:hover{background:#825c27}
+.sf-box{position:relative;background:#fff;border-radius:22px;width:100%;max-width:480px;max-height:calc(100dvh - 24px);overflow-y:auto;padding:24px 22px 22px;box-sizing:border-box;color:var(--ink);line-height:1.45}
+.sf-box *{box-sizing:border-box}
+.sf-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#f2f4f6;color:#4a4f57;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.sf-top{padding-right:52px}
+.sf-top h3{margin:0;padding:0;border:0;font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.3;color:var(--ink)}
+.sf-top p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.sf-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
+.sf-bar i{height:4px;border-radius:4px;background:#e9ebef}
+.sf-bar i.on{background:var(--navy)}
+.sf-step{display:flex;align-items:center;gap:8px;margin:10px 0 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.sf-step b{color:var(--navy);font-weight:800}
+.sf-step span{margin-left:auto;font-size:12.5px;font-weight:500;color:#9aa2ae}
+.sf-prod{display:grid;grid-template-columns:76px 1fr;gap:0 14px;align-items:center;padding:14px;border:1px solid #e9ebef;border-radius:16px;background:#fff}
+.sf-prod img{width:76px;height:76px;object-fit:contain;border-radius:10px;background:var(--bg)}
+.sf-pt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.sf-pt small{font-size:12px;color:#9aa2ae}
+.sf-pt b{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sf-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.sf-chips em{font-style:normal;font-size:12px;font-weight:600;color:#4a4f57;background:#f2f4f6;border-radius:6px;padding:3px 8px}
+.sf-fee{grid-column:1/-1;margin-top:12px;padding-top:10px;border-top:1px solid #f0f1f4}
+.sf-fee div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0;font-size:13.5px;color:var(--muted)}
+.sf-fee b{font-size:14.5px;font-weight:700;color:var(--ink)}
+.sf-fee div:first-child b{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.sf-cond{margin:12px 0 0;padding:11px 13px;background:#f8f9fb;border-radius:10px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.sf-how{list-style:none;margin:18px 0 20px;padding:0 2px;counter-reset:sf}
+.sf-how li{counter-increment:sf;position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 0 14px 36px;font-size:14.5px}
+.sf-how li:last-child{padding-bottom:0}
+.sf-how li::before{content:counter(sf);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid #d5d9df;color:#6b7078;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;z-index:1}
+.sf-how li::after{content:"";position:absolute;left:11.5px;top:23px;bottom:-1px;width:1.5px;background:#e3e6ea}
+.sf-how li:last-child::after{display:none}
+.sf-how li.now::before{border-color:var(--navy);background:var(--navy);color:#fff}
+.sf-how li.ok::before{content:"✓";border-color:#9fb4ba;background:#9fb4ba;color:#fff}
+.sf-how li b{font-weight:700;color:var(--ink)}
+.sf-how li span{font-size:13px;color:#8a8f98;text-align:right}
+.sf-how li.now span{color:var(--navy);font-weight:600}
+.sf-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+.sf-f{display:block;min-width:0}
+.sf-f.wide{grid-column:1/-1}
+.sf-f>span{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;font-weight:600;color:#4a4f57}
+.sf-f>span b{font-size:11px;font-weight:700;color:#b42318;background:#fef3f2;border-radius:4px;padding:1px 5px}
+.sf-f input,.sf-f select{display:block;width:100%;height:52px;margin:0;padding:0 14px;border:1px solid #d9dee4;border-radius:12px;background:#fff;color:var(--ink);font-size:16px;font-family:inherit;outline:0;-webkit-appearance:none;appearance:none}
+.sf-f select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a8f98' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px}
+.sf-f select.empty{color:#9aa2ae}
+.sf-f input::placeholder{color:#b3b9c2}
+.sf-f input:focus,.sf-f select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,36,63,.14)}
+.sf-agree{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--ink);cursor:pointer}
+.sf-agree input{width:22px;height:22px;flex:none;accent-color:var(--navy);margin:0}
+.sf-pol{font-size:12px;color:var(--muted);margin-top:6px}
+.sf-pol summary{cursor:pointer}
+.sf-msg{margin:8px 0 0;font-size:13px;color:#d92d20}
+.sf-msg:empty{display:none}
+.sf-go{width:100%;height:56px;margin:0;padding:0 16px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.sf-go:hover{background:var(--navy2)}
+.sf-go:disabled{opacity:.6}
+.sf-two{display:flex;gap:8px;margin-top:16px}
+.sf-two .sf-go{flex:1}
+.sf-back,.sf-kk{flex:0 0 96px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:16px;font-weight:700;font-family:inherit;line-height:1;text-decoration:none;cursor:pointer;padding:0}
+.sf-back{border:1px solid #d9dee4;background:#fff;color:var(--ink)}
+.sf-kk{flex-basis:116px;border:0;background:#fee500;color:#191919}
+.sf-note{margin:12px 0 0;text-align:center;font-size:12px;color:#8a8f98;line-height:1.6}
+.sf-done{text-align:center;padding:6px 0 18px}
+.sf-done i{font-style:normal;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--navy);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.sf-done b{display:block;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.4px}
+.sf-done p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+@media(max-width:560px){.ap-back.sf{align-items:flex-end;padding:0}.ap-back.sf .sf-box{max-width:none;max-height:calc(100dvh - 12px);border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}}
+@media(max-width:360px){.sf-form{grid-template-columns:1fr}}
 .crumb{padding:18px 20px 0;font-size:13px;color:var(--muted)}
 .crumb a:hover{color:var(--sand)}
 .pv{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:26px 0 10px;align-items:start}
@@ -333,6 +407,7 @@ if(!p){
   +'</ul>'
   +'<div class="pbtns">'
   +'<a class="btn btn-primary" href="#consult">이 가전으로 상담 신청</a>'
+  +'<button type="button" class="btn btn-self" id="goSelf"><b>셀프 가입 신청</b><small>전화 기다리지 않고 신청서 직접 작성 · 1분</small></button>'
   +'<a class="btn btn-line" href="index.html#catalog">다른 가전 보기</a>'
   +'</div>'
   +'<p style="font-size:12px;color:var(--muted);margin-top:14px">* 환급은 아래 세 가지 조건을 모두 충족할 때 적용됩니다. 실제 계약 조건은 계약서를 기준으로 합니다.</p>'
@@ -343,6 +418,110 @@ if(!p){
   }
   html+="\n<section id=\"refund\" style=\"padding-top:8px\">\n  <div class=\"wrap\">\n    <div class=\"refund\">\n      <h3>납입금 100% 환급 — 세 가지 조건</h3>\n      <p class=\"rlead\">환급은 아래 조건을 <b>모두</b> 충족할 때 적용됩니다. 하나라도 빠지면 환급 대상이 아닙니다.</p>\n      <div class=\"conds\">\n        <div class=\"cond-card\"><div class=\"n\">조건 1</div><b>행사·부가서비스 미사용</b><span>상조·여행 등 부가서비스를 사용하지 않아야 합니다.</span></div>\n        <div class=\"cond-card\"><div class=\"n\">조건 2</div><b>만기 188회 완납</b><span>정해진 188회 납입을 중단 없이 마쳐야 합니다.</span></div>\n        <div class=\"cond-card\"><div class=\"n\">조건 3</div><b>만기 익월 이후 해약 신청</b><span>만기가 지난 다음 달 이후 해약을 신청해야 합니다.</span></div>\n      </div>\n      <p class=\"allthree\">환급 범위는 렌탈 몫을 포함한 <em>납입금 전액</em>입니다. 가전 비용은 총 납입금 안에서 배분되는 몫이며 별도로 추가되지 않습니다.</p>\n    </div>\n  </div>\n</section>\n" + "\n<section class=\"notice\">\n  <div class=\"wrap\">\n    <div class=\"notice-inner\">\n      <h3>가입 전 꼭 확인하세요</h3>\n      <ul>\n        <li><b>선불식 할부거래 상품입니다.</b> 예·적금이나 금융투자 상품이 아니며, 원금 보장이나 이자 수익을 제공하지 않습니다.</li>\n        <li><b>지급 보증</b> — 상조공제조합을 통해 선수금의 50%가 보전됩니다. \"100% 안전\"이 아닌, 법정 보전 범위입니다.</li>\n        <li><b>가전 소유권</b> — 렌탈 60개월 동안 소유권은 렌탈사에 유보됩니다. 기간 중 임의 재판매는 불가하며, 납입 중단 시 채권추심 및 신용도에 영향을 줄 수 있습니다.</li>\n        <li><b>환급 조건</b> — 행사·부가서비스 미사용 + 만기 188회 완납 + 만기 익월 이후 해약 신청, 세 가지를 모두 충족해야 납입금 100% 환급이 적용됩니다.</li>\n        <li>제품 이미지·구성·색상은 실제와 다를 수 있으며, 재고 상황에 따라 변경될 수 있습니다. 정확한 계약 조건은 계약서를 기준으로 합니다.</li>\n      </ul>\n    </div>\n  </div>\n</section>\n" + "\n<section class=\"consult\" id=\"consult\">\n  <div class=\"wrap\">\n    <div class=\"consult-card\">\n      <div class=\"cs-left\">\n        <div class=\"cs-tag\">CONSULTATION</div>\n        <h2>상담 신청</h2>\n        <p>이름과 연락처만 남겨주시면, 어떤 가전이 맞을지 구좌·환급 조건까지 1:1로 안내해 드립니다.</p>\n        <div class=\"cs-alt\">\n          <a class=\"alt-btn alt-kakao\" href=\"http://pf.kakao.com/_xowzxhX/chat\" target=\"_blank\" rel=\"noopener\">\n            <svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.5-.8 2.9 0 .2.1.3.3.2.2 0 2.9-2 3.4-2.3.8.1 1.5.2 2.4.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z\"/></svg>\n            <span><b>카카오톡 상담</b><i>바로 상담하기</i></span>\n          </a>\n        </div>\n        <ol class=\"cs-steps\">\n          <li><b>1</b><div><strong>번호만 남기기</strong><span>이름은 안 쓰셔도 돼요. 30초면 끝나요.</span></div></li>\n          <li><b>2</b><div><strong>카톡·문자로 조건 안내</strong><span>가전·구좌·월 납입금·만기 환급 조건을 정리해 보내 드려요.</span></div></li>\n          <li><b>3</b><div><strong>마음에 드실 때만 가입</strong><span>상담만으로는 가입되지 않아요.</span></div></li>\n        </ol>\n        <div class=\"cs-hours\">상담 신청 24시간 자동 접수</div>\n      </div>\n      <form class=\"cs-form tg-consult\" id=\"consultForm\" novalidate>\n        <label>이름\n          <input type=\"text\" name=\"name\" autocomplete=\"name\" placeholder=\"성함을 입력해 주세요\" required>\n        </label>\n        <label>핸드폰번호\n          <input type=\"tel\" name=\"phone\" inputmode=\"numeric\" autocomplete=\"tel\" placeholder=\"010-0000-0000\" required>\n        </label>\n        <input type=\"hidden\" name=\"product\" id=\"cfProduct\">\n        <label class=\"cs-agree\"><input type=\"checkbox\" name=\"agree\"><span>개인정보 수집·이용에 동의합니다 (필수)</span></label>\n        <details class=\"cs-policy\" id=\"privacy\"><summary>동의 내용 보기</summary><div class=\"pv-block\"><b class=\"pv-h\">개인정보 수집·이용 (필수)</b><ul><li>수집 항목: 이름, 휴대폰번호 (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다)</li><li>이용 목적: 가전결합 상담 연락</li><li>보유 기간: 접수일로부터 90일 보관 후 파기</li><li>동의를 거부할 수 있으나, 거부하면 온라인 상담 신청이 제한됩니다.</li></ul></div><p class=\"pv-link\"><a href=\"privacy.html\">개인정보처리방침 전문 보기</a></p></details>\n        <button type=\"submit\">상담 신청하기</button>\n        <p class=\"cs-msg\" id=\"cfMsg\" role=\"status\"></p>\n      </form>\n    </div>\n  </div>\n</section>\n";
   app.innerHTML=html;
+
+  // 셀프 가입 신청 — 3단계(상품 확인 → 내 정보 → 접수) (12-03 대표님 "여기도 만들어줘")
+  // 신청서일 뿐 계약이 아니다 — 주민번호·카드번호·계좌번호는 받지 않고, 계약은 계약서를 보고 본인이 직접 한다.
+  (function(){
+    var sf=document.createElement("div"); sf.className="ap-back sf"; sf.hidden=true;
+    sf.setAttribute("role","dialog"); sf.setAttribute("aria-modal","true"); document.body.appendChild(sf);
+    function shut(){ sf.hidden=true; if(history.state&&history.state.sf) history.back(); }
+    sf.addEventListener("click",function(e){ if(e.target===sf||(e.target.closest&&e.target.closest(".sf-x,.sf-close"))) shut(); });
+    window.addEventListener("popstate",function(){ sf.hidden=true; });   // 뒤로 가기 = 창만 닫기
+    var NAMES=["상품 확인","내 정보","접수 완료"], keep={}, KEYS=["sfName","sfTel","sfBirth","sfSex","sfAddr","sfTime"];
+    function top(n){
+      return '<button type="button" class="sf-x" aria-label="닫기">×</button><div class="sf-top"><h3>셀프 가입 신청</h3><p>전화 기다리지 않고, 가입 신청서를 직접 씁니다</p></div>'
+        +'<div class="sf-bar">'+[1,2,3].map(function(k){return '<i class="'+(k<=n?"on":"")+'"></i>';}).join("")+'</div>'
+        +'<p class="sf-step"><b>'+n+'단계</b>'+NAMES[n-1]+'<span>'+n+' / 3</span></p>';
+    }
+    var won=function(n){return Number(n||0).toLocaleString("ko-KR");};
+    function prod(){
+      return '<div class="sf-prod">'+(mainImg?'<img src="'+mainImg+'" alt="">':'')+'<div class="sf-pt"><small>'+esc(p.model)+'</small><b>['+esc(p.brand)+'] '+esc(p.title)+'</b>'
+        +'<span class="sf-chips"><em>더리본상조</em><em>'+esc(p.gooja)+'</em></span></div>'
+        +'<div class="sf-fee"><div><span>월 납입금 (61-'+p.mangi+'회)</span><b>'+won(p.p2)+'원</b></div>'
+        +(p.same?'':'<div><span>1-60회 (초기·렌탈 포함)</span><b>'+won(p.p1)+'원 / 월</b></div>')
+        +'<div><span>납입 회차</span><b>'+p.mangi+'회 (만기)</b></div>'
+        +'<div><span>만기까지 총 납입금</span><b>'+esc(p.total)+'</b></div>'
+        +'<div><span>가전 렌탈</span><b>60개월 (소유권 유보)</b></div></div></div>';
+    }
+    function fld(label,html,wide,need){ return '<label class="sf-f'+(wide?" wide":"")+'"><span>'+label+(need?"<b>필수</b>":"")+'</span>'+html+'</label>'; }
+    function sel(id,opts){ return '<select id="'+id+'" class="empty"><option value="">선택</option>'+opts.map(function(o){return "<option>"+o+"</option>";}).join("")+'</select>'; }
+    function s1(){
+      sf.innerHTML='<div class="sf-box">'+top(1)+prod()
+        +'<p class="sf-cond">만기 '+p.mangi+'회 완납 · 행사·부가서비스 미사용 · 만기 익월 이후 해약, 세 가지를 모두 충족하면 납입금 100% 환급됩니다. 실제 조건은 계약서 기준입니다.</p>'
+        +'<ol class="sf-how"><li class="now"><b>신청서 작성</b><span>지금 여기서 · 1분</span></li>'
+        +'<li><b>담당자 확인</b><span>확인 후 카톡·문자로 안내</span></li>'
+        +'<li><b>계약서 확인 · 계약</b><span>내용을 보고 직접 결정</span></li></ol>'
+        +'<button type="button" class="sf-go" id="sfNext">다음</button>'
+        +'<p class="sf-note">신청서 작성만으로 가입되지 않습니다. 가전·구좌·조건은 계약서를 보고 결정하세요.</p></div>';
+      document.getElementById("sfNext").onclick=s2;
+    }
+    function s2(){   // 12-03 대표님: 필수 6가지 — 이름·폰번호·생년월일·성별·주소·가입 전화 받는 시간
+      sf.innerHTML='<div class="sf-box">'+top(2)+'<div class="sf-form">'
+        +fld("이름",'<input id="sfName" type="text" autocomplete="name" maxlength="20" placeholder="홍길동">',false,true)
+        +fld("휴대폰 번호",'<input id="sfTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">',false,true)
+        +fld("생년월일",'<input id="sfBirth" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="예) 19850315">',false,true)
+        +fld("성별",sel("sfSex",["남성","여성"]),false,true)
+        +fld("가전 설치 주소",'<input id="sfAddr" type="text" autocomplete="street-address" maxlength="80" placeholder="예) 대전 서구 둔산로 100, 101동 1001호">',true,true)
+        +fld("가입 전화 받는 시간",sel("sfTime",["오전 (9~12시)","오후 (12~18시)","저녁 (18시 이후)","아무 때나"]),true,true)+'</div>'
+        +'<p class="sf-cond">주민번호·카드번호·계좌번호는 받지 않습니다. 계약할 때 본인이 직접 진행합니다.</p>'
+        +'<label class="sf-agree"><input type="checkbox" id="sfOk"><span>개인정보 수집·이용에 동의합니다 (필수)</span></label>'
+        +'<details class="sf-pol"><summary>동의 내용 보기</summary>'+"<div class=\"pv-block\"><b class=\"pv-h\">개인정보 수집·이용 (필수)</b><ul><li>수집 항목(필수): 이름, 휴대폰번호, 생년월일, 성별, 설치 주소, 상담 희망 시간 (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다)</li><li>이용 목적: 가전결합 가입 신청 확인과 상담 연락</li><li>보유 기간: 접수일로부터 90일 보관 후 파기</li><li>동의를 거부할 수 있으나, 거부하면 온라인 신청이 제한됩니다.</li></ul></div><p class=\"pv-link\"><a href=\"privacy.html\">개인정보처리방침 전문 보기</a></p>"+'</details>'
+        +'<p class="sf-msg" id="sfMsg" role="status"></p>'
+        +'<div class="sf-two"><button type="button" class="sf-back" id="sfBack">이전</button><button type="button" class="sf-go" id="sfSend">신청하기</button></div></div>';
+      [].forEach.call(sf.querySelectorAll("select"),function(x){ x.onchange=function(){ x.classList.toggle("empty",!x.value); }; });
+      KEYS.forEach(function(k){ var x=document.getElementById(k); if(keep[k]){ x.value=keep[k]; x.classList.remove("empty"); } });
+      var bEl=document.getElementById("sfBirth");
+      bEl.oninput=function(){ var d=bEl.value.replace(/[^0-9]/g,"").slice(0,8); bEl.value=d.length<5?d:d.length<7?d.slice(0,4)+"."+d.slice(4):d.slice(0,4)+"."+d.slice(4,6)+"."+d.slice(6); };
+      document.getElementById("sfBack").onclick=function(){ grab(); s1(); };
+      document.getElementById("sfSend").onclick=send;
+    }
+    function grab(){ KEYS.forEach(function(k){ keep[k]=document.getElementById(k).value.trim(); }); }
+    function send(){
+      grab();
+      var msg=document.getElementById("sfMsg"), btn=document.getElementById("sfSend"), d=keep.sfTel.replace(/[^0-9]/g,"");
+      var b=keep.sfBirth.replace(/[^0-9]/g,""), y=+b.slice(0,4), m=+b.slice(4,6), dd=+b.slice(6,8), now=new Date().getFullYear();
+      function bad(id,t){ msg.textContent=t; document.getElementById(id).focus(); }
+      if(!keep.sfName) return bad("sfName","이름을 적어 주세요.");
+      if(d.length<10||d.length>11) return bad("sfTel","휴대폰 번호를 정확히 입력해 주세요.");
+      if(b.length!==8||y<now-100||y>now-14||m<1||m>12||dd<1||dd>31) return bad("sfBirth","생년월일 8자리를 적어 주세요. 예) 19850315");
+      if(!keep.sfSex) return bad("sfSex","성별을 골라 주세요.");
+      if(keep.sfAddr.length<5) return bad("sfAddr","가전 설치 주소를 적어 주세요.");
+      if(!keep.sfTime) return bad("sfTime","가입 전화 받기 좋은 시간을 골라 주세요.");
+      if(!document.getElementById("sfOk").checked){ msg.textContent="개인정보 수집·이용에 동의해 주세요."; return; }
+      var cfg=(window.TG||{});
+      if(!cfg.relay){ msg.textContent="접수 설정 오류입니다. 카톡으로 문의해 주세요."; return; }
+      var text="\u{1F514} [더리본상조] 상담 신청\n\n이름: "+keep.sfName+"\n연락처: "+keep.sfTel
+        +"\n구분: 셀프 가입 신청서"
+        +"\n통화 희망: "+keep.sfTime
+        +"\n생년월일: "+keep.sfBirth
+        +"\n성별: "+keep.sfSex
+        +"\n주소: "+keep.sfAddr
+        +"\n상품명: ["+p.brand+"] "+p.title
+        +"\n모델명: "+p.model
+        +"\n구좌: "+p.gooja+" · 61회부터 월 "+won(p.p2)+"원"+(p.same?"":(" (1-60회 월 "+won(p.p1)+"원)"))
+        +"\n신청 위치: 상품 화면 셀프 가입 신청"
+        +"\n유입: "+(window.srcLabel?srcLabel():"")
+        +"\n페이지: "+location.href
+        +"\n개인정보 동의: 예"
+        +"\n시각: "+new Date().toLocaleString("ko-KR");
+      btn.disabled=true; msg.textContent="";
+      fetch(cfg.relay,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type:"lead",text:text})})
+        .then(function(r){return r.json();}).then(function(r){
+          if(!r||!r.ok) throw 0;
+          if(window.fbq) window.fbq("track","Lead");
+          sf.innerHTML='<div class="sf-box">'+top(3)+'<div class="sf-done"><i>✓</i><b>가입 신청서가 접수되었습니다</b>'
+            +'<p>확인 후 남겨 주신 번호로 카톡·문자로 먼저 안내드리겠습니다.</p></div>'+prod()
+            +'<ol class="sf-how"><li class="ok"><b>신청서 작성</b><span>완료</span></li>'
+            +'<li class="now"><b>담당자 확인</b><span>확인 후 안내드려요</span></li>'
+            +'<li><b>계약서 확인 · 계약</b><span>내용을 보고 직접 결정</span></li></ol>'
+            +'<div class="sf-two"><a class="sf-kk" href="http://pf.kakao.com/_xowzxhX/chat" target="_blank" rel="noopener">카톡 문의</a>'
+            +'<button type="button" class="sf-go sf-close">확인</button></div>'
+            +'<p class="sf-note">신청서 접수만으로 가입되지 않습니다.</p></div>';
+        }).catch(function(){ btn.disabled=false; msg.textContent="전송에 실패했습니다. 카톡이나 전화 010-2165-7015 로 연락 주세요."; });
+    }
+    var gs=document.getElementById("goSelf");
+    if(gs) gs.onclick=function(){ keep={}; s1(); sf.hidden=false; try{ history.pushState({sf:1},""); }catch(e){} };
+  })();
 
   var tb=document.getElementById("thumbs");
   if(tb){ tb.addEventListener("click",function(e){
