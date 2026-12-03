@@ -406,6 +406,10 @@ footer a{text-decoration:none}
   var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
   var P=[], sel=[], fG="", fC="", fQ="", sortLow=false, shown=0, STEP=20, calcG="2구좌", lead=null;
   var IMG=function(p){return "../"+p.thumb};
+  var FEATURE={ // 첫 화면 구좌 줄 — 대표님 선택 (12-04, choose.html)
+    "1구좌":["138079","149710","115129","150384","150389","105999","115144"],
+    "2구좌":["138034","uPVAZ00311_01_0001","148245","uPTVZ01222_01_0001","uPTVZ01357_01_0001","121856","134711","109909","107304","151424","139432","140046","107124"],
+    "3구좌":["uPTVZ01355_01_0001","149738","uPMPZ00073_01_0001","149716","144348","148180"]};
   var MON={"1구좌":29900,"2구좌":59800,"3구좌":89700}, TOT={"1구좌":"598만 원","2구좌":"1,196만 원","3구좌":"1,794만 원"};
   function isSel(p){return sel.indexOf(p)>=0}
   function toast(t){var x=$("toast");x.textContent=t;x.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){x.classList.remove("on")},1700)}
@@ -473,11 +477,13 @@ footer a{text-decoration:none}
     $("rP").innerHTML="200회 다 내면 총 <b>"+TOT[g]+"</b>,<br>세 조건을 채우면 만기에 이 돈을 <b>100% 돌려받아요</b>";
     if(!P.length) return;
     var L=P.filter(function(p){return p.gooja===g});
-    L=L.filter(function(p){return p.best}).concat(L.filter(function(p){return !p.best}));
-    if(lead&&lead.gooja===g) L=[lead].concat(L.filter(function(p){return p!==lead}));
+    // 12-04 대표님이 choose.html에서 직접 고른 가전·순서. 상품이 빠지면 그 칸만 건너뛰고, 다 빠지면 예전 방식(추천 먼저 12개)
+    var F=(FEATURE[g]||[]).map(function(id){return L.filter(function(p){return p.id===id})[0]}).filter(Boolean);
+    if(!F.length){F=L.filter(function(p){return p.best}).concat(L.filter(function(p){return !p.best})).slice(0,12)}
+    if(lead&&lead.gooja===g) F=[lead].concat(F.filter(function(p){return p!==lead}));
     $("fitsT").textContent=g+" 가전 "+L.length+"종";
     var s=$("strip"); s.innerHTML=""; s.scrollLeft=0;
-    L.slice(0,12).forEach(function(p){
+    F.forEach(function(p){
       var b=document.createElement("button");b.type="button";b.dataset.pid=p.id;
       b.innerHTML='<span class="ph"><img loading="lazy" alt="" src="'+esc(IMG(p))+'"><i>+ 담기</i></span><span class="n">'+esc(p.title)+'</span>';
       b.setAttribute("aria-label",p.full+" 담기·빼기");
