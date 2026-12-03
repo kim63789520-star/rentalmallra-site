@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가전 고르기 | 보람상조피플 가전결합 멤버십</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="보람상조피플 가전결합 멤버십 가전을 구좌별로 보고 2개까지 담아 상담 신청하세요. 월 납입금·200회·만기 환급 조건을 먼저 안내합니다.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<!-- 가전 고르기 랜딩 (12-03 대표님 「베낀 티 내지 않게 우리 쪽에 랜딩」) — 메인 v2 쇼룸 색·승인 문구 그대로, 상품은 메인 index.html의 PRODUCTS를 그때그때 읽는다(매일 업데이트 자동 반영) -->
+<style>
+:root{--navy:#193c49;--navy-d:#122d37;--brass:#9a7b4f;--stone:#f4f2ee;--ink:#1d1d1b;--sub:#66625c;--faint:#9a958d;--line:#e4e0d8;--kakao:#FEE500;--ok:#1f6b4f;--err:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;line-height:1.6;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.w{max-width:520px;margin:0 auto;padding-bottom:110px}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.serif{font-family:"MaruBuri",serif}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.top b{font-size:15px;font-weight:700;color:var(--navy)}
+.top a{font-size:13px;font-weight:700;text-decoration:none;background:var(--kakao);border-radius:8px;padding:7px 12px}
+
+.hero{padding:34px 20px 8px}
+.hero h1{font-family:"MaruBuri",serif;font-size:30px;line-height:1.35;font-weight:700;color:var(--navy);letter-spacing:-.02em}
+.hero p{margin-top:12px;color:var(--sub);font-size:15.5px}
+.price{margin:24px 20px 0;border-top:2px solid var(--navy)}
+.price div{display:grid;grid-template-columns:72px 1fr auto;align-items:baseline;gap:10px;padding:13px 2px;border-bottom:1px solid var(--line)}
+#pick,#apply,#cond{scroll-margin-top:64px}
+.price dt{font-weight:700;font-size:15px}
+.price dd{color:var(--faint);font-size:13px}
+.price dd.m{font-family:"MaruBuri",serif;color:var(--brass);font-size:21px;font-weight:700;text-align:right;white-space:nowrap}
+.price dd.m small{font-size:13px;font-family:Pretendard,sans-serif;font-weight:600;margin-left:2px}
+.note{margin:12px 20px 0;font-size:13.5px;color:var(--sub)}
+.note a{color:var(--navy);font-weight:700}
+
+.sec{padding:40px 20px 0}
+.sec h2{font-family:"MaruBuri",serif;font-size:22px;line-height:1.4;color:var(--navy);font-weight:700}
+.sec .lead{margin-top:6px;color:var(--sub);font-size:14.5px}
+
+.seg{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border:1px solid var(--navy);border-radius:10px;overflow:hidden}
+.seg button{background:#fff;border:0;border-left:1px solid var(--navy);padding:10px 0;font-size:14px;font-weight:600;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--stone);border:1px solid transparent;border-radius:999px;padding:7px 13px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:#fff;border-color:var(--navy);color:var(--navy);font-weight:700}
+.count{margin-top:12px;font-size:13px;color:var(--faint)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 0 12px;cursor:pointer;overflow:hidden}
+.card .ph{aspect-ratio:1/1;background:var(--stone);display:flex;align-items:center;justify-content:center}
+.card .ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.card .br{margin:10px 12px 0;font-size:12px;color:var(--faint)}
+.card .t{margin:2px 12px 0;font-size:14px;line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
+.card .p{margin:8px 12px 0;font-size:13px;color:var(--sub)}
+.card .p b{color:var(--brass);font-size:15px}
+.card .ck{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid var(--line2,#cfcbc3);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:transparent}
+.card[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.card[aria-pressed=true] .ck{background:var(--navy);border-color:var(--navy);color:#fff}
+.more{display:block;width:100%;margin-top:14px;padding:13px;background:#fff;border:1px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer}
+
+.apply{margin:44px 20px 0;padding:26px 20px;background:var(--stone);border-radius:16px}
+.apply h2{font-family:"MaruBuri",serif;font-size:22px;color:var(--navy);line-height:1.4}
+.apply .lead{margin-top:6px;color:var(--sub);font-size:14px}
+.picked{margin-top:16px;display:grid;gap:8px}
+.pk{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:8px 10px}
+.pk img{width:44px;height:44px;object-fit:contain;mix-blend-mode:multiply;background:var(--stone);border-radius:6px}
+.pk span{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.pk small{display:block;color:var(--sub)}
+.pk button{background:none;border:0;color:var(--faint);font-size:13px;cursor:pointer;padding:6px}
+.pk.none{color:var(--sub);font-size:13.5px;justify-content:center;padding:12px}
+label.f{display:block;margin-top:14px;font-size:13.5px;font-weight:600}
+label.f input{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+.agree{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13.5px;line-height:1.5}
+.agree input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.agree details{margin-top:4px;color:var(--sub);font-size:12.5px}
+.agree summary{cursor:pointer;text-decoration:underline}
+.sum{margin-top:12px;padding:12px 14px;background:#fff;border-radius:10px;font-size:13px;color:var(--sub)}
+.sum b{color:var(--ink)}
+.go{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:16.5px;font-weight:700;cursor:pointer}
+.go:disabled{opacity:.5}
+.msg{margin-top:10px;font-size:13.5px;min-height:1em}
+.msg.err{color:var(--err)}
+.done{display:none;text-align:center}
+.done h2{margin-top:4px}
+.done .when{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.done .when button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13.5px;cursor:pointer}
+.done .when button[aria-pressed=true]{border-color:var(--navy);color:var(--navy);font-weight:700}
+.btn-k{display:block;margin-top:18px;padding:14px;border-radius:12px;background:var(--kakao);font-weight:700;text-decoration:none}
+.btn-t{display:block;margin-top:8px;padding:13px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;text-decoration:none}
+
+.cond{margin-top:16px;border-top:2px solid var(--navy)}
+.cond li{list-style:none;padding:14px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.cond li b{display:block;font-size:15px;margin-bottom:2px}
+.cond li span{color:var(--sub)}
+.faq{margin-top:12px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 2px}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--faint);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin-top:8px;color:var(--sub);font-size:14px}
+
+footer{margin-top:48px;padding:24px 20px;background:var(--stone);font-size:12px;color:var(--sub);line-height:1.7}
+footer a{text-decoration:none}
+
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.tray .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.tray .th{display:flex;gap:6px}
+.tray .th i{width:40px;height:40px;border-radius:8px;background:var(--stone) center/contain no-repeat;border:1px dashed #cfcbc3}
+.tray .th i.on{border:1px solid var(--line)}
+.tray .tx{flex:1;min-width:0;font-size:12.5px;color:var(--sub);line-height:1.35}
+.tray .tx b{display:block;color:var(--ink);font-size:13.5px}
+.tray a{flex:none;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 16px;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13.5px;padding:9px 14px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.on{opacity:.92}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top"><b>보람상조피플</b><a href="http://pf.kakao.com/_xowzxhX/chat">카톡 상담</a></header>
+
+  <section class="hero">
+    <h1>가전부터 고르고,<br>상담은 그다음에.</h1>
+    <p>보람상조피플 가전결합 멤버십으로 받을 수 있는 가전을 구좌별로 모두 정리했어요. 마음에 드는 가전을 2개까지 담아 두시면, 두 가지를 견줘서 안내해 드려요.</p>
+  </section>
+
+  <dl class="price" aria-label="구좌별 월 납입금">
+    <div><dt>1구좌</dt><dd>200회 · 총 598만원</dd><dd class="m">29,900<small>원/월</small></dd></div>
+    <div><dt>2구좌</dt><dd>200회 · 총 1,196만원</dd><dd class="m">59,800<small>원/월</small></dd></div>
+    <div><dt>3구좌</dt><dd>200회 · 총 1,794만원</dd><dd class="m">89,700<small>원/월</small></dd></div>
+  </dl>
+  <p class="note">가전을 그냥 드리는 상품이 아니에요. 매달 납입하고, 세 가지 조건을 모두 채우면 만기에 낸 돈을 100% 돌려받아요. <a href="#cond">조건 먼저 보기</a></p>
+
+  <section class="sec" id="pick">
+    <h2>어떤 가전이 필요하세요?</h2>
+    <p class="lead">눌러서 담으세요. 2개까지 담을 수 있어요.</p>
+    <div class="seg" role="group" aria-label="구좌로 거르기">
+      <button type="button" data-g="" aria-pressed="true">전체</button>
+      <button type="button" data-g="1구좌" aria-pressed="false">1구좌</button>
+      <button type="button" data-g="2구좌" aria-pressed="false">2구좌</button>
+      <button type="button" data-g="3구좌" aria-pressed="false">3구좌</button>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="종류로 거르기"></div>
+    <p class="count" id="count">가전 목록을 불러오고 있어요...</p>
+    <div class="grid" id="grid"></div>
+    <button type="button" class="more" id="more" hidden>더 보기</button>
+    <p class="note" style="margin:12px 0 0">※ 제품 이미지·구성·색상은 실제와 다를 수 있으며, 재고에 따라 바뀔 수 있어요. 정확한 모델은 상담 때 안내해 드려요.</p>
+  </section>
+
+  <section class="apply" id="apply">
+    <div id="formBox">
+      <h2>이름과 번호만 남겨 주세요</h2>
+      <p class="lead">담으신 가전으로 월 납입금과 조건을 먼저 정리해서 연락드려요.</p>
+      <div class="picked" id="picked"></div>
+      <form id="f" novalidate>
+        <label class="f">이름<input name="name" autocomplete="name" placeholder="홍길동" maxlength="20"></label>
+        <label class="f">휴대폰 번호<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"></label>
+        <label class="agree"><input type="checkbox" name="agree"><span>[필수] 개인정보 수집·이용에 동의합니다
+          <details><summary>내용 보기</summary>수집 항목: 이름·휴대폰번호(필수), 상담 희망 시간(선택) (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다) · 이용 목적: 가전결합 멤버십 상담 연락 · 보유 기간: 접수일로부터 90일 보관 후 파기 · 동의를 거부할 수 있으나, 거부하면 온라인 상담 신청이 제한됩니다. <a href="../privacy.html">개인정보처리방침</a></details></span></label>
+        <label class="agree"><input type="checkbox" name="understand"><span>[필수] 가전을 그냥 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이라는 걸 알고 신청해요</span></label>
+        <p class="sum">상담 신청만으로는 <b>가입되지 않아요.</b> 조건과 중도 해약 비용을 들으시고, 계약서를 보고 직접 정하시면 됩니다.</p>
+        <button class="go" type="submit">상담 신청하기</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+    <div class="done" id="done">
+      <h2>접수됐어요</h2>
+      <p class="lead">확인하는 대로 연락드릴게요. 통화하기 편한 때를 골라 주시면 그때 맞춰 드려요.</p>
+      <div class="when" id="when">
+        <button type="button" aria-pressed="false">언제든 괜찮아요</button>
+        <button type="button" aria-pressed="false">오전 9~12시</button>
+        <button type="button" aria-pressed="false">점심 12~14시</button>
+        <button type="button" aria-pressed="false">오후 14~18시</button>
+        <button type="button" aria-pressed="false">카톡이 편해요</button>
+      </div>
+      <a class="btn-k" href="http://pf.kakao.com/_xowzxhX/chat">카톡으로 바로 물어보기</a>
+      <a class="btn-t" href="tel:01021657015">전화 010-2165-7015</a>
+    </div>
+  </section>
+
+  <section class="sec" id="cond">
+    <h2>가입 전에 꼭 확인하세요</h2>
+    <ul class="cond">
+      <li><b>만기 100% 환급은 세 조건을 모두 채울 때만</b><span>① 행사·부가서비스 미사용 ② 만기 200회 완납 ③ 만기 익월 이후 해약 신청. 하나라도 빠지면 환급 대상이 아니에요.</span></li>
+      <li><b>처음 60개월은 해지하기 어려워요</b><span>60개월 의무납입기간 안에 해지하면 남은 렌탈료를 한 번에 내야 해요. 이 기간엔 가전 소유권이 렌탈사에 있어요.</span></li>
+      <li><b>렌탈료가 따로 더 나가지 않아요</b><span>60개월 동안 출금이 상조 납입금·렌탈료 두 건으로 나뉘지만, 합계가 구좌별 월 납입금과 같아요.</span></li>
+      <li><b>만 25세 이상 ~ 만 70세 미만</b><span>신용등급 1~7등급 기준이며, 신용 심사 결과에 따라 가입이 어려울 수 있어요.</span></li>
+      <li><b>예·적금이 아니에요</b><span>선불식 할부거래 상품으로, 원금 보장이나 이자는 없어요. 선수금의 50%는 한국상조공제조합을 통해 보전돼요.</span></li>
+    </ul>
+    <div class="faq">
+      <details><summary>가전은 언제 받나요?</summary><p>상담과 계약이 끝나면 배송·설치가 진행돼요. 제품마다 일정이 달라, 정확한 시점은 상담 때 알려 드려요.</p></details>
+      <details><summary>2개를 담으면 어떻게 되나요?</summary><p>담으신 두 가전의 구좌와 월 납입금을 견줘서 안내해 드려요. 상담 때 하나로 정하셔도 되고, 아직 못 정하셨으면 담지 않고 신청하셔도 돼요.</p></details>
+      <details><summary>이미 보람상조 회원인데 상담받을 수 있나요?</summary><p>이 페이지는 신규 가입 상담 전용이에요. 가입하신 분의 납입·해약·행사 문의는 보람상조 고객센터(1588-7979)로 연락해 주세요.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    김다혜 매니저 · 전화 010-2165-7015 · E-MAIL kim637895@naver.com<br>
+    <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a> · 개인정보보호책임자 김다혜<br>
+    상조 서비스 계약(보람상조피플(주))과 가전 렌탈(할부) 계약이 따로 체결되며, 정확한 조건은 각 계약서를 기준으로 해요.<br>
+    Copyright © 김다혜 매니저 All rights reserved.
+  </footer>
+</div>
+
+<div class="tray" aria-label="담은 가전">
+  <div class="in">
+    <div class="th" id="trayTh"><i></i><i></i></div>
+    <div class="tx" id="trayTx"><b>담은 가전 0/2</b>안 정하셨어도 신청할 수 있어요</div>
+    <a href="#apply" id="trayGo">상담 신청</a>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../config.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var won=function(n){return n.toLocaleString("ko-KR")};
+  var P=[], sel=[], fG="", fC="", shown=0, STEP=24;
+  var IMG=function(p){return "../"+p.thumb};
+
+  function toast(t){var x=$("toast");x.textContent=t;x.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){x.classList.remove("on")},1600)}
+
+  function list(){return P.filter(function(p){return (!fG||p.gooja===fG)&&(!fC||p.cat===fC)})}
+  function card(p){
+    var b=document.createElement("button");b.type="button";b.className="card";b.dataset.id=p.id;
+    b.setAttribute("aria-pressed",sel.indexOf(p)>=0?"true":"false");
+    b.innerHTML='<span class="ph"><img loading="lazy" alt=""></span><span class="ck" aria-hidden="true">✓</span><span class="br"></span><span class="t"></span><span class="p">'+p.gooja+' · 월 <b>'+won(p.monthly)+'</b>원</span>';
+    b.querySelector("img").src=IMG(p);b.querySelector(".br").textContent=p.brand;b.querySelector(".t").textContent=p.title;
+    b.setAttribute("aria-label",p.full+", "+p.gooja+", 월 "+won(p.monthly)+"원");
+    b.addEventListener("click",function(){toggle(p)});
+    return b;
+  }
+  function render(reset){
+    var L=list(), g=$("grid");
+    if(reset){g.innerHTML="";shown=0}
+    L.slice(shown,shown+STEP).forEach(function(p){g.appendChild(card(p))});
+    shown=Math.min(L.length,shown+STEP);
+    $("count").textContent="가전 "+L.length+"가지"+(fG?" · "+fG:"")+(fC?" · "+fC:"");
+    $("more").hidden=shown>=L.length;
+  }
+  function toggle(p){
+    var i=sel.indexOf(p);
+    if(i>=0) sel.splice(i,1);
+    else{ if(sel.length>=2){toast("2개까지 담을 수 있어요. 하나를 빼고 담아 주세요.");return} sel.push(p); }
+    document.querySelectorAll('.card[data-id="'+p.id.replace(/"/g,"")+'"]').forEach(function(c){c.setAttribute("aria-pressed",sel.indexOf(p)>=0?"true":"false")});
+    sync(); if(i<0) toast("담았어요 ("+sel.length+"/2)");
+  }
+  function sync(){
+    var th=$("trayTh").children;
+    for(var k=0;k<2;k++){var p=sel[k];th[k].className=p?"on":"";th[k].style.backgroundImage=p?'url("'+IMG(p)+'")':""}
+    $("trayTx").innerHTML=sel.length?"<b>담은 가전 "+sel.length+"/2</b>"+sel.map(function(p){return p.gooja}).join(" · "):"<b>담은 가전 0/2</b>안 정하셨어도 신청할 수 있어요";
+    var box=$("picked");box.innerHTML="";
+    if(!sel.length){var n=document.createElement("div");n.className="pk none";n.textContent="담은 가전이 없어요 — 상담하면서 추천받으셔도 돼요";box.appendChild(n)}
+    sel.forEach(function(p){
+      var d=document.createElement("div");d.className="pk";
+      d.innerHTML='<img alt=""><span></span><button type="button">빼기</button>';
+      d.querySelector("img").src=IMG(p);
+      d.querySelector("span").innerHTML="";d.querySelector("span").appendChild(document.createTextNode(p.full));
+      var s=document.createElement("small");s.textContent=p.gooja+" · 월 "+won(p.monthly)+"원 · 200회";d.querySelector("span").appendChild(s);
+      d.querySelector("button").addEventListener("click",function(){toggle(p)});
+      box.appendChild(d);
+    });
+  }
+
+  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){
+    document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});fG=b.dataset.g;render(true)})});
+  $("more").addEventListener("click",function(){render(false)});
+
+  // 상품 = 메인 index.html의 PRODUCTS (매일 상품 업데이트가 그대로 반영되게)
+  fetch("../",{cache:"no-cache"}).then(function(r){return r.text()}).then(function(h){
+    var m=h.match(/const PRODUCTS = (\[[\s\S]*?\]);/); P=m?JSON.parse(m[1]):[];
+    if(!P.length) throw 0;
+    var cats=[];P.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+    var c=$("cats");
+    [""].concat(cats).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=k||"모든 종류";b.setAttribute("aria-pressed",k===fC?"true":"false");
+      b.addEventListener("click",function(){c.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});fC=k;render(true)});c.appendChild(b)});
+    render(true);
+    var m2=location.search.match(/[?&]pick=([^&#]+)/), first=m2&&P.filter(function(p){return p.id===decodeURIComponent(m2[1])})[0];
+    if(first) toggle(first);
+    sync();
+  }).catch(function(){$("count").innerHTML='가전 목록을 못 불러왔어요. <a href="../">전체 가전 보기</a>';sync()});
+
+  // 유입
+  function src(){try{var s=sessionStorage.getItem("src");if(s)return s}catch(e){}
+    var q=new URLSearchParams(location.search);return [q.get("utm_source"),q.get("utm_medium"),q.get("utm_content")].filter(Boolean).join(" / ")||"직접"}
+  (function(){try{if(!sessionStorage.getItem("src"))sessionStorage.setItem("src",src())}catch(e){}})();
+
+  var f=$("f"), lastName="", lastPhone="";
+  function say(t,c){var x=$("msg");x.textContent=t;x.className="msg "+(c||"")}
+  function send(text){var cfg=window.TG||{};if(!cfg.relay)return Promise.reject();
+    return fetch(cfg.relay,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type:"lead",text:text})}).then(function(r){return r.json()})}
+  f.elements.phone.addEventListener("input",function(){var d=f.elements.phone.value.replace(/[^0-9]/g,"").slice(0,11);f.elements.phone.value=d.length>7?d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4):d.length>3?d.slice(0,3)+"-"+d.slice(3):d});
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var name=f.elements.name.value.trim(), phone=f.elements.phone.value.replace(/[^0-9]/g,"");
+    if(!name){f.elements.name.focus();return say("이름을 적어 주세요.","err")}
+    if(!/^01[0-9]{8,9}$/.test(phone)){f.elements.phone.focus();return say("휴대폰 번호 10~11자리를 적어 주세요.","err")}
+    if(!f.elements.agree.checked) return say("개인정보 수집·이용에 동의해야 신청할 수 있어요.","err");
+    if(!f.elements.understand.checked) return say("월 납입 상품이라는 안내에 체크해 주세요.","err");
+    var items=sel.length?sel.map(function(p,i){return (i+1)+") "+p.full+" — "+p.gooja+" 월 "+won(p.monthly)+"원"}).join("\n"):"아직 못 정함(상담하며 추천)";
+    var text="\u{1F514} [보람상조피플] 상담 신청 (가전 고르기)\n\n이름: "+name+"\n연락처: "+phone+"\n관심상품:\n"+items
+      +"\n월 납입 상품 안내 확인: 예\n신청 위치: 가전 고르기 /pick/\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+new Date().toLocaleString("ko-KR");
+    var btn=f.querySelector(".go");btn.disabled=true;say("접수하고 있어요...");
+    send(text).then(function(d){
+      if(d&&d.ok){lastName=name;lastPhone=phone;$("formBox").style.display="none";$("done").style.display="block";$("apply").scrollIntoView()}
+      else{say("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.","err");btn.disabled=false}
+    }).catch(function(){say("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.","err");btn.disabled=false});
+  });
+  // 접수 뒤 통화 시간 (선택) — 한 번만 덧붙여 보낸다
+  document.querySelectorAll("#when button").forEach(function(b){b.addEventListener("click",function(){
+    if($("when").dataset.sent) return; $("when").dataset.sent="1";
+    document.querySelectorAll("#when button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    send("\u{1F552} [보람상조피플] 통화 시간 추가 (가전 고르기)\n\n이름: "+lastName+"\n연락처: "+lastPhone+"\n통화 편한 때: "+b.textContent+"\n시각: "+new Date().toLocaleString("ko-KR")).catch(function(){});
+    toast("알려 주셔서 고마워요");
+  })});
+})();
+</script>
+<script>
+(function(){
+  var u=window.VISITLOG; if(!u) return;
+  var ref=document.referrer||"";
+  try{ if(ref && new URL(ref).host===location.host) return; }catch(e){}
+  var q=location.search, ad=/NaPm=|n_media=|n_query=|n_keyword=/.test(q)||/adcr\.naver|ad\.search\.naver/.test(ref);
+  fetch("https://api.ipify.org?format=json").then(function(r){return r.json();}).catch(function(){return {};}).then(function(j){
+    fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({
+      site:location.host, page:location.pathname, q:q.slice(0,400), ref:ref.slice(0,300), ad:ad?1:0,
+      ip:(j&&j.ip)||"", ua:navigator.userAgent.slice(0,200)})}).catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>
