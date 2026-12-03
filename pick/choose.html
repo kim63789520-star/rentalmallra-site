@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>첫 화면 가전 고르기 (대표님용)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 12-04 대표님 「메인 화면에 넣을 가전 내가 고르고 싶어 · 한눈에 쫙 · 체크해줄게」 — /pick/ 구좌 줄에 올릴 가전 고르기용. 고른 결과는 복사해서 고팀장에게 -->
+<style>
+:root{--bg:#f6f1e9;--line:#e4dbcd;--ink:#2a231d;--sub:#6e6359;--faint:#9d9186;--taupe:#4a3d31;--hi:#fee98a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;padding-bottom:120px}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 14px}
+.top h1{font-size:18px;font-weight:800}
+.top p{font-size:13px;color:var(--sub);margin-top:2px}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font-size:14.5px;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--taupe);border-color:var(--taupe);color:#fff}
+.tabs small{display:block;font-size:11.5px;font-weight:600;opacity:.8}
+.cat{padding:18px 14px 6px;font-size:15px;font-weight:800}
+.cat span{font-size:12.5px;color:var(--faint);font-weight:600;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 14px}
+.it{position:relative;background:#fff;border:2px solid transparent;border-radius:14px;padding:8px;cursor:pointer;text-align:left}
+.it img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#faf7f2;border-radius:10px}
+.it b{display:block;margin-top:6px;font-size:13px;line-height:1.35;font-weight:650}
+.it small{display:block;font-size:11.5px;color:var(--faint);margin-top:2px}
+.it .ck{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #cfc3b0;display:flex;align-items:center;justify-content:center;font-weight:900;color:transparent}
+.it .no{position:absolute;top:12px;left:12px;background:var(--taupe);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;display:none}
+.it .now{position:absolute;left:12px;bottom:64px;background:var(--hi);font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px}
+.it.on{border-color:var(--taupe)}
+.it.on .ck{background:var(--taupe);border-color:var(--taupe);color:#fff}
+.it.on .no{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center}
+.bar .tx{flex:1;font-size:13px;color:var(--sub);line-height:1.4}
+.bar .tx b{color:var(--ink);font-size:14px}
+.bar button{border:0;border-radius:11px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
+.bar .cp{background:var(--taupe);color:#fff}
+.bar .rs{background:#ece4d7}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s}
+.toast.on{opacity:.95}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>첫 화면 가전 고르기</h1>
+  <p>/pick/ 「우리 집 가전은 매달 얼마일까?」 구좌 줄에 나올 가전이에요. 노란 「지금 노출」이 지금 나오는 것이고, 누르면 체크·해제돼요. 번호 = 나오는 순서.</p>
+  <div class="tabs" id="tabs"></div>
+</div>
+<div id="list"></div>
+<div class="bar"><div class="tx" id="tx"></div><button type="button" class="rs" id="rs">지금 상태로</button><button type="button" class="cp" id="cp">고른 것 복사</button></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var G=["1구좌","2구좌","3구좌"], P=[], cur="2구좌", now={}, pick={}, KEY="pick_choose_v1";
+  function toast(t){var x=$("toast");x.textContent=t;x.classList.add("on");setTimeout(function(){x.classList.remove("on")},1600)}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}}
+  function tabs(){
+    $("tabs").innerHTML="";
+    G.forEach(function(g){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",g===cur?"true":"false");
+      b.innerHTML=g+"<small>"+pick[g].length+"개 체크 · 전체 "+P.filter(function(p){return p.gooja===g}).length+"</small>";
+      b.onclick=function(){cur=g;tabs();render();scrollTo(0,0)};$("tabs").appendChild(b)});
+    var n=G.reduce(function(a,g){return a+pick[g].length},0);
+    $("tx").innerHTML="<b>체크 "+n+"개</b> · 1구좌 "+pick["1구좌"].length+" · 2구좌 "+pick["2구좌"].length+" · 3구좌 "+pick["3구좌"].length;
+  }
+  function render(){
+    var L=P.filter(function(p){return p.gooja===cur}), cats=[];
+    L.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+    var box=$("list");box.innerHTML="";
+    cats.forEach(function(c){
+      var items=L.filter(function(p){return p.cat===c});
+      var h=document.createElement("p");h.className="cat";h.innerHTML=esc(c)+"<span>"+items.length+"</span>";box.appendChild(h);
+      var g=document.createElement("div");g.className="grid";
+      items.forEach(function(p){
+        var i=pick[cur].indexOf(p.id);
+        var d=document.createElement("button");d.type="button";d.className="it"+(i>=0?" on":"");
+        d.innerHTML='<img loading="lazy" alt="" src="../'+esc(p.thumb)+'"><span class="ck">✓</span><span class="no">'+(i+1)+'</span>'+(now[cur].indexOf(p.id)>=0?'<span class="now">지금 노출</span>':'')+'<b>'+esc(p.brand)+' '+esc(p.title)+'</b><small>'+esc(p.model)+'</small>';
+        d.onclick=function(){var k=pick[cur].indexOf(p.id);if(k>=0)pick[cur].splice(k,1);else pick[cur].push(p.id);save();tabs();render()};
+        g.appendChild(d);
+      });
+      box.appendChild(g);
+    });
+  }
+  $("rs").onclick=function(){if(!confirm("체크를 지금 노출 상태로 되돌릴까요?"))return;G.forEach(function(g){pick[g]=now[g].slice()});save();tabs();render()};
+  $("cp").onclick=function(){
+    var byId={};P.forEach(function(p){byId[p.id]=p});
+    var t="[첫 화면 가전 고르기 결과]\n"+G.map(function(g){return g+" "+pick[g].length+"개: "+pick[g].map(function(id,i){var p=byId[id];return (i+1)+") "+(p?p.brand+" "+p.title:id)+" ["+id+"]"}).join(" / ")}).join("\n");
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("복사했어요. 고팀장 창에 붙여 주세요")},function(){prompt("복사해 주세요",t)});
+  };
+  fetch("../",{cache:"no-cache"}).then(function(r){return r.text()}).then(function(h){
+    P=JSON.parse(h.match(/const PRODUCTS = (\[[\s\S]*?\]);/)[1]);
+    G.forEach(function(g){var L=P.filter(function(p){return p.gooja===g});L=L.filter(function(p){return p.best}).concat(L.filter(function(p){return !p.best}));now[g]=L.slice(0,12).map(function(p){return p.id})});
+    var s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+    G.forEach(function(g){pick[g]=(s&&s[g])?s[g]:now[g].slice()});
+    tabs();render();
+  }).catch(function(){$("list").innerHTML='<p class="cat">가전 목록을 못 불러왔어요</p>'});
+})();
+</script>
+</body>
+</html>
