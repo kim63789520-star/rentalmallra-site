@@ -404,7 +404,7 @@ footer a{text-decoration:none}
   var won=function(n){return n.toLocaleString("ko-KR")};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var P=[], sel=[], fG="", fC="", fQ="", sortLow=false, shown=0, STEP=20, calcG="2구좌", lead=null;
+  var HOT="__hot__", P=[], sel=[], fG="", fC=HOT, fQ="", sortLow=false, shown=0, STEP=20, calcG="2구좌", lead=null;
   var IMG=function(p){return "../"+p.thumb};
   var FEATURE={ // 첫 화면 구좌 줄 — 대표님 선택 (12-04, choose.html)
     "1구좌":["138079","149710","115129","150384","150389","105999","115144"],
@@ -490,17 +490,20 @@ footer a{text-decoration:none}
       b.addEventListener("click",function(){toggle(p)}); s.appendChild(b);
     });
     var m=document.createElement("button");m.type="button";m.innerHTML='<span class="more">'+esc(g)+' 가전<br>'+L.length+'종 모두 보기</span>';
-    m.addEventListener("click",function(){setSeg(g);$("all").scrollIntoView()}); s.appendChild(m);
+    m.addEventListener("click",function(){setCat("");setSeg(g);$("all").scrollIntoView()}); s.appendChild(m);
     paintSel();
   }
   document.querySelectorAll(".gch button").forEach(function(b){b.addEventListener("click",function(){calc(b.dataset.g)})});
-  $("fitsAll").addEventListener("click",function(){setSeg(calcG)});
+  $("fitsAll").addEventListener("click",function(){setCat("");setSeg(calcG)});
 
   // 가전 전체
   function norm(s){return String(s).toLowerCase().replace(/\s+/g,"")}
+  // 「인기 최고」 = 대표님이 고른 가전(FEATURE) 모음 — 종류 칸 맨 앞, 처음 열면 이게 보임 (12-04 대표님). 검색하면 전체에서 찾음
+  function hot(){var o=[];["1구좌","2구좌","3구좌"].forEach(function(g){(FEATURE[g]||[]).forEach(function(id){var p=P.filter(function(x){return x.id===id})[0];if(p)o.push(p)})});return o}
   function list(){
     var q=norm(fQ);
-    var L=P.filter(function(p){return (!fG||p.gooja===fG)&&(!fC||p.cat===fC)&&(!q||norm(p.full+p.cat+p.model).indexOf(q)>=0)});
+    if(fC===HOT&&!q){var H=hot().filter(function(p){return !fG||p.gooja===fG});if(sortLow)H=H.slice().sort(function(a,b){return a.monthly-b.monthly});return H}
+    var L=P.filter(function(p){return (!fG||p.gooja===fG)&&(!fC||fC===HOT||p.cat===fC)&&(!q||norm(p.full+p.cat+p.model).indexOf(q)>=0)});
     if(sortLow) L=L.slice().sort(function(a,b){return a.monthly-b.monthly});
     return L;
   }
@@ -520,10 +523,11 @@ footer a{text-decoration:none}
     if(!L.length){g.innerHTML='<p class="empty">찾는 가전이 없어요. 다른 이름으로 찾거나, 상담 때 원하시는 가전을 말씀해 주세요.</p>'}
     L.slice(shown,shown+STEP).forEach(function(p){g.appendChild(item(p))});
     shown=Math.min(L.length,shown+STEP);
-    $("count").textContent=L.length+"종";
+    $("count").textContent=(fC===HOT&&!fQ?"인기 최고 ":"")+L.length+"종";
     $("more").hidden=shown>=L.length; $("more").textContent="더 보기 ("+(L.length-shown)+"종 남음)";
     paintSel();
   }
+  function setCat(k){fC=k;document.querySelectorAll("#cats button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.k===k?"true":"false")})}
   function setSeg(g){fG=g;document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.g===g?"true":"false")});render(true)}
   document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){setSeg(b.dataset.g)})});
   $("more").addEventListener("click",function(){render(false)});
@@ -552,8 +556,8 @@ footer a{text-decoration:none}
     if(!P.length) throw 0;
     var cats=[];P.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
     var c=$("cats");
-    [""].concat(cats).forEach(function(k){var n=k?P.filter(function(p){return p.cat===k}).length:P.length;
-      var b=document.createElement("button");b.type="button";b.textContent=(k||"모든 종류")+" "+n;b.setAttribute("aria-pressed",k===fC?"true":"false");
+    [HOT,""].concat(cats).forEach(function(k){var n=k===HOT?hot().length:k?P.filter(function(p){return p.cat===k}).length:P.length;
+      var b=document.createElement("button");b.type="button";b.textContent=(k===HOT?"🔥 인기 최고":(k||"모든 종류"))+" "+n;b.dataset.k=k;b.setAttribute("aria-pressed",k===fC?"true":"false");
       b.addEventListener("click",function(){c.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});fC=k;render(true)});c.appendChild(b)});
     var m2=location.search.match(/[?&]pick=([^&#]+)/); lead=m2&&P.filter(function(p){return p.id===decodeURIComponent(m2[1])})[0]||null;
     calc(lead?lead.gooja:"2구좌");
