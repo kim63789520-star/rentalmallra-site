@@ -122,6 +122,29 @@ label.f input{display:block;width:100%;margin-top:6px;padding:14px;border:0;bord
 .done .when button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
 .btn-k{display:block;margin-top:20px;padding:15px;border-radius:12px;background:var(--kakao);color:#1d1d1b;font-weight:700;text-decoration:none}
 .btn-t{display:block;margin-top:8px;padding:13px;border-radius:12px;border:1px solid #4b6d7a;font-weight:600;text-decoration:none}
+/* 셀프 가입 신청 (12-03 대표님 「셀프 신청도 만들어」 — 보람 상품 화면 셀프 가입과 같은 필수 6가지 · 분홍 버튼) */
+.self{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0 20px 22px;min-height:60px;border-radius:12px;background:#e8457f;color:#fff;text-decoration:none;box-shadow:0 6px 16px rgba(232,69,127,.28);line-height:1.25}
+.self b{font-size:17px;font-weight:800}
+.self small{font-size:12.5px;opacity:.92}
+.act{padding-bottom:10px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:22px;background:var(--navy-2);border-radius:12px}
+.mode button{border:0;background:transparent;color:#c9d3d7;border-radius:9px;padding:10px 4px;font-size:14px;font-weight:700;cursor:pointer;line-height:1.3}
+.mode button small{display:block;font-size:11.5px;font-weight:500;opacity:.85}
+.mode button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.mode button.pink[aria-pressed=true]{background:#e8457f;color:#fff}
+.sonly{display:none}
+.is-self .sonly{display:block}
+.is-self .qonly{display:none}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chs button{flex:1 1 auto;background:#fff;border:2px solid #fff;color:var(--ink);border-radius:10px;padding:11px 10px;font-size:14.5px;cursor:pointer}
+.chs button[aria-pressed=true]{border-color:#e8457f;color:#c2185b;font-weight:700}
+.nores{margin-top:12px;font-size:12.5px;color:#aebcc2}
+.is-self .go{background:#e8457f;color:#fff}
+.steps{list-style:none;margin:18px 0 0;text-align:left;display:none;gap:6px}
+.is-self .steps{display:grid}
+.steps li{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:10px;background:var(--navy-2);font-size:14px}
+.steps li span{color:#aebcc2;font-size:13px}
+.steps li.ok span{color:var(--brass-l)}
 
 /* 조건 */
 .cond{margin-top:14px}
@@ -171,6 +194,7 @@ footer a{text-decoration:none}
     <button type="button" class="put" id="stPut" aria-pressed="false">담기</button>
     <a class="ask" href="#apply" id="stAsk">이 가전으로 상담</a>
   </div>
+  <div style="background:var(--floor);padding-top:0"><a class="self" href="#apply" id="stSelf"><b>셀프 가입 신청</b><small>전화 기다리지 않고 신청서 직접 작성 · 1분</small></a></div>
   <p class="promise">가전을 그냥 드리는 상품은 아니에요. 매달 납입하고, <b>세 가지 조건을 모두 채우면 만기에 낸 돈을 100% 돌려받아요.</b> <a href="#cond">조건 보기</a></p>
 
   <section class="sec" id="pick">
@@ -191,24 +215,40 @@ footer a{text-decoration:none}
 
   <section class="apply" id="apply">
     <div id="formBox">
-      <h2>이름과 번호만 남겨 주세요</h2>
-      <p class="lead">담으신 가전의 월 납입금과 조건을 정리해서 먼저 연락드려요.</p>
+      <div class="mode" role="group" aria-label="신청 방법">
+        <button type="button" id="mQ" aria-pressed="true">상담 신청<small>이름·번호만 · 전화로 안내</small></button>
+        <button type="button" id="mS" class="pink" aria-pressed="false">셀프 가입 신청<small>신청서 직접 작성 · 1분</small></button>
+      </div>
+      <h2 class="qonly">이름과 번호만 남겨 주세요</h2>
+      <h2 class="sonly">가입 신청서를 직접 써 주세요</h2>
+      <p class="lead qonly">담으신 가전의 월 납입금과 조건을 정리해서 먼저 연락드려요.</p>
+      <p class="lead sonly">전화를 기다리지 않아도 돼요. 담당자가 확인한 뒤 카톡·문자로 안내드리고, 계약은 계약서를 보고 직접 정하시면 돼요.</p>
       <div class="picked" id="picked"></div>
       <form id="f" novalidate>
         <label class="f">이름<input name="name" autocomplete="name" placeholder="홍길동" maxlength="20"></label>
         <label class="f">휴대폰 번호<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"></label>
+        <div class="sonly">
+          <label class="f">생년월일<input name="birth" inputmode="numeric" autocomplete="bday" placeholder="예) 19850315" maxlength="10"></label>
+          <div class="f" style="margin-top:14px;font-size:13.5px;font-weight:600;color:#e6ecee">성별<div class="chs" data-k="sex"><button type="button" aria-pressed="false">남성</button><button type="button" aria-pressed="false">여성</button></div></div>
+          <label class="f">가전 설치 주소<input name="addr" autocomplete="street-address" placeholder="예) 대전 서구 둔산로 100, 101동 1001호" maxlength="80"></label>
+          <div class="f" style="margin-top:14px;font-size:13.5px;font-weight:600;color:#e6ecee">가입 전화 받는 시간<div class="chs" data-k="time"><button type="button" aria-pressed="false">오전 (9~12시)</button><button type="button" aria-pressed="false">오후 (12~18시)</button><button type="button" aria-pressed="false">아무 때나 (9~18시)</button></div></div>
+          <p class="nores">주민번호·카드번호·계좌번호는 받지 않아요. 계약할 때 본인이 직접 진행해요.</p>
+        </div>
         <label class="agree"><input type="checkbox" name="agree"><span>[필수] 개인정보 수집·이용에 동의합니다
-          <details><summary>내용 보기</summary>수집 항목: 이름·휴대폰번호(필수), 상담 희망 시간(선택) (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다) · 이용 목적: 가전결합 멤버십 상담 연락 · 보유 기간: 접수일로부터 90일 보관 후 파기 · 동의를 거부할 수 있으나, 거부하면 온라인 상담 신청이 제한됩니다. <a href="../privacy.html">개인정보처리방침</a></details></span></label>
+          <details><summary>내용 보기</summary><span class="qonly">수집 항목: 이름·휴대폰번호(필수), 상담 희망 시간(선택)</span><span class="sonly">수집 항목(필수): 이름, 휴대폰번호, 생년월일, 성별, 설치 주소, 상담 희망 시간</span> (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다) · 이용 목적: 가전결합 멤버십 <span class="qonly">상담 연락</span><span class="sonly">가입 신청 확인과 상담 연락</span> · 보유 기간: 접수일로부터 90일 보관 후 파기 · 동의를 거부할 수 있으나, 거부하면 온라인 신청이 제한됩니다. <a href="../privacy.html">개인정보처리방침</a></details></span></label>
         <label class="agree"><input type="checkbox" name="understand"><span>[필수] 가전을 그냥 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이라는 걸 알고 신청해요</span></label>
-        <button class="go" type="submit">상담 신청하기</button>
-        <p class="free">상담 신청만으로는 가입되지 않아요</p>
+        <button class="go" type="submit"><span class="qonly">상담 신청하기</span><span class="sonly">가입 신청서 보내기</span></button>
+        <p class="free"><span class="qonly">상담 신청만으로는 가입되지 않아요</span><span class="sonly">신청서 작성만으로는 가입되지 않아요 · 만 25~70세 미만 · 신용 1~7등급</span></p>
         <p class="msg" id="msg" role="status"></p>
       </form>
     </div>
     <div class="done" id="done">
-      <h2>접수됐어요</h2>
-      <p class="lead">확인하는 대로 연락드릴게요. 통화하기 편한 때를 골라 주시면 맞춰 드려요.</p>
-      <div class="when" id="when">
+      <h2 class="qonly">접수됐어요</h2>
+      <h2 class="sonly">가입 신청서가 접수됐어요</h2>
+      <p class="lead qonly">확인하는 대로 연락드릴게요. 통화하기 편한 때를 골라 주시면 맞춰 드려요.</p>
+      <p class="lead sonly">확인 후 남겨 주신 번호로 카톡·문자로 먼저 안내드릴게요.</p>
+      <ol class="steps sonly"><li class="ok">신청서 작성<span>완료</span></li><li>담당자 확인<span>확인 후 안내드려요</span></li><li>계약서 확인 · 계약<span>내용을 보고 직접 결정</span></li></ol>
+      <div class="when qonly" id="when">
         <button type="button" aria-pressed="false">언제든 괜찮아요</button>
         <button type="button" aria-pressed="false">오전 9~12시</button>
         <button type="button" aria-pressed="false">점심 12~14시</button>
@@ -361,17 +401,47 @@ footer a{text-decoration:none}
   function say(t,c){var x=$("msg");x.textContent=t;x.className="msg "+(c||"")}
   function send(text){var cfg=window.TG||{};if(!cfg.relay)return Promise.reject();
     return fetch(cfg.relay,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type:"lead",text:text})}).then(function(r){return r.json()})}
+  // 신청 방법: 상담 신청(이름·번호) / 셀프 가입 신청서(필수 6가지)
+  var SELF=false, pick={sex:"",time:""};
+  function mode(s){ SELF=s; $("apply").classList.toggle("is-self",s);
+    $("mQ").setAttribute("aria-pressed",s?"false":"true"); $("mS").setAttribute("aria-pressed",s?"true":"false"); say(""); }
+  $("mQ").addEventListener("click",function(){mode(false)});
+  $("mS").addEventListener("click",function(){mode(true)});
+  $("stSelf").addEventListener("click",function(){ mode(true); if(cur && !isSel(cur) && sel.length<2) toggle(cur,true); });
+  document.querySelectorAll(".chs").forEach(function(g){ g.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){
+    pick[g.dataset.k]=b.textContent; g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")}); }) }) });
+  E.birth.addEventListener("input",function(){ var d=E.birth.value.replace(/[^0-9]/g,"").slice(0,8); E.birth.value=d.length<5?d:d.length<7?d.slice(0,4)+"."+d.slice(4):d.slice(0,4)+"."+d.slice(4,6)+"."+d.slice(6); });
+  if(/[?&]self=1/.test(location.search)) mode(true);
+
   E.phone.addEventListener("input",function(){var d=E.phone.value.replace(/[^0-9]/g,"").slice(0,11);E.phone.value=d.length>7?d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4):d.length>3?d.slice(0,3)+"-"+d.slice(3):d});
   f.addEventListener("submit",function(ev){
     ev.preventDefault();
     var name=E.name.value.trim(), phone=E.phone.value.replace(/[^0-9]/g,"");
     if(!name){E.name.focus();return say("이름을 적어 주세요.","err")}
     if(!/^01[0-9]{8,9}$/.test(phone)){E.phone.focus();return say("휴대폰 번호 10~11자리를 적어 주세요.","err")}
+    var text;
+    if(SELF){
+      var b=E.birth.value.replace(/[^0-9]/g,""), y=+b.slice(0,4), mo=+b.slice(4,6), dd=+b.slice(6,8), now=new Date().getFullYear(), addr=E.addr.value.trim();
+      if(b.length!==8||y<now-100||y>now-14||mo<1||mo>12||dd<1||dd>31){E.birth.focus();return say("생년월일 8자리를 적어 주세요. 예) 19850315","err")}
+      if(!pick.sex) return say("성별을 골라 주세요.","err");
+      if(addr.length<5){E.addr.focus();return say("가전 설치 주소를 적어 주세요.","err")}
+      if(!pick.time) return say("가입 전화 받기 좋은 시간을 골라 주세요.","err");
+      if(!sel.length){$("pick").scrollIntoView();toast("신청할 가전을 먼저 담아 주세요");return say("신청할 가전을 먼저 담아 주세요.","err")}
+    }
     if(!E.agree.checked) return say("개인정보 수집·이용에 동의해야 신청할 수 있어요.","err");
     if(!E.understand.checked) return say("월 납입 상품이라는 안내에 체크해 주세요.","err");
-    var items=sel.length?sel.map(function(p,i){return (i+1)+") "+p.full+" — "+p.gooja+" 월 "+won(p.monthly)+"원"}).join("\n"):"아직 못 정함(상담하며 추천)";
-    var text="\u{1F514} [보람상조피플] 상담 신청 (가전 고르기)\n\n이름: "+name+"\n연락처: "+phone+"\n관심상품:\n"+items
-      +"\n월 납입 상품 안내 확인: 예\n신청 위치: 가전 고르기 /pick/\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+new Date().toLocaleString("ko-KR");
+    if(SELF){
+      var p=sel[0];
+      text="\u{1F514} [보람상조피플] 상담 신청\n\n이름: "+name+"\n연락처: "+E.phone.value
+        +"\n구분: 셀프 가입 신청서\n통화 희망: "+pick.time+"\n생년월일: "+E.birth.value+"\n성별: "+pick.sex+"\n주소: "+addr
+        +"\n상품명: ["+p.brand+"] "+p.title+"\n모델명: "+p.model+"\n구좌: "+p.gooja+" · 월 "+won(p.monthly)+"원"
+        +(sel[1]?"\n같이 담은 가전: ["+sel[1].brand+"] "+sel[1].title+" ("+sel[1].model+") · "+sel[1].gooja+" 월 "+won(sel[1].monthly)+"원":"")
+        +"\n월 납입 상품 안내 확인: 예\n신청 위치: 가전 고르기 /pick/ 셀프 가입 신청\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+new Date().toLocaleString("ko-KR");
+    }else{
+      var items=sel.length?sel.map(function(p,i){return (i+1)+") "+p.full+" — "+p.gooja+" 월 "+won(p.monthly)+"원"}).join("\n"):"아직 못 정함(상담하며 추천)";
+      text="\u{1F514} [보람상조피플] 상담 신청 (가전 고르기)\n\n이름: "+name+"\n연락처: "+phone+"\n관심상품:\n"+items
+        +"\n월 납입 상품 안내 확인: 예\n신청 위치: 가전 고르기 /pick/\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+new Date().toLocaleString("ko-KR");
+    }
     var btn=f.querySelector(".go");btn.disabled=true;say("접수하고 있어요...");
     send(text).then(function(d){
       if(d&&d.ok){lastName=name;lastPhone=phone;$("formBox").style.display="none";$("done").style.display="block";$("apply").scrollIntoView()}
