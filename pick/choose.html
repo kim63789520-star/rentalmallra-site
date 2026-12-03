@@ -44,17 +44,17 @@ body{font-family:"Pretendard Variable",Pretendard,sans-serif;background:var(--bg
 <body>
 <div class="top">
   <h1>첫 화면 가전 고르기</h1>
-  <p>/pick/ 「우리 집 가전은 매달 얼마일까?」 구좌 줄에 나올 가전이에요. 노란 「지금 노출」이 지금 나오는 것이고, 누르면 체크·해제돼요. 번호 = 나오는 순서.</p>
+  <p>/pick/ 「우리 집 가전은 매달 얼마일까?」 구좌 줄에 나올 가전이에요. 노란 「지금 노출」은 참고용이에요. 누르면 체크·해제되고, 번호 = 나오는 순서예요.</p>
   <div class="tabs" id="tabs"></div>
 </div>
 <div id="list"></div>
-<div class="bar"><div class="tx" id="tx"></div><button type="button" class="rs" id="rs">지금 상태로</button><button type="button" class="cp" id="cp">고른 것 복사</button></div>
+<div class="bar"><div class="tx" id="tx"></div><button type="button" class="rs" id="rs">모두 해제</button><button type="button" class="cp" id="cp">고른 것 복사</button></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-  var G=["1구좌","2구좌","3구좌"], P=[], cur="2구좌", now={}, pick={}, KEY="pick_choose_v1";
+  var G=["1구좌","2구좌","3구좌"], P=[], cur="2구좌", now={}, pick={}, KEY="pick_choose_v2";
   function toast(t){var x=$("toast");x.textContent=t;x.classList.add("on");setTimeout(function(){x.classList.remove("on")},1600)}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}}
   function tabs(){
@@ -83,7 +83,7 @@ body{font-family:"Pretendard Variable",Pretendard,sans-serif;background:var(--bg
       box.appendChild(g);
     });
   }
-  $("rs").onclick=function(){if(!confirm("체크를 지금 노출 상태로 되돌릴까요?"))return;G.forEach(function(g){pick[g]=now[g].slice()});save();tabs();render()};
+  $("rs").onclick=function(){if(!confirm("체크를 모두 풀까요?"))return;G.forEach(function(g){pick[g]=[]});save();tabs();render()};
   $("cp").onclick=function(){
     var byId={};P.forEach(function(p){byId[p.id]=p});
     var t="[첫 화면 가전 고르기 결과]\n"+G.map(function(g){return g+" "+pick[g].length+"개: "+pick[g].map(function(id,i){var p=byId[id];return (i+1)+") "+(p?p.brand+" "+p.title:id)+" ["+id+"]"}).join(" / ")}).join("\n");
@@ -93,7 +93,7 @@ body{font-family:"Pretendard Variable",Pretendard,sans-serif;background:var(--bg
     P=JSON.parse(h.match(/const PRODUCTS = (\[[\s\S]*?\]);/)[1]);
     G.forEach(function(g){var L=P.filter(function(p){return p.gooja===g});L=L.filter(function(p){return p.best}).concat(L.filter(function(p){return !p.best}));now[g]=L.slice(0,12).map(function(p){return p.id})});
     var s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-    G.forEach(function(g){pick[g]=(s&&s[g])?s[g]:now[g].slice()});
+    G.forEach(function(g){pick[g]=(s&&s[g])?s[g]:[]});
     tabs();render();
   }).catch(function(){$("list").innerHTML='<p class="cat">가전 목록을 못 불러왔어요</p>'});
 })();
