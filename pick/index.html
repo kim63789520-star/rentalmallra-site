@@ -127,11 +127,6 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .it .add{flex:none;border:1.5px solid var(--line-2);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;cursor:pointer}
 .it .add[aria-pressed=true]{background:var(--taupe);border-color:var(--taupe);color:#fff}
 .it[data-on="1"] .ph{box-shadow:inset 0 0 0 2px var(--taupe)}
-.gh{grid-column:1/-1;margin:14px 0 -6px;font-family:var(--disp);font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
-.gh::after{content:"";flex:1;height:1px;background:var(--line)}
-.grid .gh:first-child{margin-top:4px}
-.strip .gl{display:block;height:18px;font-size:12px;font-weight:800;color:var(--brass);white-space:nowrap}
-.strip button.gs{margin-left:10px}
 .empty{grid-column:1/-1;padding:30px 0;text-align:center;color:var(--sub);font-size:14.5px}
 .more2{display:block;width:100%;margin-top:20px;padding:14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;font-weight:700;cursor:pointer}
 .fine2{margin-top:12px;font-size:12px;color:var(--faint)}
@@ -317,7 +312,6 @@ footer a{text-decoration:none}
     <div class="bar"><span id="count">가전 목록을 불러오고 있어요</span><button type="button" id="sort">추천순</button></div>
     <div class="grid" id="grid"></div>
     <button type="button" class="more2" id="more" hidden>더 보기</button>
-    <button type="button" class="more2" id="allBtn">전체 보기</button>
     <p class="fine2">※ 제품 이미지·구성·색상은 실제와 다를 수 있고 재고에 따라 바뀔 수 있어요. 정확한 모델은 상담 때 안내해 드려요.</p>
   </section>
 
@@ -412,11 +406,10 @@ footer a{text-decoration:none}
   var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
   var P=[], sel=[], fG="", fC="", fQ="", sortLow=false, shown=0, STEP=20, calcG="2구좌", lead=null;
   var IMG=function(p){return "../"+p.thumb};
-  // 대표님이 고른 가전(12-04, choose.html) — 「가전 고르기」 목록 기본 화면 + 구좌 줄. 같은 계열끼리 묶음(이름 = 목록 이름표)
-  var FEATURE={
-    "1구좌":[["청소기",["115129"]],["TV·빔",["138079","149710"]],["세탁·건조",["150384","150389"]],["공기청정기",["105999"]],["전기자전거",["115144"]]],
-    "2구좌":[["청소기",["138034","uPVAZ00311_01_0001"]],["TV·빔",["148245","uPTVZ01222_01_0001","uPTVZ01357_01_0001"]],["냉장고",["109909","107304","151424"]],["세탁·건조",["139432","140046","107124"]],["공기청정기",["134711"]],["건강·안마",["121856"]]],
-    "3구좌":[["청소기",["uPMPZ00073_01_0001","149716"]],["TV·빔",["uPTVZ01355_01_0001"]],["냉장고",["144348"]],["세탁·건조",["148180"]],["건강·안마",["149738"]]]};
+  var FEATURE={ // 첫 화면 구좌 줄 — 대표님 선택 (12-04, choose.html)
+    "1구좌":["138079","149710","115129","150384","150389","105999","115144"],
+    "2구좌":["138034","uPVAZ00311_01_0001","148245","uPTVZ01222_01_0001","uPTVZ01357_01_0001","121856","134711","109909","107304","151424","139432","140046","107124"],
+    "3구좌":["uPTVZ01355_01_0001","149738","uPMPZ00073_01_0001","149716","144348","148180"]};
   var MON={"1구좌":29900,"2구좌":59800,"3구좌":89700}, TOT={"1구좌":"598만 원","2구좌":"1,196만 원","3구좌":"1,794만 원"};
   function isSel(p){return sel.indexOf(p)>=0}
   function toast(t){var x=$("toast");x.textContent=t;x.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){x.classList.remove("on")},1700)}
@@ -485,17 +478,14 @@ footer a{text-decoration:none}
     if(!P.length) return;
     var L=P.filter(function(p){return p.gooja===g});
     // 12-04 대표님이 choose.html에서 직접 고른 가전·순서. 상품이 빠지면 그 칸만 건너뛰고, 다 빠지면 예전 방식(추천 먼저 12개)
-    var byId=function(id){return L.filter(function(p){return p.id===id})[0]};
-    var F=[];  // [가전, 묶음 이름(묶음 첫 칸에만)]
-    (FEATURE[g]||[]).forEach(function(gr){var first=true;gr[1].forEach(function(id){var p=byId(id);if(p){F.push([p,first?gr[0]:""]);first=false}})});
-    if(!F.length){F=L.filter(function(p){return p.best}).concat(L.filter(function(p){return !p.best})).slice(0,12).map(function(p){return [p,""]})}
-    if(lead&&lead.gooja===g&&!F.some(function(x){return x[0]===lead})) F.unshift([lead,"광고에서 본 가전"]);
+    var F=(FEATURE[g]||[]).map(function(id){return L.filter(function(p){return p.id===id})[0]}).filter(Boolean);
+    if(!F.length){F=L.filter(function(p){return p.best}).concat(L.filter(function(p){return !p.best})).slice(0,12)}
+    if(lead&&lead.gooja===g) F=[lead].concat(F.filter(function(p){return p!==lead}));
     $("fitsT").textContent=g+" 가전 "+L.length+"종";
     var s=$("strip"); s.innerHTML=""; s.scrollLeft=0;
-    F.forEach(function(x,i){
-      var p=x[0], b=document.createElement("button");b.type="button";b.dataset.pid=p.id;
-      if(x[1]&&i) b.className="gs";
-      b.innerHTML='<span class="gl">'+esc(x[1]||"")+'</span><span class="ph"><img loading="lazy" alt="" src="'+esc(IMG(p))+'"><i>+ 담기</i></span><span class="n">'+esc(p.title)+'</span>';
+    F.forEach(function(p){
+      var b=document.createElement("button");b.type="button";b.dataset.pid=p.id;
+      b.innerHTML='<span class="ph"><img loading="lazy" alt="" src="'+esc(IMG(p))+'"><i>+ 담기</i></span><span class="n">'+esc(p.title)+'</span>';
       b.setAttribute("aria-label",p.full+" 담기·빼기");
       b.addEventListener("click",function(){toggle(p)}); s.appendChild(b);
     });
@@ -508,23 +498,8 @@ footer a{text-decoration:none}
 
   // 가전 전체
   function norm(s){return String(s).toLowerCase().replace(/\s+/g,"")}
-  // 기본 = 대표님이 고른 가전(FEATURE)만 종류별 묶음으로. 검색하거나 「전체 보기」를 누르면 211종 전부.
-  var showAll=false, GORDER=["청소기","TV·빔","냉장고","세탁·건조","공기청정기","건강·안마","전기자전거"];
-  function picks(){
-    var out=[];
-    GORDER.forEach(function(name){
-      ["1구좌","2구좌","3구좌"].forEach(function(g){
-        if(fG&&fG!==g) return;
-        (FEATURE[g]||[]).forEach(function(gr){ if(gr[0]!==name) return;
-          gr[1].forEach(function(id){var p=P.filter(function(x){return x.id===id})[0]; if(p&&(!fC||p.cat===fC)) out.push([p,name])}) });
-      });
-    });
-    return out;
-  }
-  function allMode(){return showAll||!!fQ}
   function list(){
     var q=norm(fQ);
-    if(!allMode()){var L0=picks().map(function(x){return x[0]});if(sortLow) L0=L0.slice().sort(function(a,b){return a.monthly-b.monthly});return L0}
     var L=P.filter(function(p){return (!fG||p.gooja===fG)&&(!fC||p.cat===fC)&&(!q||norm(p.full+p.cat+p.model).indexOf(q)>=0)});
     if(sortLow) L=L.slice().sort(function(a,b){return a.monthly-b.monthly});
     return L;
@@ -542,26 +517,16 @@ footer a{text-decoration:none}
   function render(reset){
     var L=list(), g=$("grid");
     if(reset){g.innerHTML="";shown=0}
-    if(!allMode()&&!sortLow){
-      // 추천 가전: 종류별 이름표 + 묶음, 한 번에 다 보여 줌
-      g.innerHTML=""; var last="";
-      picks().forEach(function(x){ if(x[1]!==last){var h=document.createElement("p");h.className="gh";h.textContent=x[1];g.appendChild(h);last=x[1]} g.appendChild(item(x[0])) });
-      if(!L.length) g.innerHTML='<p class="empty">이 조건의 추천 가전이 없어요. 아래 「전체 211종 보기」에서 찾아보세요.</p>';
-      shown=L.length;
-    }else{
-      if(!L.length){g.innerHTML='<p class="empty">찾는 가전이 없어요. 다른 이름으로 찾거나, 상담 때 원하시는 가전을 말씀해 주세요.</p>'}
-      L.slice(shown,shown+STEP).forEach(function(p){g.appendChild(item(p))});
-      shown=Math.min(L.length,shown+STEP);
-    }
-    $("count").textContent=allMode()?L.length+"종":"추천 "+L.length+"종";
+    if(!L.length){g.innerHTML='<p class="empty">찾는 가전이 없어요. 다른 이름으로 찾거나, 상담 때 원하시는 가전을 말씀해 주세요.</p>'}
+    L.slice(shown,shown+STEP).forEach(function(p){g.appendChild(item(p))});
+    shown=Math.min(L.length,shown+STEP);
+    $("count").textContent=L.length+"종";
     $("more").hidden=shown>=L.length; $("more").textContent="더 보기 ("+(L.length-shown)+"종 남음)";
-    $("allBtn").hidden=!!fQ; $("allBtn").textContent=showAll?"추천 가전만 보기":"전체 "+P.length+"종 보기";
     paintSel();
   }
   function setSeg(g){fG=g;document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.g===g?"true":"false")});render(true)}
   document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){setSeg(b.dataset.g)})});
   $("more").addEventListener("click",function(){render(false)});
-  $("allBtn").addEventListener("click",function(){showAll=!showAll;render(true);if(!showAll)$("all").scrollIntoView()});
   $("sort").addEventListener("click",function(){sortLow=!sortLow;this.textContent=sortLow?"월 납입 낮은 순":"추천순";render(true)});
   var qt;
   $("qq").addEventListener("input",function(){var v=this.value;$("findBox").classList.toggle("has",!!v);clearTimeout(qt);qt=setTimeout(function(){fQ=v.trim();render(true)},150)});
