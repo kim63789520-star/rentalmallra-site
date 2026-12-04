@@ -23,7 +23,7 @@ window.VISITLOG = "https://script.google.com/macros/s/AKfycbzPiRuMQ0x3xVLYvB8nBH
     var a=e.target.closest&&e.target.closest("a,button"); if(!a) return;
     var h=a.getAttribute("href")||"", t=(a.textContent||"").replace(/\s+/g," ").trim().slice(0,20);
     if(/kakao/i.test(h)) log(a.hasAttribute("data-fav")?"카톡(안내창)":"카톡");  // 11-20 즐겨찾기 안내창에서 누른 건 따로
-    else if(/^tel:/i.test(h) && !a.hasAttribute("data-cs")) log("전화");
+    else if(/^tel:/i.test(h)) log("전화");
     // 10-30: <button> 기본 type이 submit이라 '냉장가전'·'2구좌'·'더 보기' 탭까지 신청으로 잡히던 것 — 폼 안 버튼만
     else if((a.type==="submit"&&a.form)||/^ap(Send|Next)$|^goApply$/.test(a.id)||/상담 신청|신청하기|번호 남기기/.test(t)) log("신청 "+t);
   },true);
@@ -74,53 +74,4 @@ window.VISITLOG = "https://script.google.com/macros/s/AKfycbzPiRuMQ0x3xVLYvB8nBH
     };
     if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
   } catch (e) {}
-})();
-
-/* 신규 가입 전용 안내 (12-04 대표님 "기존 고객이 자꾸 전화와") — 상담 번호(010-2165-7015) 전화 버튼을 누르면
- * 바로 걸지 않고 작은 창: [신규 가입 상담 전화] / [이미 가입했어요 → 보람상조 고객센터 1588-7979].
- * 신규를 한 번 고르면 이 탭에서는 다시 안 묻는다. 통합관(/sam/)은 상조사가 여럿이라 고객센터 버튼 없이 안내만. */
-(function () {
-  var NUM = /^tel:0?1021657015$/;
-  var multi = /^\/sam\//.test(location.pathname);
-  var canLog = window.VISITLOG && !/^\/(bohum|boram22)\//.test(location.pathname);
-  function log(what) {
-    if (!canLog) return;
-    var body = JSON.stringify({site: location.host, page: ("클릭:" + what + " " + location.pathname).slice(0, 120),
-      q: location.search.slice(0, 400), ref: (document.referrer || "").slice(0, 300), ad: 0, ip: "", ua: navigator.userAgent.slice(0, 200)});
-    try { if (navigator.sendBeacon && navigator.sendBeacon(window.VISITLOG, new Blob([body], {type: "text/plain"}))) return; } catch (e) {}
-  }
-  function ok() { try { return sessionStorage.getItem("cs_new") === "1"; } catch (e) { return false; } }
-  function sheet(href) {
-    var old = document.getElementById("csSheet"); if (old) old.remove();
-    var w = document.createElement("div"); w.id = "csSheet";
-    w.style.cssText = "position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;";
-    var b = document.createElement("div");
-    b.setAttribute("role", "dialog"); b.setAttribute("aria-modal", "true"); b.setAttribute("aria-labelledby", "csT");
-    b.style.cssText = "width:100%;max-width:480px;box-sizing:border-box;background:#fff;color:#222;border-radius:18px 18px 0 0;" +
-      "padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));font:15px/1.5 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;";
-    var btn = "display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border-radius:12px;padding:14px 10px;font-weight:700;font-size:16px;margin-top:10px;";
-    b.innerHTML = '<p id="csT" style="margin:0;font-size:18px;font-weight:800">신규 가입 상담 전용 번호예요</p>' +
-      '<p style="margin:6px 0 4px;color:#555;font-size:14.5px">' + (multi
-        ? "이미 상조에 가입하신 분의 납입·해약·만기 환급·장례 행사 문의는 가입하신 상조회사 고객센터로 연락해 주세요."
-        : "이미 보람상조에 가입하신 분의 납입·해약·만기 환급·장례 행사 문의는 보람상조 고객센터로 연락해 주세요.") + '</p>' +
-      '<a data-cs="신규" href="' + href + '" style="' + btn + 'background:#2a6df4;color:#fff">신규 가입 상담 전화하기</a>' +
-      (multi ? "" : '<a data-cs="고객센터" href="tel:15887979" style="' + btn + 'background:#f1f3f5;color:#222">이미 가입했어요 · 보람상조 고객센터 1588-7979</a>') +
-      '<button type="button" data-cs="닫기" style="' + btn + 'background:none;border:0;color:#777;font-weight:500;font-size:14px;cursor:pointer">닫기</button>';
-    w.appendChild(b); document.body.appendChild(w);
-    w.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-cs]") : null;
-      if (e.target === w || (t && t.getAttribute("data-cs") === "닫기")) { log("전화창 닫음"); w.remove(); return; }
-      if (!t) return;
-      if (t.getAttribute("data-cs") === "신규") { try { sessionStorage.setItem("cs_new", "1"); } catch (x) {} log("전화(신규 확인)"); }
-      else log("고객센터 안내");
-      setTimeout(function () { w.remove(); }, 300);
-    });
-    document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { w.remove(); document.removeEventListener("keydown", k); } });
-    var first = b.querySelector("a"); if (first) first.focus();
-  }
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest("a[href^='tel:']") : null;
-    if (!a || a.hasAttribute("data-cs") || !NUM.test(a.getAttribute("href").replace(/[^0-9tel:]/g, "")) || ok()) return;
-    e.preventDefault(); e.stopPropagation(); sheet(a.getAttribute("href"));
-  }, true);
 })();
