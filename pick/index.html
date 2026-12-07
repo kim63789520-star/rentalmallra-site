@@ -296,7 +296,7 @@ footer a{text-decoration:none}
         <small>매달 내는 돈</small>
         <strong id="rM">59,800<em>원</em></strong>
         <p id="rP">200회 다 내면 총 <b>1,196만 원</b>,<br>세 조건을 채우면 만기에 이 돈을 <b>100% 돌려받아요</b></p>
-        <p class="cash" id="rC">가입하면 현금 <b>36만 원</b> 추가 지원 · 5구좌 모두 채우면 <b>100만 원</b></p>
+        <p class="cash" id="rC">가입하면 현금 <b>36만 원</b> 추가 지원<br>5구좌 모두 채우면 <b>100만 원</b></p>
       </div>
       <div class="fits"><b id="fitsT">이 금액으로 고르는 가전</b><a href="#all" id="fitsAll">모두 보기</a></div>
       <div class="strip" id="strip" aria-label="이 금액의 가전"></div>
@@ -499,7 +499,7 @@ footer a{text-decoration:none}
     document.querySelectorAll(".gch button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.g===g?"true":"false")});
     $("rM").innerHTML=won(MON[g])+"<em>원</em>";
     $("rP").innerHTML="200회 다 내면 총 <b>"+TOT[g]+"</b>,<br>세 조건을 채우면 만기에 이 돈을 <b>100% 돌려받아요</b>";
-    $("rC").innerHTML="가입하면 현금 <b>"+({"1구좌":"18만","2구좌":"36만","3구좌":"54만"}[g]||"")+" 원</b> 추가 지원 · 5구좌 모두 채우면 <b>100만 원</b>"; // 12-04 대표님: 1구좌당 18만, 5구좌 다 채우면 100만
+    $("rC").innerHTML="가입하면 현금 <b>"+({"1구좌":"18만","2구좌":"36만","3구좌":"54만"}[g]||"")+" 원</b> 추가 지원<br>5구좌 모두 채우면 <b>100만 원</b>"; // 12-04 대표님: 1구좌당 18만, 5구좌 다 채우면 100만
     if(!P.length) return;
     var L=P.filter(function(p){return p.gooja===g});
     // 12-04 대표님이 choose.html에서 직접 고른 가전·순서. 상품이 빠지면 그 칸만 건너뛰고, 다 빠지면 예전 방식(추천 먼저 12개)
