@@ -164,6 +164,10 @@ label.f input:focus{border-color:var(--taupe);outline:0}
 .free{margin-top:10px;text-align:center;font-size:12.5px;color:var(--sub)}
 .msg{margin-top:8px;font-size:13.5px;min-height:1em;text-align:center;font-weight:600}
 .msg.err{color:var(--err)}
+/* 12-07 막힌 칸 표시 — 버튼 아래 작은 글씨를 못 보고 4번 누른 일 */
+label.f input.bad,.chs.bad button{border-color:var(--err)}
+.agree.bad span{color:var(--err)}
+.toast.err{background:var(--err);white-space:normal;width:max-content;max-width:calc(100% - 32px);text-align:center;line-height:1.45;padding:11px 18px;font-size:14.5px}
 .sonly{display:none}
 .is-self .sonly{display:block}
 .is-self span.sonly{display:inline}
@@ -416,7 +420,7 @@ footer a{text-decoration:none}
     "3구좌":["uPTVZ01355_01_0001","149738","uPMPZ00073_01_0001","149716","144348","148180"]};
   var MON={"1구좌":29900,"2구좌":59800,"3구좌":89700}, TOT={"1구좌":"598만 원","2구좌":"1,196만 원","3구좌":"1,794만 원"};
   function isSel(p){return sel.indexOf(p)>=0}
-  function toast(t){var x=$("toast");x.textContent=t;x.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){x.classList.remove("on")},1700)}
+  function toast(t,err){var x=$("toast");x.textContent=t;x.classList.toggle("err",!!err);x.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){x.classList.remove("on")},err?3000:1700)}
 
   // 친구 대화 — 상품 구조를 쉽게 보여 주는 예시(맨 아래에 예시라고 밝힘)
   var CHAT=[["f","나 이번에 세탁기랑 건조기 싹 바꿨어 ㅎㅎ"],["m","오 부럽다… 목돈 꽤 들었겠는데?"],["f","아니? 한 번에 낸 돈은 없어"],["f","상조 가입하면서 <b>가전을 먼저 받았거든</b>"],["m","상조?? 그거 장례 때 쓰는 거 아냐?"],["f","응 그거 매달 나눠 내는 건데,<br>만기까지 다 내고 조건만 맞추면<br><b>낸 돈 100% 돌려받는대</b>"],["m","헐… 가전 쓰면서 돈도 돌려받는다고??"]];
@@ -586,23 +590,32 @@ footer a{text-decoration:none}
     ch[g.dataset.k]=b.textContent;g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})})})});
   E.birth.addEventListener("input",function(){var d=E.birth.value.replace(/[^0-9]/g,"").slice(0,8);E.birth.value=d.length<5?d:d.length<7?d.slice(0,4)+"."+d.slice(4):d.slice(0,4)+"."+d.slice(4,6)+"."+d.slice(6)});
   E.phone.addEventListener("input",function(){var d=E.phone.value.replace(/[^0-9]/g,"").slice(0,11);E.phone.value=d.length>7?d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4):d.length>3?d.slice(0,3)+"-"+d.slice(3):d});
+  // 막히면: 빠진 칸 빨간 테두리 + 그 칸으로 화면 이동 + 화면 가운데 안내(12-07)
+  function bad(el,t){
+    f.querySelectorAll(".bad").forEach(function(x){x.classList.remove("bad")});
+    el.classList.add("bad");
+    if(el.tagName==="INPUT") el.focus();
+    el.scrollIntoView({block:"center",behavior:"smooth"});
+    toast(t,true);return say(t,"err")}
+  f.addEventListener("input",function(e){var b=e.target.closest(".bad");if(b)b.classList.remove("bad")});
+  f.addEventListener("click",function(e){var b=e.target.closest(".chs.bad");if(b&&e.target.tagName==="BUTTON")b.classList.remove("bad")});
   function send(text){var cfg=window.TG||{};if(!cfg.relay)return Promise.reject();
     return fetch(cfg.relay,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type:"lead",text:text})}).then(function(r){return r.json()})}
   f.addEventListener("submit",function(ev){
     ev.preventDefault();
     var name=E.name.value.trim(), phone=E.phone.value.replace(/[^0-9]/g,""), now=new Date();
-    if(!name){E.name.focus();return say("이름을 적어 주세요.","err")}
-    if(!/^01[0-9]{8,9}$/.test(phone)){E.phone.focus();return say("휴대폰 번호 10~11자리를 적어 주세요.","err")}
+    if(!name) return bad(E.name,"이름을 적어 주세요.");
+    if(!/^01[0-9]{8,9}$/.test(phone)) return bad(E.phone,"휴대폰 번호 10~11자리를 적어 주세요.");
     if(SELF){
       var b=E.birth.value.replace(/[^0-9]/g,""), y=+b.slice(0,4), mo=+b.slice(4,6), dd=+b.slice(6,8), yr=now.getFullYear(), addr=E.addr.value.trim();
-      if(b.length!==8||y<yr-100||y>yr-14||mo<1||mo>12||dd<1||dd>31){E.birth.focus();return say("생년월일 8자리를 적어 주세요. 예) 19850315","err")}
-      if(!ch.sex) return say("성별을 골라 주세요.","err");
-      if(addr.length<5){E.addr.focus();return say("가전 설치 주소를 적어 주세요.","err")}
-      if(!ch.time) return say("가입 전화 받기 좋은 시간을 골라 주세요.","err");
-      if(!sel.length){toast("신청할 가전을 먼저 담아 주세요");$("all").scrollIntoView();return say("신청할 가전을 먼저 담아 주세요.","err")}
+      if(b.length!==8||y<yr-100||y>yr-14||mo<1||mo>12||dd<1||dd>31) return bad(E.birth,"생년월일 8자리를 적어 주세요. 예) 19850315");
+      if(!ch.sex) return bad(f.querySelector('.chs[data-k="sex"]'),"성별을 골라 주세요.");
+      if(addr.length<5) return bad(E.addr,"가전 설치 주소를 적어 주세요.");
+      if(!ch.time) return bad(f.querySelector('.chs[data-k="time"]'),"가입 전화 받기 좋은 시간을 골라 주세요.");
+      if(!sel.length){toast("신청할 가전을 먼저 담아 주세요",true);$("all").scrollIntoView();return say("신청할 가전을 먼저 담아 주세요.","err")}
     }
-    if(!E.agree.checked) return say("개인정보 수집·이용에 동의해야 신청할 수 있어요.","err");
-    if(!E.understand.checked) return say("월 납입 상품이라는 안내에 체크해 주세요.","err");
+    if(!E.agree.checked) return bad(E.agree.closest(".agree"),"개인정보 수집·이용에 동의해야 신청할 수 있어요.");
+    if(!E.understand.checked) return bad(E.understand.closest(".agree"),"월 납입 200회 상품이라는 안내에 체크해 주세요.");
     var nChk=document.querySelectorAll('#chk button[aria-pressed="true"]').length;
     var text, tail="\n월 납입 상품 안내 확인: 예"+(nChk?"\n30초 체크: "+nChk+"/5":"")+"\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+now.toLocaleString("ko-KR");
     if(SELF){
