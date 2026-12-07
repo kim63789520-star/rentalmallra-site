@@ -84,9 +84,9 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .res small{display:block;font-size:13px;color:#d8cbb9}
 .res strong{display:block;margin-top:4px;font-family:var(--disp);font-weight:700;font-size:38px;line-height:1.15;color:var(--hi)}
 .res strong em{font-style:normal;font-size:19px;color:#fff;margin-left:2px}
-.res p{margin-top:8px;font-size:13.5px;color:#e8dccb;line-height:1.55}
+.res p{margin-top:8px;font-size:14px;color:#e8dccb;line-height:1.6}
 .res p b{color:#fff}
-.res .cash{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#fff}
+.res .cash{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);color:#fff}
 .res .cash b{color:var(--hi)}
 .fits{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px}
 .fits b{font-size:15.5px;font-weight:750}
@@ -295,7 +295,7 @@ footer a{text-decoration:none}
       <div class="res" aria-live="polite">
         <small>매달 내는 돈</small>
         <strong id="rM">59,800<em>원</em></strong>
-        <p id="rP">200회 다 내면 총 <b>1,196만 원</b>,<br>세 조건을 채우면 만기에 이 돈을 <b>100% 돌려받아요</b></p>
+        <p id="rP">200회 다 내면 총 <b>1,196만 원</b><br>세 조건 채우면 만기에 <b>100% 환급</b></p>
         <p class="cash" id="rC">가입하면 현금 <b>36만 원</b> 추가 지원<br>5구좌 모두 채우면 <b>100만 원</b></p>
       </div>
       <div class="fits"><b id="fitsT">이 금액으로 고르는 가전</b><a href="#all" id="fitsAll">모두 보기</a></div>
@@ -498,7 +498,7 @@ footer a{text-decoration:none}
     calcG=g;
     document.querySelectorAll(".gch button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.g===g?"true":"false")});
     $("rM").innerHTML=won(MON[g])+"<em>원</em>";
-    $("rP").innerHTML="200회 다 내면 총 <b>"+TOT[g]+"</b>,<br>세 조건을 채우면 만기에 이 돈을 <b>100% 돌려받아요</b>";
+    $("rP").innerHTML="200회 다 내면 총 <b>"+TOT[g]+"</b><br>세 조건 채우면 만기에 <b>100% 환급</b>";
     $("rC").innerHTML="가입하면 현금 <b>"+({"1구좌":"18만","2구좌":"36만","3구좌":"54만"}[g]||"")+" 원</b> 추가 지원<br>5구좌 모두 채우면 <b>100만 원</b>"; // 12-04 대표님: 1구좌당 18만, 5구좌 다 채우면 100만
     if(!P.length) return;
     var L=P.filter(function(p){return p.gooja===g});
