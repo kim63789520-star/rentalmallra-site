@@ -175,6 +175,8 @@ label.f input:focus{border-color:var(--taupe);outline:0}
 /* 12-07 막힌 칸 표시 — 버튼 아래 작은 글씨를 못 보고 4번 누른 일 */
 label.f input.bad,.chs.bad button{border-color:var(--err)}
 .agree.bad span{color:var(--err)}
+.is-self .agree.sonly{display:flex}
+.qnote{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:13px;line-height:1.5;color:var(--sub);text-align:center}
 .toast.err{background:var(--err);white-space:normal;width:max-content;max-width:calc(100% - 32px);text-align:center;line-height:1.45;padding:11px 18px;font-size:14.5px}
 .sonly{display:none}
 .is-self .sonly{display:block}
@@ -359,7 +361,8 @@ footer a{text-decoration:none}
         </div>
         <label class="agree"><input type="checkbox" name="agree"><span>[필수] 개인정보 수집·이용에 동의합니다
           <details><summary>내용 보기</summary><span class="qonly">수집 항목: 이름·휴대폰번호(필수), 상담 희망 시간(선택)</span><span class="sonly">수집 항목(필수): 이름, 휴대폰번호, 생년월일, 성별, 설치 주소, 상담 희망 시간</span> (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다) · 이용 목적: 가전결합 멤버십 <span class="qonly">상담 연락</span><span class="sonly">가입 신청 확인과 상담 연락</span> · 보유 기간: 접수일로부터 90일 보관 후 파기 · 동의를 거부할 수 있으나, 거부하면 온라인 신청이 제한됩니다. <a href="../privacy.html">개인정보처리방침</a></details></span></label>
-        <label class="agree"><input type="checkbox" name="understand"><span>[필수] 가전을 그냥 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이라는 걸 알고 신청해요</span></label>
+        <label class="agree sonly"><input type="checkbox" name="understand"><span>[필수] 가전을 그냥 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이라는 걸 알고 신청해요</span></label>
+        <p class="qnote qonly">가전만 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이에요.</p>
         <button class="go" type="submit"><span class="qonly">상담 신청하기</span><span class="sonly">가입 신청서 보내기</span></button>
         <p class="free"><span class="qonly">상담 신청만으로는 가입되지 않아요</span><span class="sonly">신청서 작성만으로는 가입되지 않아요 · 만 25~70세 미만 · 신용 1~7등급</span></p>
         <p class="msg" id="msg" role="status"></p>
@@ -639,7 +642,7 @@ footer a{text-decoration:none}
       if(!sel.length){toast("신청할 가전을 먼저 담아 주세요",true);$("all").scrollIntoView();return say("신청할 가전을 먼저 담아 주세요.","err")}
     }
     if(!E.agree.checked) return bad(E.agree.closest(".agree"),"개인정보 수집·이용에 동의해야 신청할 수 있어요.");
-    if(!E.understand.checked) return bad(E.understand.closest(".agree"),"월 납입 200회 상품이라는 안내에 체크해 주세요.");
+    if(SELF&&!E.understand.checked) return bad(E.understand.closest(".agree"),"월 납입 200회 상품이라는 안내에 체크해 주세요.");
     var nChk=document.querySelectorAll('#chk button[aria-pressed="true"]').length;
     var text, tail="\n월 납입 상품 안내 확인: 예"+(nChk?"\n30초 체크: "+nChk+"/5":"")+"\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+now.toLocaleString("ko-KR");
     if(SELF){
