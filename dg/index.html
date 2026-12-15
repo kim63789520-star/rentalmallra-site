@@ -5,100 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>가전 먼저 받고 만기에 환급 | 보람상조피플 가전결합 멤버십</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ECEFF2">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="로보락·스탠바이미 등 최신 가전을 먼저 쓰고, 세 가지 조건을 채우면 만기에 납입금을 환급받는 보람상조피플 가전결합 멤버십 상담.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<!-- 당근 광고 전용 랜딩 v2 (12-02 대표님 "개후졌는데?" → 다시). 중심 = 통장 카드(매달 → 200회 → 만기 환급, 조건 세 개는 도장). 문구는 메인 승인 문구 그대로 -->
+<!-- 당근 광고 전용 랜딩 v3 (12-02 대표님 "너무 AI고 후져" → 흰 바탕·줄로 나눈 표·검정 버튼. 초록은 환급 숫자에만). 문구는 메인 승인 문구 그대로 -->
 <style>
-:root{--green:#0E6B57;--green-d:#0A5242;--red:#C8372D;--ink:#1F2933;--sub:#5F6B7A;--stage:#ECEFF2;--line:#DCE1E7;--kakao:#FEE500}
+:root{--green:#0E6B57;--green-d:#0A5242;--red:#C2410C;--ink:#141414;--sub:#6e6b66;--faint:#9b978f;--tile:#f4f3f0;--line:#e3e0da;--line2:#cfcbc3;--kakao:#FEE500}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--stage);-webkit-tap-highlight-color:transparent;word-break:keep-all;line-height:1.5}
-.w{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:96px}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;-webkit-tap-highlight-color:transparent;word-break:keep-all;line-height:1.55;font-variant-numeric:tabular-nums}
+.w{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:92px}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+img{display:block;max-width:100%}
+h1,h2{letter-spacing:-.02em;text-wrap:balance}
 
 /* 머리 */
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--stage)}
-.top b{font-size:15px;font-weight:800;letter-spacing:-.2px}
-.top a{font-size:13px;font-weight:700;text-decoration:none;background:var(--kakao);border-radius:999px;padding:7px 12px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+.top b{font-size:15px;font-weight:700}
+.top a{font-size:13px;font-weight:700;text-decoration:none;background:var(--kakao);border-radius:8px;padding:8px 12px}
 
-/* 쇼룸 */
-.stage{background:var(--stage);padding:4px 20px 92px;text-align:center}
-.stage h1{font-size:26px;line-height:1.32;font-weight:800;letter-spacing:-.8px}
-.stage .lead{font-size:15px;color:var(--sub);margin-top:6px}
-.stage .ph{margin:18px auto 0;width:78%;max-width:300px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-.stage .ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.stage .nm{font-size:16px;font-weight:700;margin-top:4px}
+/* 첫 화면: 제품 */
+.hero{padding:28px 20px 0}
+.hero h1{font-size:27px;line-height:1.3;font-weight:700}
+.hero .lead{font-size:15px;color:var(--sub);margin-top:8px}
+.hero .ph{margin:22px auto 0;width:72%;max-width:280px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.hero .ph img{width:100%;height:100%;object-fit:contain}
+.hero .nm{font-size:16px;font-weight:600;margin-top:4px;text-align:center}
 
-/* 통장 카드 — 이 페이지의 하나 */
-.book{position:relative;margin:-76px 16px 0;background:var(--green);color:#fff;border-radius:18px;padding:20px 20px 18px;box-shadow:0 18px 40px -18px rgba(14,107,87,.7)}
-.book .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;opacity:.85;border-bottom:1px dashed rgba(255,255,255,.35);padding-bottom:10px}
-.book .row{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.35)}
-.book .row:last-of-type{border:0}
-.book dt{font-size:13.5px;opacity:.85}
-.book dd{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
-.book .mo{font-size:38px;letter-spacing:-1px;line-height:1.1}
-.book .mo small,.book .tot small{font-size:16px;font-weight:700;margin-left:1px}
-.book .tot{font-size:24px;letter-spacing:-.5px}
-.stamps{display:flex;gap:8px;margin-top:14px}
-.stamp{flex:1;border:2px solid #fff;border-radius:10px;padding:8px 4px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.3;background:rgba(255,255,255,.06)}
-.stamp:nth-child(1){transform:rotate(-3deg)}.stamp:nth-child(2){transform:rotate(2deg)}.stamp:nth-child(3){transform:rotate(-1.5deg)}
-.book .fine{font-size:12px;opacity:.8;margin-top:12px;line-height:1.55}
-@media (prefers-reduced-motion:no-preference){
-  .stamp{animation:press .42s cubic-bezier(.2,1.6,.4,1) both}
-  .stamp:nth-child(1){animation-delay:.25s}.stamp:nth-child(2){animation-delay:.4s}.stamp:nth-child(3){animation-delay:.55s}
-  @keyframes press{from{opacity:0;transform:scale(1.6) rotate(-8deg)}}
-}
+/* 납입 요약 — 줄로 나눈 표 */
+.book{margin:22px 20px 0;border-top:1px solid var(--ink)}
+.book .cap{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);padding:10px 0;border-bottom:1px solid var(--line)}
+.book .row{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.book dt{font-size:14px;color:var(--sub)}
+.book dd{text-align:right;font-weight:700}
+.book .mo{font-size:30px;letter-spacing:-.02em;line-height:1.1}
+.book .mo small,.book .tot small{font-size:15px;font-weight:600;margin-left:1px;color:var(--sub)}
+.book .tot{font-size:22px;letter-spacing:-.01em;color:var(--green)}
+.cond{margin:18px 20px 0}
+.cond h2{font-size:15px;font-weight:700;margin-bottom:8px}
+.cond ul{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
+.cond li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:600}
+.cond li i{width:20px;height:20px;border-radius:50%;background:var(--green);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.cond li i::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.cond .fine{font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.6}
 
 /* 가전 고르기 — 줄 목록 */
-.sec{padding:34px 20px 0}
-.sec h2{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.sec{padding:36px 20px 0}
+.sec h2{font-size:20px;font-weight:700}
 .sec .sub{font-size:14px;color:var(--sub);margin-top:4px}
-.list{margin-top:14px;border-top:1px solid var(--line)}
-.it{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.it img{width:72px;height:72px;object-fit:contain;background:var(--stage);border-radius:12px;mix-blend-mode:multiply}
+.list{margin-top:14px;border-top:1px solid var(--ink)}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative}
+.it img{width:64px;height:64px;object-fit:contain;mix-blend-mode:multiply}
 .it .t{font-size:15px;font-weight:600;line-height:1.35}
-.it .g{display:block;font-size:12.5px;color:var(--sub);font-weight:500;margin-top:2px}
-.it .p{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.it[aria-checked=true]{background:#F1F7F5;box-shadow:inset 4px 0 0 var(--green)}
-.it[aria-checked=true] .p{color:var(--green)}
-.it.etc{grid-template-columns:72px 1fr}
-.it.etc .ic{width:72px;height:72px;border-radius:12px;background:var(--stage);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--sub)}
+.it .g{display:block;font-size:12.5px;color:var(--sub);font-weight:400;margin-top:2px}
+.it .p{font-size:15px;font-weight:700;white-space:nowrap}
+.it[aria-checked=true]{background:#fff}
+.it[aria-checked=true]::before{content:"";position:absolute;left:-8px;top:12px;bottom:12px;width:3px;background:var(--ink);border-radius:2px}
+.it[aria-checked=true] .t{font-weight:700}
+.it[aria-checked=true] .p::after{content:"선택";font-size:11px;font-weight:600;color:#fff;background:var(--ink);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.it.etc{grid-template-columns:64px 1fr}
+.it.etc .ic{width:64px;height:64px;border-radius:12px;background:var(--tile);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--sub)}
 .more{font-size:13.5px;color:var(--sub);margin-top:12px}
-.more a{font-weight:700}
+.more a{font-weight:600;color:var(--ink)}
 
 /* 신청 */
-.form{margin:34px 16px 0;border:2px solid var(--ink);border-radius:18px;padding:22px 18px}
-.form h2{font-size:20px;font-weight:800;letter-spacing:-.4px}
-.chosen{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--stage);border-radius:12px;padding:8px 10px}
+.form{margin:36px 20px 0;padding-top:28px;border-top:1px solid var(--ink)}
+.form h2{font-size:20px;font-weight:700}
+.chosen{display:flex;gap:12px;align-items:center;margin-top:14px;background:var(--tile);border-radius:12px;padding:10px 12px}
 .chosen img{width:44px;height:44px;object-fit:contain;mix-blend-mode:multiply}
-.chosen div{font-size:14px;font-weight:700;line-height:1.35}
+.chosen div{font-size:14px;font-weight:600;line-height:1.35}
 .chosen small{display:block;font-weight:600;color:var(--green)}
-.form label.l{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
-.form input[type=text],.form input[type=tel]{width:100%;height:52px;border:1.5px solid #C9D0D8;border-radius:12px;padding:0 14px;font:inherit;font-size:17px}
-.form input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(14,107,87,.18)}
+.form label.l{display:block;font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--sub)}
+.form input[type=text],.form input[type=tel]{width:100%;height:52px;border:1px solid var(--line2);border-radius:10px;padding:0 14px;font:inherit;font-size:17px;background:#fff}
+.form input:focus{border-color:var(--ink);outline:none}
 .agree{display:grid;grid-template-columns:22px 1fr;gap:8px;margin-top:16px;font-size:13px;color:var(--sub);line-height:1.55}
-.agree input{width:20px;height:20px;accent-color:var(--green);margin-top:1px}
+.agree input{width:20px;height:20px;accent-color:var(--ink);margin-top:1px}
 .agree b{color:var(--ink)}
-.go{width:100%;height:58px;border:0;border-radius:14px;background:var(--green);color:#fff;font:inherit;font-size:18px;font-weight:800;margin-top:16px;cursor:pointer}
-.go:active{background:var(--green-d)}
+.go{width:100%;height:56px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700;margin-top:16px;cursor:pointer}
+.go:active{background:#2b2a28}
 .go:disabled{opacity:.6}
-.msg{font-size:14px;margin-top:10px;font-weight:700;min-height:21px}
+.msg{font-size:14px;margin-top:10px;font-weight:600;min-height:21px}
 .msg.ok{color:var(--green)}.msg.err{color:var(--red)}
 .alt{display:flex;gap:8px;margin-top:6px}
-.alt a{flex:1;display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--line)}
+.alt a{flex:1;display:flex;align-items:center;justify-content:center;height:48px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line2)}
 .alt a.kk{background:var(--kakao);border-color:var(--kakao)}
-.form .fine{font-size:12.5px;color:var(--sub);margin-top:12px;line-height:1.55}
+.form .fine{font-size:12.5px;color:var(--sub);margin-top:12px;line-height:1.6}
 
 /* 묻고 답하기 */
-.faq{margin-top:34px;padding:0 20px}
-.faq h2{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+.faq{margin-top:36px;padding:0 20px}
+.faq h2{font-size:20px;font-weight:700;margin-bottom:6px}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:15px 28px 15px 0;font-size:15px;font-weight:700;position:relative}
+.faq summary{list-style:none;cursor:pointer;padding:15px 28px 15px 0;font-size:15px;font-weight:600;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";position:absolute;right:2px;top:12px;font-size:20px;color:var(--sub);font-weight:400}
-.faq details[open] summary:after{content:"−"}
+.faq summary:after{content:"";position:absolute;right:6px;top:19px;width:9px;height:9px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transition:transform .25s}
+.faq details[open] summary:after{transform:rotate(-135deg);top:24px}
 .faq p{font-size:14.5px;color:var(--sub);line-height:1.7;padding-bottom:16px}
 
 footer{font-size:12px;color:var(--sub);line-height:1.75;padding:28px 20px 0}
@@ -106,16 +107,16 @@ footer a{color:var(--sub)}
 
 /* 아래 바 — 본문 폭에 맞춤 */
 .bar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 2fr;gap:8px;z-index:9}
-.bar a{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none}
+.bar a{display:flex;align-items:center;justify-content:center;height:50px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none}
 .bar .kk{background:var(--kakao)}
-.bar .ap{background:var(--green);color:#fff}
+.bar .ap{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
 <div class="w">
   <div class="top"><b>보람상조피플 가전결합 멤버십</b><a href="http://pf.kakao.com/_xowzxhX/chat" target="_blank" rel="noopener">카톡 문의</a></div>
 
-  <section class="stage">
+  <section class="hero">
     <h1>가전은 먼저 쓰고,<br>낸 돈은 만기에 돌려받기</h1>
     <p class="lead">상조에 가입하면 원하는 가전을 먼저 보내 드려요</p>
     <div class="ph"><img id="heroImg" src="../img/uPVAZ00311_01_0001.jpg" alt="로보락 S10 MaxV Ultra (화이트)"></div>
@@ -123,15 +124,20 @@ footer a{color:var(--sub)}
   </section>
 
   <div class="book" aria-label="납입과 환급 안내">
-    <div class="hd"><span id="bkG">2구좌 기준</span><span>보람상조피플 가전결합</span></div>
+    <div class="cap"><span id="bkG">2구좌 기준</span><span>보람상조피플 가전결합</span></div>
     <dl>
       <div class="row"><dt>매달 내는 돈</dt><dd class="mo" id="bkMo">59,800<small>원</small></dd></div>
       <div class="row"><dt>내는 횟수</dt><dd>200회 (가전 렌탈 60개월 포함)</dd></div>
       <div class="row"><dt>만기에 돌려받는 납입금</dt><dd class="tot" id="bkTot">1,196<small>만원</small></dd></div>
     </dl>
-    <div class="stamps" aria-label="환급 조건 세 가지">
-      <span class="stamp">200회<br>완납</span><span class="stamp">행사·부가서비스<br>미사용</span><span class="stamp">만기 익월 이후<br>해약 신청</span>
-    </div>
+  </div>
+  <div class="cond">
+    <h2>환급 조건 세 가지</h2>
+    <ul aria-label="환급 조건 세 가지">
+      <li><i></i><span>200회 완납</span></li>
+      <li><i></i><span>행사·부가서비스 미사용</span></li>
+      <li><i></i><span>만기 익월 이후 해약 신청</span></li>
+    </ul>
     <p class="fine">세 조건을 모두 채우면 납입금 100% 환급이 적용됩니다. 렌탈 의무기간 60개월 안에 해지하면 남은 렌탈료를 한 번에 내야 하고, 중도 해약하면 환급금이 납입금보다 적습니다.</p>
   </div>
 
@@ -163,7 +169,7 @@ footer a{color:var(--sub)}
     <h2>자주 묻는 것</h2>
     <details><summary>가전 렌탈인가요, 상조인가요?</summary><p>가전 렌탈과 상조가 결합된 선불식 할부거래 상품입니다. 렌탈 기간 60개월 동안은 출금이 상조 납입금과 렌탈료 두 건으로 나뉘지만, 합계는 안내한 매달 금액과 같습니다.</p></details>
     <details><summary>얼마 동안 내나요?</summary><p>200회, 16년 8개월입니다. 1구좌는 매달 29,900원씩 총 598만원이고, 가전에 따라 2구좌나 3구좌가 됩니다.</p></details>
-    <details><summary>누가 가입할 수 있나요?</summary><p>만 25세부터 70세 미만, 신용 1~7등급이면 상담 뒤 가입을 진행할 수 있습니다.</p></details>
+    <details><summary>누가 가입할 수 있나요?</summary><p>만 24세부터 74세까지, 신용 KCB 620점 이상이면 상담 뒤 가입을 진행할 수 있습니다.</p></details>
     <details><summary>중간에 그만두면요?</summary><p>중도 해약하면 환급금이 납입금보다 적고, 렌탈 의무기간 60개월 안에 해지하면 남은 렌탈료를 한 번에 냅니다. 오래 유지하기 어려우시면 적금이나 일반 렌탈이 나을 수 있습니다.</p></details>
   </section>
 

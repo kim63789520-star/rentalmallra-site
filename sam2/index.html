@@ -796,7 +796,7 @@ const BANDS = [[0, 39999], [50000, 59999], [60000, 69999], [70000, 89999], [9000
 const LABEL={co:"상조사",cat:"카테고리",brand:"브랜드",gj:"구좌수",price:"월 납입금"};
 const SHOW={brand:20};
 const COLOR={"보람상조피플":"var(--c-boram)","소노아임레디":"var(--c-sono)","더리본상조":"var(--c-the)"};
-const SUB={"보람상조피플":"만기 200회 · 만 25~70세 미만","소노아임레디":"스마트케어 · 180개월 납입 + 20개월 거치(납입 없음) · 만 20~74세","더리본상조":"만기 188회 · 만 20~74세"};
+const SUB={"보람상조피플":"만기 200회 · 만 24~74세","소노아임레디":"스마트케어 · 180개월 납입 + 20개월 거치(납입 없음) · 만 20~74세","더리본상조":"만기 188회 · 만 20~74세"};
 let sel={co:[],cat:[],brand:[],gj:[],price:[]}, q="", sort="def", shown=0;
 var UP=new URLSearchParams(location.search);
 var IDS=UP.get("ids")?UP.get("ids").split(/[.,]/).filter(Boolean):null;
