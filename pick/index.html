@@ -38,6 +38,14 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .hcash{display:inline-block;margin-top:14px;background:#fff;border:1.5px solid var(--hi);border-radius:14px;padding:10px 18px;font-size:15px;font-weight:650;color:var(--ink)}
 .hcash b{font-family:var(--disp);font-size:21px;color:var(--pink-d)}
 .hcash small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--faint)}
+/* 12-17 전환율 — 광고(하루 약 천원)와 첫 화면 맞추기·상담 동선 */
+.hero p.hday{margin-top:12px;color:var(--ink);font-size:15.5px;font-weight:650}
+.hero p.hday b{font-family:var(--disp);font-size:19px;color:var(--pink-d);letter-spacing:-.01em}
+.cta .sm2{display:block;margin-top:3px;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0;opacity:.86}
+.ctabox{display:grid;gap:2px;margin-top:16px;background:#fff;border:1.5px dashed var(--line-2);border-radius:18px;padding:14px 16px}
+.ctabox b{display:block;font-size:15.5px;font-weight:750}
+.ctabox span{display:block;margin-top:3px;font-size:13px;color:var(--sub);line-height:1.5}
+.ctabox .cta{margin-top:10px}
 /* 12-07 상담 신청 쉽게 — 중간 버튼 */
 .cta{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:15px;background:var(--taupe);color:#fff;font-family:var(--disp);font-weight:700;font-size:17px;cursor:pointer}
 .ctas{margin-top:8px;text-align:center;font-size:13px;color:var(--sub)}
@@ -257,7 +265,10 @@ footer a{text-decoration:none}
     <span class="pill">이런 얘기, 들어 보셨어요?</span>
     <h1>가전 먼저 쓰고,<br>낸 돈은 <span class="mark">만기에 돌려받는다고?</span></h1>
     <p>친구한테 이 얘기 듣고 처음엔 안 믿었어요</p>
-    <div class="hcash">12월 한정 · 가입하면 현금 최대 <b>80만 원</b>*<small>*5구좌 모두 채울 때(1구좌 15만 원) · 12월 31일 가입 신청까지 · 가전 설치한 다음 달 말일 지급</small></div>
+    <p class="hday">1구좌 월 <b>29,900원</b> · 하루 약 <b>1,000원</b>으로 시작</p>
+    <div class="hcash">12월 한정 · 가입하면 현금 최대 <b>100만 원</b>*<small>*5구좌를 모두 채울 때(1구좌 15만 원) · 12월 31일 가입 신청까지 · 가전 설치한 다음 달 말일 지급</small></div>
+    <button type="button" class="cta" data-go="q">상담 신청하고 내 조건 받아 보기<span class="sm2">이름·번호만 남기면 돼요 · 1분</span></button>
+    <p class="ctas">가전은 안 골라도 돼요 · 조건을 정리해서 먼저 연락드려요</p>
     <div class="chat" aria-label="친구와 나눈 대화">
       <div class="hd"><span>💬 친구랑 카톡</span><button type="button" id="replay">다시 보기</button></div>
       <div class="msgs" id="msgs" aria-live="polite"></div>
@@ -280,32 +291,33 @@ footer a{text-decoration:none}
         <li><i>2</i><b>가전은 가입하면서 먼저 받아요</b><span>가전 렌탈(60개월)이 결합돼 있어서, 월 납입금 안에 렌탈료가 들어 있어요</span></li>
         <li><i>3</i><b>세 조건을 채우면 만기에 낸 돈 100% 환급</b><span>행사·부가서비스 미사용 · 200회 완납 · 만기 익월 이후 해약 신청</span></li>
       </ol>
-      <p class="note">예·적금이 아니에요. 60개월 안에 해지하면 남은 렌탈료를 한 번에 내야 해요.</p>
+      <p class="note">가전 렌탈(60개월)이 결합된 상조 상품이에요 · 자세한 조건은 아래 ‘가입 전에 꼭 확인하세요’에 정리해 뒀어요</p>
     </div>
   </section>
 
   <section class="blk" id="calc">
     <h2 class="t">우리 집 가전은<br>매달 얼마일까?</h2>
-    <p class="s">구좌를 골라 보세요</p>
+    <p class="s">1구좌 월 29,900원 · 하루 약 1,000원부터 · 구좌를 골라 보세요</p>
     <div class="calc">
       <span class="lb">구좌</span>
       <div class="gch" role="group" aria-label="구좌 고르기">
-        <button type="button" data-g="1구좌" aria-pressed="false">1구좌</button>
-        <button type="button" data-g="2구좌" aria-pressed="true">2구좌</button>
+        <button type="button" data-g="1구좌" aria-pressed="true">1구좌</button>
+        <button type="button" data-g="2구좌" aria-pressed="false">2구좌</button>
         <button type="button" data-g="3구좌" aria-pressed="false">3구좌</button>
       </div>
       <div class="res" aria-live="polite">
         <small>매달 내는 돈</small>
-        <strong id="rM">59,800<em>원</em></strong>
-        <p id="rP">200회 다 내면 총 <b>1,196만 원</b><br>세 조건 채우면 만기에 <b>100% 환급</b></p>
-        <p class="cash" id="rC">가입하면 현금 <b>30만 원</b> 추가 지원<br>5구좌 모두 채우면 <b>80만 원</b></p>
+        <strong id="rM">29,900<em>원</em></strong>
+        <p id="rP">200회 다 내면 총 <b>598만 원</b><br>세 조건 채우면 만기에 <b>100% 환급</b></p>
+        <p class="cash" id="rC">가입하면 현금 <b>15만 원</b> 추가 지원<br>5구좌 모두 채우면 <b>100만 원</b></p>
       </div>
       <div class="fits"><b id="fitsT">이 금액으로 고르는 가전</b><a href="#all" id="fitsAll">모두 보기</a></div>
       <div class="strip" id="strip" aria-label="이 금액의 가전"></div>
       <p class="fine">한 번 누르면 담기고, 한 번 더 누르면 빠져요. 제품 이미지는 실제와 다를 수 있어요.</p>
+      <p class="fine">현금 지원: 1구좌 15만 · 2구좌 30만 · 3구좌 45만 · 4구좌 60만 · 5구좌 100만 원(12월 31일 가입 신청까지)<br>1구좌 월 29,900원은 한 달 30일로 나누면 하루 약 997원 꼴이에요.</p>
     </div>
-    <button type="button" class="cta" data-go="q">이 금액으로 상담 받아 보기</button>
-    <p class="ctas">이름·번호만 남기시면 조건을 정리해서 먼저 연락드려요 · 가전은 안 골라도 돼요</p>
+    <button type="button" class="cta" data-go="q">이 금액으로 상담 신청하기<span class="sm2">이름·번호만 남기면 돼요 · 1분</span></button>
+    <p class="ctas">조건을 정리해서 먼저 연락드려요 · 가전은 안 골라도 돼요</p>
   </section>
 
   <section class="blk">
@@ -324,6 +336,10 @@ footer a{text-decoration:none}
   <section class="blk" id="all">
     <h2 class="t">가전 고르기</h2>
     <p class="s">이름으로 찾거나 종류로 거르세요. 2개까지 담을 수 있어요.</p>
+    <div class="ctabox">
+      <div><b>204종 다 안 보셔도 괜찮아요</b><span>가전은 상담 받고 나서 골라도 돼요. 이름·번호만 남기면 조건부터 정리해서 연락드려요.</span></div>
+      <button type="button" class="cta" data-go="q">상담 먼저 신청하기</button>
+    </div>
     <div class="find" id="findBox"><input id="qq" type="search" placeholder="예) 로봇청소기, 스타일러, 삼성" aria-label="가전 검색" autocomplete="off"><button type="button" id="qx" aria-label="검색어 지우기">×</button></div>
     <div class="seg" role="group" aria-label="구좌로 거르기">
       <button type="button" data-g="" aria-pressed="true">전체</button>
@@ -390,7 +406,7 @@ footer a{text-decoration:none}
   <section class="blk" id="cond">
     <h2 class="t">가입 전에 꼭 확인하세요</h2>
     <ul class="cond">
-      <li><b>12월 한정 · 현금 지원은 1구좌 15만 원, 5구좌를 모두 채우면 80만 원</b><span>1구좌 15만 · 2구좌 30만 · 3구좌 45만 · 4구좌 60만 · 5구좌 80만 원. 12월 31일까지 가입 신청한 분께, 가전을 설치한 다음 달 말일에 지급해요.</span></li>
+      <li><b>12월 한정 · 현금 지원은 1구좌 15만 원, 5구좌를 모두 채우면 100만 원</b><span>1구좌 15만 · 2구좌 30만 · 3구좌 45만 · 4구좌 60만 · 5구좌 100만 원. 12월 31일까지 가입 신청한 분께, 가전을 설치한 다음 달 말일에 지급해요.</span></li>
       <li><b>만기 100% 환급은 세 조건을 모두 채울 때만</b><span>행사·부가서비스 미사용, 만기 200회 완납, 만기 익월 이후 해약 신청. 하나라도 빠지면 환급 대상이 아니에요.</span></li>
       <li><b>처음 60개월은 해지하기 어려워요</b><span>60개월 의무납입기간 안에 해지하면 남은 렌탈료를 한 번에 내야 해요. 이 기간엔 가전 소유권이 렌탈사에 있어요.</span></li>
       <li><b>렌탈료가 따로 더 나가지 않아요</b><span>60개월 동안 출금이 상조 납입금·렌탈료 두 건으로 나뉘지만, 합계가 구좌별 월 납입금과 같아요.</span></li>
@@ -430,7 +446,7 @@ footer a{text-decoration:none}
   var won=function(n){return n.toLocaleString("ko-KR")};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var HOT="__hot__", P=[], sel=[], fG="", fC=HOT, fQ="", sortLow=false, shown=0, STEP=20, calcG="2구좌", lead=null;
+  var HOT="__hot__", P=[], sel=[], fG="", fC=HOT, fQ="", sortLow=false, shown=0, STEP=20, calcG="1구좌", lead=null;
   var IMG=function(p){return "../"+p.thumb};
   var FEATURE={ // 첫 화면 구좌 줄 — 대표님 선택 (12-04, choose.html)
     "1구좌":["138079","149710","115129","150384","150389","105999","115144"],
@@ -502,7 +518,7 @@ footer a{text-decoration:none}
     document.querySelectorAll(".gch button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.g===g?"true":"false")});
     $("rM").innerHTML=won(MON[g])+"<em>원</em>";
     $("rP").innerHTML="200회 다 내면 총 <b>"+TOT[g]+"</b><br>세 조건 채우면 만기에 <b>100% 환급</b>";
-    $("rC").innerHTML="가입하면 현금 <b>"+({"1구좌":"15만","2구좌":"30만","3구좌":"45만"}[g]||"")+" 원</b> 추가 지원<br>5구좌 모두 채우면 <b>80만 원</b>"; // 12-15 대표님: 15·30·45·60·80만 (옛 18만·100만)
+    $("rC").innerHTML="가입하면 현금 <b>"+({"1구좌":"15만","2구좌":"30만","3구좌":"45만"}[g]||"")+" 원</b> 추가 지원<br>5구좌 모두 채우면 <b>100만 원</b>"; // 12-17 대표님: 1~4구좌 15·30·45·60만 그대로, 5구좌만 100만 (12-15 80만 → 12-17 100만)
     if(!P.length) return;
     var L=P.filter(function(p){return p.gooja===g});
     // 12-04 대표님이 choose.html에서 직접 고른 가전·순서. 상품이 빠지면 그 칸만 건너뛰고, 다 빠지면 예전 방식(추천 먼저 12개)
@@ -588,7 +604,7 @@ footer a{text-decoration:none}
       var b=document.createElement("button");b.type="button";b.textContent=(k===HOT?"🔥 인기 최고":(k||"모든 종류"))+" "+n;b.dataset.k=k;b.setAttribute("aria-pressed",k===fC?"true":"false");
       b.addEventListener("click",function(){c.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});fC=k;render(true)});c.appendChild(b)});
     var m2=location.search.match(/[?&]pick=([^&#]+)/); lead=m2&&P.filter(function(p){return p.id===decodeURIComponent(m2[1])})[0]||null;
-    calc(lead?lead.gooja:"2구좌");
+    calc(lead?lead.gooja:"1구좌");
     if(lead) toggle(lead,true);
     render(true); sync();
   }).catch(function(){$("count").textContent="가전 목록을 못 불러왔어요";$("grid").innerHTML='<p class="empty"><a href="../">전체 가전 보기</a></p>';sync()});
