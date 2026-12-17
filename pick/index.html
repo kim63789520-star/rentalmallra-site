@@ -116,7 +116,9 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .find button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:var(--bg);color:var(--sub);font-size:16px;cursor:pointer;display:none}
 .find.has button{display:block}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;padding:4px;background:#ece4d7;border-radius:14px}
-.seg button{border:0;background:transparent;border-radius:10px;padding:9px 0;font-size:14px;font-weight:650;color:var(--sub);cursor:pointer}
+.seg button{border:0;background:transparent;border-radius:10px;padding:8px 0;font-size:13.5px;font-weight:650;color:var(--sub);cursor:pointer;line-height:1.25}
+.seg button small{display:block;margin-top:1px;font-size:11px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--faint)}
+.seg button[aria-pressed=true] small{color:var(--sub)}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:780;box-shadow:0 1px 3px rgba(47,39,31,.12)}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:10px -20px 0;padding:0 20px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -289,10 +291,10 @@ footer a{text-decoration:none}
     <p class="s">이름으로 찾거나 종류로 거르세요. 2개까지 담을 수 있어요.</p>
     <div class="find" id="findBox"><input id="qq" type="search" placeholder="예) 로봇청소기, 스타일러, 삼성" aria-label="가전 검색" autocomplete="off"><button type="button" id="qx" aria-label="검색어 지우기">×</button></div>
     <div class="seg" role="group" aria-label="구좌로 거르기">
-      <button type="button" data-g="" aria-pressed="true">전체</button>
-      <button type="button" data-g="1구좌" aria-pressed="false">1구좌</button>
-      <button type="button" data-g="2구좌" aria-pressed="false">2구좌</button>
-      <button type="button" data-g="3구좌" aria-pressed="false">3구좌</button>
+      <button type="button" data-g="" aria-pressed="true">전체<small>모든 가전</small></button>
+      <button type="button" data-g="1구좌" aria-pressed="false">1구좌<small>월 29,900원</small></button>
+      <button type="button" data-g="2구좌" aria-pressed="false">2구좌<small>월 59,800원</small></button>
+      <button type="button" data-g="3구좌" aria-pressed="false">3구좌<small>월 89,700원</small></button>
     </div>
     <div class="chips" id="cats" role="group" aria-label="종류로 거르기"></div>
     <div class="bar"><span id="count">가전 목록을 불러오고 있어요</span><button type="button" id="sort">추천순</button></div>
