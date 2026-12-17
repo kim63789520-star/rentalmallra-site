@@ -11,6 +11,7 @@
 <!-- 가전 고르기 v4 대화형 (12-03 대표님 「이 링크 참고해봐 좋다」 care-story 간병 대화형 — 짜임만 참고, 문구·그림·색은 우리 것 / 「비교를 왜 함? 같은 상품 아닌데」 → 비교 뺌)
      순서: 친구 대화 → 보통은 어떻게 사나 → 구조 3단계 → 가전 아이쇼핑 → 상담/셀프 신청 → 조건. (12-17 대표님 「이 두부분 삭제해」로 월 납입금 고르기·30초 체크 섹션 삭제)
      (12-17 대표님 「가전 고르기 보다 가전 아이쇼핑하기 어때? 그리고 제품 펼쳐보기 해서 짧게해봐」 → 제목 아이쇼핑, 기본은 인기 대표 4종 + 「제품 펼쳐보기」, 검색·필터를 쓰면 자동으로 펼침)
+     (12-17 전환율 3종 — 첫 화면 인기 가전 미리보기 띠(#all로 이동) · 매일 KST 자정 리셋 실시간 마감 타이머 · 「보통 어떻게 하세요」 슬림 비교 카드+안내 문구 완화)
      상품은 메인 index.html의 PRODUCTS를 그때그때 읽는다. ?pick=<id> 담긴 채 시작 · ?self=1 셀프 신청서로 시작 -->
 <style>
 @font-face{font-family:"GmarketSans";font-weight:700;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff")}
@@ -25,7 +26,7 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 section{scroll-margin-top:12px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media (max-width:359px){.seg button{font-size:12.5px}.seg button small{font-size:10px}}
+@media (max-width:359px){.seg button{font-size:12.5px}.seg button small{font-size:10px}.peek .hd{font-size:11.5px}.peek .hd a{font-size:10.5px}.pk2 .nm{font-size:11px}.pk2 .pr{font-size:10.5px}}
 h2.t{font-family:var(--disp);font-weight:700;font-size:25px;line-height:1.35;text-align:center;letter-spacing:-.02em}
 p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .blk{padding:52px 20px 0}
@@ -40,6 +41,22 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .hcash{display:inline-block;margin-top:14px;background:#fff;border:1.5px solid var(--hi);border-radius:14px;padding:10px 18px;font-size:15px;font-weight:650;color:var(--ink)}
 .hcash b{font-family:var(--disp);font-size:21px;color:var(--pink-d)}
 .hcash small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--faint)}
+/* 12-17 매일 KST 자정(24:00)마다 리셋되는 오늘 혜택 마감 실시간 타이머 */
+.hcash .timer{display:flex;width:max-content;max-width:100%;align-items:center;justify-content:center;margin:8px auto 0;padding:4px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hcash .timer .tmr-n{display:inline-block;margin:0 3px;font-family:var(--disp);font-weight:700;font-size:13.5px;letter-spacing:.01em}
+/* 12-17 첫 화면 인기 가전 미리보기 띠 — 실제 인기 4종, 누르면 #all(가전 아이쇼핑하기)로 이동 */
+.peek{margin-top:14px;padding:9px 12px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;text-align:left}
+.peek[hidden]{display:none}
+.peek .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:750;color:var(--taupe);letter-spacing:-.01em}
+.peek .hd a{flex:none;font-size:12px;font-weight:750;color:var(--brass);text-decoration:none;white-space:nowrap}
+.peek-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.pk2{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit}
+.pk2 .ph{display:block;height:64px;border-radius:12px;background:var(--bg);overflow:hidden}
+.pk2 .ph img{width:100%;height:100%;object-fit:contain;padding:6px;mix-blend-mode:multiply}
+.pk2 .br{margin-top:4px;font-size:10px;font-weight:650;color:var(--faint);line-height:1.2}
+.pk2 .nm{margin-top:1px;font-size:11.5px;font-weight:700;line-height:1.3;letter-spacing:-.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
+.pk2 .pr{margin-top:1px;font-size:11.5px;font-weight:800;color:var(--pink-d);letter-spacing:-.02em;white-space:nowrap}
+.pk2:active .ph{opacity:.85}
 /* 12-07 상담 신청 쉽게 — 중간 버튼 */
 .cta{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:15px;background:var(--taupe);color:#fff;font-family:var(--disp);font-weight:700;font-size:17px;cursor:pointer}
 .ctas{margin-top:8px;text-align:center;font-size:13px;color:var(--sub)}
@@ -63,15 +80,16 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .q{display:none;margin:16px auto 0;width:max-content;max-width:100%;font-family:var(--disp);font-weight:700;font-size:19px;background:var(--taupe);color:#fff;border-radius:14px;padding:10px 18px;transform:rotate(-2deg);animation:pop .3s ease-out}
 .q.on{display:block}
 
-.opts{display:grid;gap:10px;margin-top:20px}
-.opt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
-.opt .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:21px}
-.opt b{display:block;font-size:16px;font-weight:750}
-.opt span{display:block;font-size:14px;color:var(--sub);margin-top:2px}
-.how{margin-top:14px;background:var(--taupe-d);color:#fff;border-radius:22px;padding:26px 18px 22px}
+/* 12-17 슬림 비교 카드 — 카드 한 장 38px 내외(기존 84px의 절반 이하), 한 줄로 압축 */
+.opts{display:grid;gap:6px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:8px;min-height:38px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:5px 11px}
+.opt .ic{flex:none;width:24px;height:24px;border-radius:7px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+.opt b{flex:none;font-size:13px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.opt .why{flex:1;min-width:0;font-size:11.5px;color:var(--sub);text-align:right;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.how{margin-top:14px;background:var(--taupe-d);color:#fff;border-radius:22px;padding:22px 16px 18px}
 .how h3{font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.4;text-align:center}
-.how ol{list-style:none;margin-top:18px;display:grid;gap:10px}
-.how li{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;background:rgba(255,255,255,.07);border-radius:14px;padding:14px}
+.how ol{list-style:none;margin-top:14px;display:grid;gap:8px}
+.how li{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px}
 .how li i{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--hi);color:var(--taupe-d);font-style:normal;font-family:var(--disp);font-weight:700;display:flex;align-items:center;justify-content:center}
 .how li b{font-size:16px}
 .how li span{font-size:13.5px;color:#d8cbb9}
@@ -165,6 +183,8 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .mode button.pink[aria-pressed=true]{background:var(--pink)}
 .apply h2{font-family:var(--disp);font-weight:700;font-size:23px;line-height:1.38;letter-spacing:-.02em}
 .apply .lead{margin-top:6px;color:var(--sub);font-size:14px}
+.assure{margin-top:10px;padding:8px 12px;border-radius:11px;background:var(--bg);font-size:12.5px;font-weight:650;color:var(--taupe);text-align:center;line-height:1.45;letter-spacing:-.01em}
+.assure b{font-weight:800}
 .picked{margin-top:16px;display:grid;gap:8px}
 .pk{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 10px}
 .pk img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
@@ -236,6 +256,8 @@ footer a{text-decoration:none}
 .tray .thint{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:750;color:var(--taupe);line-height:1.3;letter-spacing:-.01em}
 .tray .thint span{color:var(--sub);font-weight:600}
 .tray .tx{font-size:12.5px;font-weight:600;color:var(--brass);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray .tassure{font-size:12.5px;font-weight:650;color:var(--sub);line-height:1.35;letter-spacing:-.01em}
+.tray .tassure b{color:var(--taupe);font-weight:800}
 .tray .tx:empty{display:none}
 .tray .bf{display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px}
 .tray .bf input{width:100%;min-width:0;height:48px;border:1.5px solid #b9a58b;border-radius:12px;background:#fff;padding:0 12px;font-family:inherit;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -298,7 +320,11 @@ footer a{text-decoration:none}
     <span class="pill">이런 얘기, 들어 보셨어요?</span>
     <h1>가전 먼저 쓰고,<br>낸 돈은 <span class="mark">만기에 돌려받는다고?</span></h1>
     <p>친구한테 이 얘기 듣고 처음엔 안 믿었어요</p>
-    <div class="hcash">12월 한정 · 가입하면 현금 최대 <b>80만 원</b>*<small>*5구좌 모두 채울 때(1구좌 15만 원) · 12월 31일 가입 신청까지 · 가전 설치한 다음 달 말일 지급</small></div>
+    <div class="hcash">12월 한정 · 가입하면 현금 최대 <b>80만 원</b>*<span class="timer" id="timer"><span aria-hidden="true">⏳</span> 오늘 혜택 마감까지 <span class="tmr-n" id="tmr">00시간 00분 00초</span> 남음</span><small>*5구좌 모두 채울 때(1구좌 15만 원) · 12월 31일 가입 신청까지 · 가전 설치한 다음 달 말일 지급</small></div>
+    <div class="peek" id="peek" hidden>
+      <div class="hd"><span>👀 인기 가전 미리보기</span><a href="#all">월 29,900원~ 구경하기 ›</a></div>
+      <div class="peek-row" id="peekRow"></div>
+    </div>
     <div class="chat" aria-label="친구와 나눈 대화">
       <div class="hd"><span>💬 친구랑 카톡</span><button type="button" id="replay">다시 보기</button></div>
       <div class="msgs" id="msgs" aria-live="polite"></div>
@@ -310,9 +336,9 @@ footer a{text-decoration:none}
     <h2 class="t">새 가전 들일 때<br>보통은 어떻게 하세요?</h2>
     <p class="s">10년 넘은 세탁기·냉장고, 언젠가는 바꿔야 하죠</p>
     <div class="opts">
-      <div class="opt"><span class="ic">💳</span><div><b>목돈 주고 한 번에 산다</b><span>한 번에 수백만 원이 빠져나가요</span></div></div>
-      <div class="opt"><span class="ic">🗓️</span><div><b>카드 할부로 나눠 낸다</b><span>다 갚고 나면 남는 돈은 없어요</span></div></div>
-      <div class="opt"><span class="ic">📦</span><div><b>렌탈로 매달 낸다</b><span>다 내고 나도 돌려받는 돈은 없어요</span></div></div>
+      <div class="opt"><span class="ic" aria-hidden="true">💳</span><b>목돈 주고 한 번에 산다</b><span class="why">한 번에 수백만 원이 빠져나가요</span></div>
+      <div class="opt"><span class="ic" aria-hidden="true">🗓️</span><b>카드 할부로 나눠 낸다</b><span class="why">다 갚고 나면 남는 돈은 없어요</span></div>
+      <div class="opt"><span class="ic" aria-hidden="true">📦</span><b>렌탈로 매달 낸다</b><span class="why">다 내고 나도 돌려받는 돈은 없어요</span></div>
     </div>
     <div class="how">
       <h3>그런데 친구네는<br>어떻게 한 걸까요?</h3>
@@ -321,7 +347,7 @@ footer a{text-decoration:none}
         <li><i>2</i><b>가전은 가입하면서 먼저 받아요</b><span>가전 렌탈(60개월)이 결합돼 있어서, 월 납입금 안에 렌탈료가 들어 있어요</span></li>
         <li><i>3</i><b>세 조건을 채우면 만기에 낸 돈 100% 환급</b><span>행사·부가서비스 미사용 · 200회 완납 · 만기 익월 이후 해약 신청</span></li>
       </ol>
-      <p class="note">예·적금이 아니에요. 60개월 안에 해지하면 남은 렌탈료를 한 번에 내야 해요.</p>
+      <p class="note">가전 렌탈(60개월)이 결합된 상조 상품이에요 · 자세한 조건은 아래 '가입 전에 꼭 확인하세요'에 정리해 뒀어요</p>
     </div>
   </section>
 
@@ -356,6 +382,7 @@ footer a{text-decoration:none}
       <h2 class="sonly">가입 신청서를<br>직접 써 주세요</h2>
       <p class="lead qonly">이름과 번호만 남기시면, 담은 가전의 월 납입금과 조건을 정리해서 먼저 연락드려요.</p>
       <p class="lead sonly">전화를 기다리지 않아도 돼요. 담당자가 확인한 뒤 카톡·문자로 안내드려요.</p>
+      <p class="assure"><b>김다혜 매니저</b> 직접 상담 · 원치 않으시면 추가 연락 안 드려요</p>
       <div class="picked" id="picked"></div>
       <form id="f" novalidate>
         <label class="f">이름<input name="name" autocomplete="name" placeholder="홍길동" maxlength="20"></label>
@@ -423,6 +450,7 @@ footer a{text-decoration:none}
 <div class="tray" id="tray" aria-label="바로 상담 신청">
   <div class="in">
     <p class="thint">⚡ 빠른 상담 신청 <span>· 이름·번호만 남기면 바로 연락드려요</span></p>
+    <p class="tassure"><b>김다혜 매니저</b> 직접 상담 · 원치 않으시면 추가 연락 안 드려요</p>
     <p class="tx" id="trayTx"></p>
     <div class="bf">
       <input id="bn" type="text" placeholder="이름" autocomplete="name" maxlength="20" aria-label="이름">
@@ -458,6 +486,24 @@ footer a{text-decoration:none}
   var TOT={"1구좌":"598만 원","2구좌":"1,196만 원","3구좌":"1,794만 원"};
   function isSel(p){return sel.indexOf(p)>=0}
   function toast(t,err){var x=$("toast");x.textContent=t;x.classList.toggle("err",!!err);x.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){x.classList.remove("on")},err?3000:1700)}
+
+  // 12-17 「매일 24시간 마감 카운트다운」 — 매초 줄어들고 KST 자정(24:00)마다 리셋 · 12월 31일 23:59:59까지만
+  (function(){
+    var el=$("tmr"), box=$("timer"); if(!el||!box) return;
+    var KST=9*3600*1000, DAY=86400000;
+    var END=Date.UTC(2026,11,31,15,0,0); // 2027-01-01 00:00 KST = 12월 31일 23:59:59 마감
+    function pad(n){return (n<10?"0":"")+n}
+    var iv;
+    function tick(){
+      var now=Date.now();
+      if(now>=END){box.textContent="12월 한정 혜택이 마감됐어요";if(iv)clearInterval(iv);return}
+      var left=DAY-((now+KST)%DAY); // 다음 KST 00:00까지 남은 ms
+      if(now+left>END) left=END-now;
+      var s=Math.ceil(left/1000); if(s>86399) s=86399; if(s<0) s=0;
+      el.textContent=pad(Math.floor(s/3600))+"시간 "+pad(Math.floor(s%3600/60))+"분 "+pad(s%60)+"초";
+    }
+    tick(); iv=setInterval(tick,1000);
+  })();
 
   // 친구 대화 — 상품 구조를 쉽게 보여 주는 예시(맨 아래에 예시라고 밝힘)
   var CHAT=[["f","나 이번에 세탁기랑 건조기 싹 바꿨어 ㅎㅎ"],["m","오 부럽다… 목돈 꽤 들었겠는데?"],["f","아니? 한 번에 낸 돈은 없어"],["f","상조 가입하면서 <b>가전을 먼저 받았거든</b>"],["m","상조?? 그거 장례 때 쓰는 거 아냐?"],["f","응 그거 매달 나눠 내는 건데,<br>만기까지 다 내고 조건만 맞추면<br><b>낸 돈 100% 돌려받는대</b>"],["m","헐… 가전 쓰면서 돈도 돌려받는다고??"]];
@@ -507,6 +553,19 @@ footer a{text-decoration:none}
   function norm(s){return String(s).toLowerCase().replace(/\s+/g,"")}
   // 「인기 최고」 = 대표님이 고른 가전(FEATURE) 모음 — 종류 칸 맨 앞, 처음 열면 이게 보임 (12-04 대표님). 검색하면 전체에서 찾음
   function hot(){var o=[];["1구좌","2구좌","3구좌"].forEach(function(g){(FEATURE[g]||[]).forEach(function(id){var p=P.filter(function(x){return x.id===id})[0];if(p)o.push(p)})});return o}
+  // 12-17 첫 화면 인기 가전 미리보기 띠 — 대표 4종(실제 상품 데이터에서 이미지·브랜드·월 금액을 읽음), 누르면 #all로 이동
+  var PEEK=[["138034","비스포크 로봇청소기"],["115129","물걸레 청소기"],["148245","스탠바이미2 MAX 32"],["121856","안마의자 파우제 M6"]];
+  function paintPeek(){
+    var box=$("peekRow"); if(!box) return;
+    PEEK.forEach(function(x){
+      var p=P.filter(function(o){return o.id===x[0]})[0]; if(!p) return;
+      var a=document.createElement("a"); a.className="pk2"; a.href="#all";
+      a.setAttribute("aria-label",p.full+" · "+p.gooja+" 월 "+won(p.monthly)+"원 · 가전 아이쇼핑하기로 이동");
+      a.innerHTML='<span class="ph"><img alt="" src="'+esc(IMG(p))+'"></span><span class="br">'+esc(p.brand)+'</span><span class="nm">'+esc(x[1])+'</span><span class="pr">월 '+won(p.monthly)+'원</span>';
+      box.appendChild(a);
+    });
+    $("peek").hidden=!box.children.length;
+  }
   function list(){
     var q=norm(fQ);
     if(fC===HOT&&!q){var H=hot().filter(function(p){return !fG||p.gooja===fG});if(sortLow)H=H.slice().sort(function(a,b){return a.monthly-b.monthly});return H}
@@ -581,7 +640,7 @@ footer a{text-decoration:none}
       b.addEventListener("click",function(){c.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});fC=k;render(true)});c.appendChild(b)});
     var m2=location.search.match(/[?&]pick=([^&#]+)/); lead=m2&&P.filter(function(p){return p.id===decodeURIComponent(m2[1])})[0]||null;
     if(lead) toggle(lead,true);
-    render(true); sync();
+    render(true); sync(); paintPeek();
   }).catch(function(){$("count").textContent="가전 목록을 못 불러왔어요";$("grid").innerHTML='<p class="empty"><a href="../">전체 가전 보기</a></p>';sync()});
 
   // 유입
