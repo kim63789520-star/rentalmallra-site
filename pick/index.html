@@ -17,13 +17,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{overflow-x:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;line-height:1.6;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-.w{max-width:540px;margin:0 auto;padding-bottom:104px}
+.w{max-width:540px;margin:0 auto;padding-bottom:150px}
 a{color:inherit}
 img{display:block;max-width:100%}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 section{scroll-margin-top:12px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (max-width:359px){.seg button{font-size:12.5px}.seg button small{font-size:10px}}
 h2.t{font-family:var(--disp);font-weight:700;font-size:25px;line-height:1.35;text-align:center;letter-spacing:-.02em}
 p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .blk{padding:52px 20px 0}
@@ -116,8 +117,8 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .find button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:var(--bg);color:var(--sub);font-size:16px;cursor:pointer;display:none}
 .find.has button{display:block}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;padding:4px;background:#ece4d7;border-radius:14px}
-.seg button{border:0;background:transparent;border-radius:10px;padding:8px 0;font-size:13.5px;font-weight:650;color:var(--sub);cursor:pointer;line-height:1.25}
-.seg button small{display:block;margin-top:1px;font-size:11px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--faint)}
+.seg button{border:0;background:transparent;border-radius:10px;padding:7px 2px;font-size:13.5px;font-weight:650;color:var(--sub);cursor:pointer;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.seg button small{display:block;font-size:clamp(9.5px,2.6vw,10.5px);font-weight:600;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--faint);line-height:1.35}
 .seg button[aria-pressed=true] small{color:var(--sub)}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:780;box-shadow:0 1px 3px rgba(47,39,31,.12)}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:10px -20px 0;padding:0 20px 4px;scrollbar-width:none}
@@ -215,17 +216,26 @@ label.f input.bad,.chs.bad button{border-color:var(--err)}
 footer{margin-top:48px;padding:24px 20px;font-size:12px;color:var(--sub);line-height:1.75;border-top:1px solid var(--line)}
 footer a{text-decoration:none}
 
-.tray{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(246,241,233,.97);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
-.tray .in{max-width:540px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.tray .th{display:flex;gap:5px}
-.tray .th button{position:relative;width:44px;height:44px;border-radius:11px;background:#fff center/80% no-repeat;border:1.5px dashed var(--line-2);padding:0;cursor:default}
-.tray .th button.on{border:1.5px solid var(--taupe);cursor:pointer}
-.tray .th button.on::after{content:"×";position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--taupe);color:#fff;font-size:13px;line-height:18px;text-align:center}
-.tray .tx{flex:1;min-width:0;font-size:12px;color:var(--sub);line-height:1.35}
-.tray .tx b{display:block;color:var(--ink);font-size:14px;font-weight:750}
-.tray a{flex:none;background:var(--taupe);color:#fff;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:15px;padding:13px 17px;border-radius:13px}
-.tray a.tk{background:var(--kakao);color:#3c1e1e;padding:13px 14px}
-.tray .th.empty{display:none}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(246,241,233,.98);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 20px rgba(47,39,31,.09);transition:transform .25s ease}
+.tray.hide{transform:translateY(115%)}
+.tray .in{max-width:540px;margin:0 auto;display:grid;gap:6px}
+.tray .tx{font-size:11.5px;color:var(--sub);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray .tx:empty{display:none}
+.tray .bf{display:grid;grid-template-columns:1fr 1.35fr auto;gap:6px}
+.tray .bf input{width:100%;min-width:0;border:1.5px solid var(--line-2);border-radius:11px;background:#fff;padding:9px 10px;font-family:inherit;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tray .bf input::placeholder{color:var(--faint);font-size:13.5px}
+.tray .bf input:focus{outline:2px solid var(--hi);outline-offset:1px;border-color:var(--brass)}
+.tray .bf input.bad{border-color:var(--err);background:#fff5f4}
+.tray .bf button{border:0;border-radius:11px;background:var(--taupe);color:#fff;font-family:var(--disp);font-weight:700;font-size:14.5px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+.tray .bf button:disabled{opacity:.62;cursor:default}
+.tray .br{display:flex;align-items:flex-start;gap:8px}
+.tray .bag{flex:1;min-width:0;display:flex;align-items:flex-start;gap:6px;font-size:10.5px;line-height:1.4;color:var(--sub);font-weight:500}
+.tray .bag input{width:15px;height:15px;flex:none;margin-top:1px;accent-color:var(--taupe)}
+.tray .bag summary{display:inline;cursor:pointer;text-decoration:underline;color:var(--sub);font-size:10.5px}
+.tray .bag details{display:inline;color:var(--faint)}
+.tray .bag details[open]{display:block;margin-top:3px;font-size:10.5px;line-height:1.45;color:var(--sub);max-height:88px;overflow:auto}
+.tray .bag.bad span{color:var(--err)}
+.tray a.tk{flex:none;background:var(--kakao);color:#3c1e1e;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:12.5px;padding:6px 11px;border-radius:10px;line-height:1.25}
 
 .sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(42,35,29,.45)}
 .sheet.on{display:flex}
@@ -292,9 +302,9 @@ footer a{text-decoration:none}
     <div class="find" id="findBox"><input id="qq" type="search" placeholder="예) 로봇청소기, 스타일러, 삼성" aria-label="가전 검색" autocomplete="off"><button type="button" id="qx" aria-label="검색어 지우기">×</button></div>
     <div class="seg" role="group" aria-label="구좌로 거르기">
       <button type="button" data-g="" aria-pressed="true">전체<small>모든 가전</small></button>
-      <button type="button" data-g="1구좌" aria-pressed="false">1구좌<small>월 29,900원</small></button>
-      <button type="button" data-g="2구좌" aria-pressed="false">2구좌<small>월 59,800원</small></button>
-      <button type="button" data-g="3구좌" aria-pressed="false">3구좌<small>월 89,700원</small></button>
+      <button type="button" data-g="1구좌" aria-pressed="false">1구좌<small>월 29,900원<br>하루 약 1,000원</small></button>
+      <button type="button" data-g="2구좌" aria-pressed="false">2구좌<small>월 59,800원<br>하루 약 2,000원</small></button>
+      <button type="button" data-g="3구좌" aria-pressed="false">3구좌<small>월 89,700원<br>하루 약 3,000원</small></button>
     </div>
     <div class="chips" id="cats" role="group" aria-label="종류로 거르기"></div>
     <div class="bar"><span id="count">가전 목록을 불러오고 있어요</span><button type="button" id="sort">추천순</button></div>
@@ -377,12 +387,19 @@ footer a{text-decoration:none}
   </footer>
 </div>
 
-<div class="tray" aria-label="담은 가전">
+<div class="tray" id="tray" aria-label="바로 상담 신청">
   <div class="in">
-    <div class="th" id="trayTh"><button type="button" tabindex="-1" aria-label="담은 가전 칸"></button><button type="button" tabindex="-1" aria-label="담은 가전 칸"></button></div>
-    <div class="tx" id="trayTx"></div>
-    <a class="tk" href="http://pf.kakao.com/_xowzxhX/chat">카톡</a>
-    <a href="#apply" data-go="">상담 신청</a>
+    <p class="tx" id="trayTx"></p>
+    <div class="bf">
+      <input id="bn" type="text" placeholder="이름" autocomplete="name" maxlength="20" aria-label="이름">
+      <input id="bp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" aria-label="휴대폰 번호">
+      <button type="button" id="bgo">상담 신청</button>
+    </div>
+    <div class="br">
+      <label class="bag" id="bag"><input type="checkbox" id="ba"><span>[필수] 개인정보 수집·이용 동의
+        <details><summary>내용 보기</summary>수집 항목(필수): 이름, 휴대폰번호 (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다) · 이용 목적: 가전결합 멤버십 상담 연락 · 보유 기간: 접수일로부터 90일 보관 후 파기 · 동의를 거부할 수 있으나, 거부하면 온라인 신청이 제한됩니다. <a href="../privacy.html">개인정보처리방침</a></details></span></label>
+      <a class="tk" href="http://pf.kakao.com/_xowzxhX/chat">카톡</a>
+    </div>
   </div>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="가전 자세히"><div class="box" id="sheetBox"></div></div>
@@ -438,10 +455,7 @@ footer a{text-decoration:none}
     });
   }
   function sync(){
-    var th=$("trayTh").children;
-    for(var k=0;k<2;k++){var p=sel[k];th[k].className=p?"on":"";th[k].style.backgroundImage=p?'url("'+IMG(p)+'")':"";th[k].tabIndex=p?0:-1;th[k].setAttribute("aria-label",p?p.title+" 빼기":"담은 가전 칸")}
-    $("trayTh").classList.toggle("empty",!sel.length);
-    $("trayTx").innerHTML=sel.length?"<b>담은 가전 "+sel.length+"/2</b>"+esc(sel.map(function(p){return p.gooja+" 월 "+won(p.monthly)+"원"}).join(" · ")):"<b>상담은 이름·번호만</b>가전은 안 골라도 돼요";
+    $("trayTx").innerHTML=sel.length?"담은 가전 "+sel.length+"/2 · "+esc(sel.map(function(p){return p.title}).join(" · ")):"";
     var box=$("picked");box.innerHTML="";
     if(!sel.length){var n=document.createElement("div");n.className="pk none";n.textContent="담은 가전이 없어요 · 상담 신청은 안 골라도 돼요";box.appendChild(n)}
     sel.forEach(function(p){
@@ -451,8 +465,6 @@ footer a{text-decoration:none}
       box.appendChild(d);
     });
   }
-
-  [].forEach.call($("trayTh").children,function(b,k){b.addEventListener("click",function(){if(sel[k])toggle(sel[k])})});
 
   // 가전 전체
   function norm(s){return String(s).toLowerCase().replace(/\s+/g,"")}
@@ -590,6 +602,35 @@ footer a{text-decoration:none}
       else{say("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.","err");btn.disabled=false}
     }).catch(function(){say("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.","err");btn.disabled=false});
   });
+  // 고정 바 — 어느 위치에서든 바로 상담 신청 (12-17 대표님 「고정바도 만들고」)
+  (function(){
+    var bn=$("bn"), bp=$("bp"), ba=$("ba"), bgo=$("bgo"), bag=$("bag"), sent=false;
+    function tail0(){return "\n월 납입 상품 안내 확인: 예\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+new Date().toLocaleString("ko-KR")}
+    bp.addEventListener("input",function(){var d=bp.value.replace(/[^0-9]/g,"").slice(0,11);bp.value=d.length>7?d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4):d.length>3?d.slice(0,3)+"-"+d.slice(3):d});
+    [bn,bp].forEach(function(el){el.addEventListener("input",function(){el.classList.remove("bad")})});
+    ba.addEventListener("change",function(){if(ba.checked) bag.classList.remove("bad")});
+    bgo.addEventListener("click",function(){
+      if(sent) return;
+      var n=bn.value.trim(), ph=bp.value.replace(/[^0-9]/g,"");
+      bn.classList.remove("bad");bp.classList.remove("bad");bag.classList.remove("bad");
+      if(!n){bn.classList.add("bad");bn.focus();return toast("이름을 적어 주세요.",true)}
+      if(!/^01[0-9]{8,9}$/.test(ph)){bp.classList.add("bad");bp.focus();return toast("휴대폰 번호 10~11자리를 적어 주세요.",true)}
+      if(!ba.checked){bag.classList.add("bad");return toast("개인정보 수집·이용에 동의해 주세요.",true)}
+      var items=sel.length?sel.map(function(p,i){return (i+1)+") "+p.full+" — "+p.gooja+" 월 "+won(p.monthly)+"원"}).join("\n"):"아직 못 정함(상담하며 추천)";
+      var text="\u{1F514} [보람상조피플] 상담 신청 (고정 바)\n\n이름: "+n+"\n연락처: "+bp.value+"\n관심상품:\n"+items+"\n신청 위치: 가전 고르기 /pick/ 고정 바"+tail0();
+      bgo.disabled=true;bgo.textContent="보내는 중";
+      send(text).then(function(d){
+        if(d&&d.ok){sent=true;lastName=n;lastPhone=bp.value;bgo.textContent="접수 완료";if(window.fbq)window.fbq("track","Lead");toast("접수됐어요. 곧 연락드릴게요")}
+        else{bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)}
+      }).catch(function(){bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)});
+    });
+    // 본문 신청 폼이 화면에 들어오면 고정 바를 내려 겹치지 않게
+    var tray=$("tray"), applyEl=$("apply");
+    if("IntersectionObserver" in window&&tray&&applyEl){
+      new IntersectionObserver(function(e){tray.classList.toggle("hide",e[0].isIntersecting)},{rootMargin:"0px 0px -45% 0px",threshold:0}).observe(applyEl);
+    }
+  })();
+
   document.querySelectorAll("#when button").forEach(function(b){b.addEventListener("click",function(){
     if($("when").dataset.sent) return; $("when").dataset.sent="1";
     document.querySelectorAll("#when button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
