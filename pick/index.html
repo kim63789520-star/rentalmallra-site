@@ -167,6 +167,9 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 label.f,div.f{display:block;margin-top:14px;font-size:13.5px;font-weight:700}
 label.f input{display:block;width:100%;margin-top:6px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:500}
 label.f input:focus{border-color:var(--taupe);outline:0}
+label.f select{display:block;width:100%;margin-top:6px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:500;color:var(--ink);-webkit-appearance:none;appearance:none}
+label.f select:focus{border-color:var(--taupe);outline:0}
+label.f small{font-weight:500;color:var(--sub)}
 .chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chs button{flex:1 1 auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;font-size:14.5px;font-weight:550;cursor:pointer}
 .chs button[aria-pressed=true]{border-color:var(--pink);color:var(--pink-d);font-weight:750}
@@ -347,6 +350,7 @@ footer a{text-decoration:none}
       <form id="f" novalidate>
         <label class="f">이름<input name="name" autocomplete="name" placeholder="홍길동" maxlength="20"></label>
         <label class="f">휴대폰 번호<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"></label>
+        <label class="f qonly" id="wantBox">어떤 가전이 필요하세요? <small>(선택)</small><select name="want" aria-label="희망 가전 종류"><option value="">상담 후 정할게요</option></select></label>
         <div class="sonly">
           <label class="f">생년월일<input name="birth" inputmode="numeric" autocomplete="bday" placeholder="예) 19850315" maxlength="10"></label>
           <div class="f">성별<div class="chs" data-k="sex"><button type="button" aria-pressed="false">남성</button><button type="button" aria-pressed="false">여성</button></div></div>
@@ -601,6 +605,7 @@ footer a{text-decoration:none}
     if(!P.length) throw 0;
     var cats=[];P.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
     var c=$("cats");
+    cats.forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;E.want.appendChild(o)});
     [HOT,""].concat(cats).forEach(function(k){var n=k===HOT?hot().length:k?P.filter(function(p){return p.cat===k}).length:P.length;
       var b=document.createElement("button");b.type="button";b.textContent=(k===HOT?"🔥 인기 최고":(k||"모든 종류"))+" "+n;b.dataset.k=k;b.setAttribute("aria-pressed",k===fC?"true":"false");
       b.addEventListener("click",function(){c.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});fC=k;render(true)});c.appendChild(b)});
@@ -671,7 +676,7 @@ footer a{text-decoration:none}
         +"\n신청 위치: 가전 고르기 /pick/ 셀프 가입 신청"+tail;
     }else{
       var items=sel.length?sel.map(function(p,i){return (i+1)+") "+p.full+" — "+p.gooja+" 월 "+won(p.monthly)+"원"}).join("\n"):"아직 못 정함(상담하며 추천)";
-      text="\u{1F514} [보람상조피플] 상담 신청 (가전 고르기)\n\n이름: "+name+"\n연락처: "+phone+"\n관심상품:\n"+items+"\n신청 위치: 가전 고르기 /pick/"+tail;
+      text="\u{1F514} [보람상조피플] 상담 신청 (가전 고르기)\n\n이름: "+name+"\n연락처: "+phone+"\n관심상품:\n"+items+(E.want.value?"\n희망 종류: "+E.want.value:"")+"\n신청 위치: 가전 고르기 /pick/"+tail;
     }
     var btn=f.querySelector(".go");btn.disabled=true;say("접수하고 있어요...");
     send(text).then(function(d){
