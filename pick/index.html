@@ -9,7 +9,7 @@
 <meta name="description" content="상조 가입하면서 가전을 먼저 받고, 세 가지 조건을 채우면 만기에 낸 돈을 100% 돌려받는 보람상조피플 가전결합 멤버십. 월 납입금과 가전을 직접 골라 보세요.">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- 가전 고르기 v4 대화형 (12-03 대표님 「이 링크 참고해봐 좋다」 care-story 간병 대화형 — 짜임만 참고, 문구·그림·색은 우리 것 / 「비교를 왜 함? 같은 상품 아닌데」 → 비교 뺌)
-     순서: 친구 대화 → 보통은 어떻게 사나 → 구조 3단계 → 월 납입금 고르기(그 금액 가전 줄) → 30초 체크 → 가전 전체 → 상담/셀프 신청 → 조건.
+     순서: 친구 대화 → 보통은 어떻게 사나 → 구조 3단계 → 가전 전체 → 상담/셀프 신청 → 조건. (12-17 대표님 「이 두부분 삭제해」로 월 납입금 고르기·30초 체크 섹션 삭제)
      상품은 메인 index.html의 PRODUCTS를 그때그때 읽는다. ?pick=<id> 담긴 채 시작 · ?self=1 셀프 신청서로 시작 -->
 <style>
 @font-face{font-family:"GmarketSans";font-weight:700;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff")}
@@ -284,43 +284,6 @@ footer a{text-decoration:none}
     </div>
   </section>
 
-  <section class="blk" id="calc">
-    <h2 class="t">우리 집 가전은<br>매달 얼마일까?</h2>
-    <p class="s">구좌를 골라 보세요</p>
-    <div class="calc">
-      <span class="lb">구좌</span>
-      <div class="gch" role="group" aria-label="구좌 고르기">
-        <button type="button" data-g="1구좌" aria-pressed="false">1구좌</button>
-        <button type="button" data-g="2구좌" aria-pressed="true">2구좌</button>
-        <button type="button" data-g="3구좌" aria-pressed="false">3구좌</button>
-      </div>
-      <div class="res" aria-live="polite">
-        <small>매달 내는 돈</small>
-        <strong id="rM">59,800<em>원</em></strong>
-        <p id="rP">200회 다 내면 총 <b>1,196만 원</b><br>세 조건 채우면 만기에 <b>100% 환급</b></p>
-        <p class="cash" id="rC">가입하면 현금 <b>30만 원</b> 추가 지원<br>5구좌 모두 채우면 <b>80만 원</b></p>
-      </div>
-      <div class="fits"><b id="fitsT">이 금액으로 고르는 가전</b><a href="#all" id="fitsAll">모두 보기</a></div>
-      <div class="strip" id="strip" aria-label="이 금액의 가전"></div>
-      <p class="fine">한 번 누르면 담기고, 한 번 더 누르면 빠져요. 제품 이미지는 실제와 다를 수 있어요.</p>
-    </div>
-    <button type="button" class="cta" data-go="q">이 금액으로 상담 받아 보기</button>
-    <p class="ctas">이름·번호만 남기시면 조건을 정리해서 먼저 연락드려요 · 가전은 안 골라도 돼요</p>
-  </section>
-
-  <section class="blk">
-    <h2 class="t">우리 집도 맞을까?<br>30초 체크</h2>
-    <p class="s">해당되는 걸 눌러 보세요</p>
-    <div class="chk" id="chk">
-      <button type="button" aria-pressed="false"><i>✓</i>10년 넘게 쓴 가전이 있다</button>
-      <button type="button" aria-pressed="false"><i>✓</i>목돈 들여 가전 사기가 부담된다</button>
-      <button type="button" aria-pressed="false"><i>✓</i>부모님이나 나를 위한 상조 준비가 아직 없다</button>
-      <button type="button" aria-pressed="false"><i>✓</i>매달 3~9만 원 정도는 꾸준히 낼 수 있다</button>
-      <button type="button" aria-pressed="false"><i>✓</i>5년 안에 해지할 생각은 없다</button>
-    </div>
-    <p class="chkr" id="chkr"></p>
-  </section>
-
   <section class="blk" id="all">
     <h2 class="t">가전 고르기</h2>
     <p class="s">이름으로 찾거나 종류로 거르세요. 2개까지 담을 수 있어요.</p>
@@ -430,13 +393,13 @@ footer a{text-decoration:none}
   var won=function(n){return n.toLocaleString("ko-KR")};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var HOT="__hot__", P=[], sel=[], fG="", fC=HOT, fQ="", sortLow=false, shown=0, STEP=20, calcG="2구좌", lead=null;
+  var HOT="__hot__", P=[], sel=[], fG="", fC=HOT, fQ="", sortLow=false, shown=0, STEP=20, lead=null;
   var IMG=function(p){return "../"+p.thumb};
   var FEATURE={ // 첫 화면 구좌 줄 — 대표님 선택 (12-04, choose.html)
     "1구좌":["138079","149710","115129","150384","150389","105999","115144"],
     "2구좌":["138034","uPVAZ00311_01_0001","148245","uPTVZ01222_01_0001","uPTVZ01357_01_0001","121856","134711","109909","107304","151424","139432","140046","107124"],
     "3구좌":["uPTVZ01355_01_0001","149738","uPMPZ00073_01_0001","149716","144348","148180"]};
-  var MON={"1구좌":29900,"2구좌":59800,"3구좌":89700}, TOT={"1구좌":"598만 원","2구좌":"1,196만 원","3구좌":"1,794만 원"};
+  var TOT={"1구좌":"598만 원","2구좌":"1,196만 원","3구좌":"1,794만 원"};
   function isSel(p){return sel.indexOf(p)>=0}
   function toast(t,err){var x=$("toast");x.textContent=t;x.classList.toggle("err",!!err);x.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){x.classList.remove("on")},err?3000:1700)}
 
@@ -457,13 +420,6 @@ footer a{text-decoration:none}
   }
   $("replay").addEventListener("click",play);
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect()}},{threshold:.3});io.observe($("msgs"))}else play();
-
-  // 30초 체크
-  document.querySelectorAll("#chk button").forEach(function(b){b.addEventListener("click",function(){
-    b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");
-    var n=document.querySelectorAll('#chk button[aria-pressed="true"]').length;
-    $("chkr").textContent=n>=4?n+"개 해당 — 상담 받아 보시면 잘 맞을 수 있어요":n>=2?n+"개 해당 — 조건을 한번 들어 보세요":n?n+"개 해당":"";
-  })});
 
   // 담기
   function toggle(p,quiet){
@@ -495,34 +451,6 @@ footer a{text-decoration:none}
   }
 
   [].forEach.call($("trayTh").children,function(b,k){b.addEventListener("click",function(){if(sel[k])toggle(sel[k])})});
-
-  // 구좌 고르기 → 월 납입금 · 그 금액 가전 줄
-  function calc(g){
-    calcG=g;
-    document.querySelectorAll(".gch button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.g===g?"true":"false")});
-    $("rM").innerHTML=won(MON[g])+"<em>원</em>";
-    $("rP").innerHTML="200회 다 내면 총 <b>"+TOT[g]+"</b><br>세 조건 채우면 만기에 <b>100% 환급</b>";
-    $("rC").innerHTML="가입하면 현금 <b>"+({"1구좌":"15만","2구좌":"30만","3구좌":"45만"}[g]||"")+" 원</b> 추가 지원<br>5구좌 모두 채우면 <b>80만 원</b>"; // 12-15 대표님: 15·30·45·60·80만 (옛 18만·100만)
-    if(!P.length) return;
-    var L=P.filter(function(p){return p.gooja===g});
-    // 12-04 대표님이 choose.html에서 직접 고른 가전·순서. 상품이 빠지면 그 칸만 건너뛰고, 다 빠지면 예전 방식(추천 먼저 12개)
-    var F=(FEATURE[g]||[]).map(function(id){return L.filter(function(p){return p.id===id})[0]}).filter(Boolean);
-    if(!F.length){F=L.filter(function(p){return p.best}).concat(L.filter(function(p){return !p.best})).slice(0,12)}
-    if(lead&&lead.gooja===g) F=[lead].concat(F.filter(function(p){return p!==lead}));
-    $("fitsT").textContent=g+" 가전 "+L.length+"종";
-    var s=$("strip"); s.innerHTML=""; s.scrollLeft=0;
-    F.forEach(function(p){
-      var b=document.createElement("button");b.type="button";b.dataset.pid=p.id;
-      b.innerHTML='<span class="ph"><img loading="lazy" alt="" src="'+esc(IMG(p))+'"><i>+ 담기</i></span><span class="n">'+esc(p.title)+'</span>';
-      b.setAttribute("aria-label",p.full+" 담기·빼기");
-      b.addEventListener("click",function(){toggle(p)}); s.appendChild(b);
-    });
-    var m=document.createElement("button");m.type="button";m.innerHTML='<span class="more">'+esc(g)+' 가전<br>'+L.length+'종 모두 보기</span>';
-    m.addEventListener("click",function(){setCat("");setSeg(g);$("all").scrollIntoView()}); s.appendChild(m);
-    paintSel();
-  }
-  document.querySelectorAll(".gch button").forEach(function(b){b.addEventListener("click",function(){calc(b.dataset.g)})});
-  $("fitsAll").addEventListener("click",function(){setCat("");setSeg(calcG)});
 
   // 가전 전체
   function norm(s){return String(s).toLowerCase().replace(/\s+/g,"")}
@@ -588,7 +516,6 @@ footer a{text-decoration:none}
       var b=document.createElement("button");b.type="button";b.textContent=(k===HOT?"🔥 인기 최고":(k||"모든 종류"))+" "+n;b.dataset.k=k;b.setAttribute("aria-pressed",k===fC?"true":"false");
       b.addEventListener("click",function(){c.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});fC=k;render(true)});c.appendChild(b)});
     var m2=location.search.match(/[?&]pick=([^&#]+)/); lead=m2&&P.filter(function(p){return p.id===decodeURIComponent(m2[1])})[0]||null;
-    calc(lead?lead.gooja:"2구좌");
     if(lead) toggle(lead,true);
     render(true); sync();
   }).catch(function(){$("count").textContent="가전 목록을 못 불러왔어요";$("grid").innerHTML='<p class="empty"><a href="../">전체 가전 보기</a></p>';sync()});
@@ -643,8 +570,7 @@ footer a{text-decoration:none}
     }
     if(!E.agree.checked) return bad(E.agree.closest(".agree"),"개인정보 수집·이용에 동의해야 신청할 수 있어요.");
     if(SELF&&!E.understand.checked) return bad(E.understand.closest(".agree"),"월 납입 200회 상품이라는 안내에 체크해 주세요.");
-    var nChk=document.querySelectorAll('#chk button[aria-pressed="true"]').length;
-    var text, tail="\n월 납입 상품 안내 확인: 예"+(nChk?"\n30초 체크: "+nChk+"/5":"")+"\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+now.toLocaleString("ko-KR");
+    var text, tail="\n월 납입 상품 안내 확인: 예"+"\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+now.toLocaleString("ko-KR");
     if(SELF){
       var p=sel[0];
       text="\u{1F514} [보람상조피플] 상담 신청\n\n이름: "+name+"\n연락처: "+E.phone.value
