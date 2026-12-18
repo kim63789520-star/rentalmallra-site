@@ -41,6 +41,14 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .hcash{display:inline-block;margin-top:14px;background:#fff;border:1.5px solid var(--hi);border-radius:14px;padding:10px 18px;font-size:15px;font-weight:650;color:var(--ink)}
 .hcash b{font-family:var(--disp);font-size:21px;color:var(--pink-d)}
 .hcash small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--faint)}
+/* 12-18 대표님 — 첫 화면 구좌별 현금 금액을 작은 글씨 말고 크게 (1~5구좌 15·30·45·60·80만 원) */
+.gj{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:11px 0 2px}
+.gj div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 8px;border-radius:11px;background:#fff6e3;border:1.5px solid var(--hi)}
+.gj span{font-size:clamp(11.5px,3.4vw,12.5px);font-weight:750;color:var(--taupe);letter-spacing:-.02em;white-space:nowrap}
+.gj b{font-family:var(--disp);font-size:clamp(15px,4.5vw,20px);font-weight:700;line-height:1.15;color:var(--pink-d);letter-spacing:-.03em;white-space:nowrap}
+.gj b i{font-style:normal;font-size:clamp(10.5px,3vw,12px);margin-left:1px}
+.gj .top{background:var(--pink);border-color:var(--pink)}
+.gj .top span,.gj .top b{color:#fff}
 /* 12-17 매일 KST 자정(24:00)마다 리셋되는 오늘 혜택 마감 실시간 타이머 */
 .hcash .timer{display:flex;width:max-content;max-width:100%;align-items:center;justify-content:center;margin:8px auto 0;padding:4px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hcash .timer .tmr-n{display:inline-block;margin:0 3px;font-family:var(--disp);font-weight:700;font-size:13.5px;letter-spacing:.01em}
@@ -320,7 +328,7 @@ footer a{text-decoration:none}
     <span class="pill">이런 얘기, 들어 보셨어요?</span>
     <h1>가전 먼저 쓰고,<br>낸 돈은 <span class="mark">만기에 돌려받는다고?</span></h1>
     <p>친구한테 이 얘기 듣고 처음엔 안 믿었어요</p>
-    <div class="hcash">12월 한정 · 가입하면 현금 최대 <b>80만 원</b>*<span class="timer" id="timer"><span aria-hidden="true">⏳</span> 오늘 혜택 마감까지 <span class="tmr-n" id="tmr">00시간 00분 00초</span> 남음</span><small>*5구좌 모두 채울 때(1구좌 15만 원) · 12월 31일 가입 신청까지 · 가전 설치한 다음 달 말일 지급</small></div>
+    <div class="hcash">12월 한정 · 가입하면 현금 최대 <b>80만 원</b>*<div class="gj" aria-label="구좌별 현금 지원 금액"><div><span>1구좌</span><b>15만<i>원</i></b></div><div><span>2구좌</span><b>30만<i>원</i></b></div><div><span>3구좌</span><b>45만<i>원</i></b></div><div><span>4구좌</span><b>60만<i>원</i></b></div><div class="top"><span>5구좌</span><b>80만<i>원</i></b></div></div><span class="timer" id="timer"><span aria-hidden="true">⏳</span> 오늘 혜택 마감까지 <span class="tmr-n" id="tmr">00시간 00분 00초</span> 남음</span><small>*5구좌 모두 채울 때(1구좌 15만 원) · 12월 31일 가입 신청까지 · 가전 설치한 다음 달 말일 지급</small></div>
     <div class="peek" id="peek" hidden>
       <div class="hd"><span>👀 인기 가전 미리보기</span><a href="#all">월 29,900원~ 구경하기 ›</a></div>
       <div class="peek-row" id="peekRow"></div>
