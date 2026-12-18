@@ -41,7 +41,7 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .hcash{display:inline-block;margin-top:14px;background:#fff;border:1.5px solid var(--hi);border-radius:14px;padding:10px 18px;font-size:15px;font-weight:650;color:var(--ink)}
 .hcash b{font-family:var(--disp);font-size:21px;color:var(--pink-d)}
 .hcash small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--faint)}
-/* 12-18 대표님 — 첫 화면 구좌별 현금 금액을 작은 글씨 말고 크게 (1~5구좌 15·30·45·60·80만 원) */
+/* 12-18 대표님 — 첫 화면 구좌별 현금 금액을 작은 글씨 말고 크게 (1~5구좌 18·36·54·72·100만 원) */
 .cashg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:11px 0 2px}
 .cashg div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 8px;border-radius:11px;background:#fff6e3;border:1.5px solid var(--hi)}
 .cashg span{font-size:clamp(11.5px,3.4vw,12.5px);font-weight:750;color:var(--taupe);letter-spacing:-.02em;white-space:nowrap}
@@ -328,7 +328,7 @@ footer a{text-decoration:none}
     <span class="pill">이런 얘기, 들어 보셨어요?</span>
     <h1>가전 먼저 쓰고,<br>낸 돈은 <span class="mark">만기에 돌려받는다고?</span></h1>
     <p>친구한테 이 얘기 듣고 처음엔 안 믿었어요</p>
-    <div class="hcash">12월 한정 · 가입하면 현금 최대 <b>80만 원</b>*<div class="cashg" aria-label="구좌별 현금 지원 금액"><div><span>1구좌</span><b>15만<i>원</i></b></div><div><span>2구좌</span><b>30만<i>원</i></b></div><div><span>3구좌</span><b>45만<i>원</i></b></div><div><span>4구좌</span><b>60만<i>원</i></b></div><div class="top"><span>5구좌</span><b>80만<i>원</i></b></div></div><span class="timer" id="timer"><span aria-hidden="true">⏳</span> 오늘 혜택 마감까지 <span class="tmr-n" id="tmr">00시간 00분 00초</span> 남음</span><small>*5구좌 모두 채울 때(1구좌 15만 원) · 12월 31일 가입 신청까지 · 가전 설치한 다음 달 말일 지급</small></div>
+    <div class="hcash">12월 한정 · 가입하면 현금 최대 <b>100만 원</b>*<div class="cashg" aria-label="구좌별 현금 지원 금액"><div><span>1구좌</span><b>18만<i>원</i></b></div><div><span>2구좌</span><b>36만<i>원</i></b></div><div><span>3구좌</span><b>54만<i>원</i></b></div><div><span>4구좌</span><b>72만<i>원</i></b></div><div class="top"><span>5구좌</span><b>100만<i>원</i></b></div></div><span class="timer" id="timer"><span aria-hidden="true">⏳</span> 오늘 혜택 마감까지 <span class="tmr-n" id="tmr">00시간 00분 00초</span> 남음</span><small>*5구좌 모두 채울 때(1구좌 18만 원) · 12월 31일 가입 신청까지 · 가전 설치한 다음 달 말일 지급</small></div>
     <div class="peek" id="peek" hidden>
       <div class="hd"><span>👀 인기 가전 미리보기</span><a href="#all">월 29,900원~ 구경하기 ›</a></div>
       <div class="peek-row" id="peekRow"></div>
@@ -433,7 +433,7 @@ footer a{text-decoration:none}
   <section class="blk" id="cond">
     <h2 class="t">가입 전에 꼭 확인하세요</h2>
     <ul class="cond">
-      <li><b>12월 한정 · 현금 지원은 1구좌 15만 원, 5구좌를 모두 채우면 80만 원</b><span>1구좌 15만 · 2구좌 30만 · 3구좌 45만 · 4구좌 60만 · 5구좌 80만 원. 12월 31일까지 가입 신청한 분께, 가전을 설치한 다음 달 말일에 지급해요.</span></li>
+      <li><b>12월 한정 · 현금 지원은 1구좌 18만 원, 5구좌를 모두 채우면 100만 원</b><span>1구좌 18만 · 2구좌 36만 · 3구좌 54만 · 4구좌 72만 · 5구좌 100만 원. 12월 31일까지 가입 신청한 분께, 가전을 설치한 다음 달 말일에 지급해요.</span></li>
       <li><b>만기 100% 환급은 세 조건을 모두 채울 때만</b><span>행사·부가서비스 미사용, 만기 200회 완납, 만기 익월 이후 해약 신청. 하나라도 빠지면 환급 대상이 아니에요.</span></li>
       <li><b>처음 60개월은 해지하기 어려워요</b><span>60개월 의무납입기간 안에 해지하면 남은 렌탈료를 한 번에 내야 해요. 이 기간엔 가전 소유권이 렌탈사에 있어요.</span></li>
       <li><b>렌탈료가 따로 더 나가지 않아요</b><span>60개월 동안 출금이 상조 납입금·렌탈료 두 건으로 나뉘지만, 합계가 구좌별 월 납입금과 같아요.</span></li>
