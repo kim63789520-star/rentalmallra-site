@@ -42,13 +42,13 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .hcash b{font-family:var(--disp);font-size:21px;color:var(--pink-d)}
 .hcash small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--faint)}
 /* 12-18 대표님 — 첫 화면 구좌별 현금 금액을 작은 글씨 말고 크게 (1~5구좌 18·36·54·72·100만 원) */
-.cashg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:11px 0 2px}
+.cashg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.2fr);gap:4px;margin:11px 0 2px}
 .cashg div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 8px;border-radius:11px;background:#fff6e3;border:1.5px solid var(--hi)}
 .cashg span{font-size:clamp(11.5px,3.4vw,12.5px);font-weight:750;color:var(--taupe);letter-spacing:-.02em;white-space:nowrap}
 .cashg b{font-family:var(--disp);font-size:clamp(15px,4.5vw,20px);font-weight:700;line-height:1.15;color:var(--pink-d);letter-spacing:-.03em;white-space:nowrap}
 .cashg b i{font-style:normal;font-size:clamp(10.5px,3vw,12px);margin-left:1px}
 .cashg .top{background:var(--pink);border-color:var(--pink)}
-.cashg .top span,.cashg .top b{color:#fff}
+.cashg .top span,.cashg .top b{color:#fff} /* 12-18 5구좌 100만 원 — 좁은 화면(360px)에서 칸 넘침 방지 */ @media (max-width:420px){.hcash{padding:10px 10px}.cashg{gap:3px}}
 /* 12-17 매일 KST 자정(24:00)마다 리셋되는 오늘 혜택 마감 실시간 타이머 */
 .hcash .timer{display:flex;width:max-content;max-width:100%;align-items:center;justify-content:center;margin:8px auto 0;padding:4px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hcash .timer .tmr-n{display:inline-block;margin:0 3px;font-family:var(--disp);font-weight:700;font-size:13.5px;letter-spacing:.01em}
