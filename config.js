@@ -36,6 +36,24 @@ window.VISITLOG = "https://script.google.com/macros/s/AKfycbzPiRuMQ0x3xVLYvB8nBH
   },true);
 })();
 
+/* 광고 유입 바로잡기 (12-22 대표님) — config.js가 페이지의 방문 기록 코드보다 먼저 읽힌다.
+ * ① 상품 보고 뒤로 온 것·새로고침은 방문 기록을 건너뛴다(광고 클릭으로 또 세서 진짜 손님이 차단되던 것)
+ * ② 어떤 광고 문구를 눌렀는지 유입에 붙인다 — ad_names.json 은 scripts/ads/ad_names.py 가 만든다 */
+(function () {
+  try { if (/back_forward|reload/.test((performance.getEntriesByType("navigation")[0] || {}).type || "")) { window.VISITLOG = ""; return; } } catch (e) {}
+  var m = location.search.match(/[?&]n_ad=[^&]*?(\d+)(?=&|$)/); if (!m || /^\/(bohum|boram22)\//.test(location.pathname)) return;
+  var kw = ""; try { kw = new URLSearchParams(location.search).get("n_keyword") || ""; } catch (e) {}
+  var names = fetch("/ad_names.json").then(function (r) { return r.json(); });
+  document.addEventListener("DOMContentLoaded", function () {
+    names.then(function (d) {
+      var x = d[m[1].replace(/^0+/, "")], s = sessionStorage.getItem("src") || "";
+      if (!x || !s || s.indexOf("네이버광고") !== 0) return;
+      sessionStorage.setItem("src", s.split(" · 광고 「")[0] + " · 광고 「" + x[0].replace(/\{keyword:([^}]*)\}/i, function (_, k) { return kw || k; }) + "」");
+      if (window.srcLabel) window.srcLabel = function () { return sessionStorage.getItem("src") || ""; };  // 상담 알림에도 붙게
+    }).catch(function () {});
+  });
+})();
+
 /* 즐겨찾기 안내 (11-20 대표님 "3번 유지") — 같은 브라우저로 광고 타고 3번째 들어올 때부터, 하루 1번만, 작은 띠 한 줄.
  * 아래 상담 바를 가리지 않게 화면 맨 위에 얇게. ×로 닫기·10초 뒤 사라짐. 저장은 이 브라우저 localStorage만. */
 (function () {
