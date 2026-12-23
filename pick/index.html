@@ -214,17 +214,48 @@ label.f input.bad,.chs.bad button{border-color:var(--err)}
 footer{margin-top:48px;padding:24px 20px;font-size:12px;color:var(--sub);line-height:1.75;border-top:1px solid var(--line)}
 footer a{text-decoration:none}
 
-.tray{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(246,241,233,.97);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
-.tray .in{max-width:540px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.tray .th{display:flex;gap:5px}
-.tray .th button{position:relative;width:44px;height:44px;border-radius:11px;background:#fff center/80% no-repeat;border:1.5px dashed var(--line-2);padding:0;cursor:default}
-.tray .th button.on{border:1.5px solid var(--taupe);cursor:pointer}
-.tray .th button.on::after{content:"×";position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--taupe);color:#fff;font-size:13px;line-height:18px;text-align:center}
-.tray .tx{flex:1;min-width:0;font-size:12px;color:var(--sub);line-height:1.35}
-.tray .tx b{display:block;color:var(--ink);font-size:14px;font-weight:750}
-.tray a{flex:none;background:var(--taupe);color:#fff;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:15px;padding:13px 17px;border-radius:13px}
-.tray a.tk{background:var(--kakao);color:#3c1e1e;padding:13px 14px}
-.tray .th.empty{display:none}
+/* 12-17 대표님 「상담바 너무 작아」 — 불투명 카드형 고정 바 + 입력칸·버튼·체크박스 확대 */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fdfaf4;border-top:2px solid var(--taupe);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 30px rgba(47,39,31,.18);transition:transform .25s ease}
+.tray.hide{transform:translateY(115%)}
+.tray .in{max-width:540px;margin:0 auto;display:grid;gap:8px}
+.tray .thint{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:750;color:var(--taupe);line-height:1.3;letter-spacing:-.01em}
+.tray .thint span{color:var(--sub);font-weight:600}
+.tray .tx{font-size:12.5px;font-weight:600;color:var(--brass);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray .tassure{font-size:12.5px;font-weight:650;color:var(--sub);line-height:1.35;letter-spacing:-.01em}
+.tray .tassure b{color:var(--taupe);font-weight:800}
+.tray .tx:empty{display:none}
+.tray .bf{display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px}
+.tray .bf input{width:100%;min-width:0;height:48px;border:1.5px solid #b9a58b;border-radius:12px;background:#fff;padding:0 12px;font-family:inherit;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tray .bf input::placeholder{color:#9b8e81;font-size:15px}
+.tray .bf input:focus{outline:2px solid var(--hi);outline-offset:1px;border-color:var(--brass)}
+.tray .bf input.bad{border-color:var(--err);background:#fff5f4}
+.tray .bf button{height:48px;border:0;border-radius:12px;background:var(--taupe);color:#fff;font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:-.02em;padding:0 16px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px rgba(47,39,31,.22)}
+.tray .bf button:active{transform:translateY(1px)}
+.tray .bf button:disabled{opacity:.62;cursor:default;box-shadow:none}
+.tray .br{display:flex;align-items:center;gap:8px}
+.tray .bagwrap{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.tray .bag{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.35;color:var(--ink);font-weight:650}
+.tray .bag input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--taupe)}
+.tray .bag.bad span{color:var(--err);font-weight:750}
+.tray .blook{border:0;background:none;padding:0;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--faint);text-decoration:underline;cursor:pointer}
+.tray .bagtxt{margin-top:-2px;font-size:12px;line-height:1.5;color:var(--sub);max-height:104px;overflow:auto}
+.tray .bagtxt[hidden]{display:none}
+.tray .bagtxt a{color:var(--brass)}
+.tray a.tk{flex:none;display:inline-flex;align-items:center;justify-content:center;height:36px;background:var(--kakao);color:#3c1e1e;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:14px;padding:0 14px;border-radius:11px;line-height:1.25;box-shadow:0 2px 8px rgba(160,124,70,.16)}
+@media (min-width:700px){
+  .tray{background:none;border-top:0;box-shadow:none;padding:0 16px 12px}
+  .tray .in{max-width:600px;background:#fdfaf4;border:2px solid var(--taupe);border-radius:18px;padding:12px 14px 14px;box-shadow:0 12px 34px rgba(47,39,31,.20)}
+}
+@media (max-width:389px){
+  .tray{padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+  .tray .bf{grid-template-columns:.72fr 1.45fr auto;gap:7px}
+  .tray .bf input{padding:0 10px}
+  .tray .bf button{padding:0 14px}
+}
+/* 12-23 대표님 「하단바 이름 핸드폰 번호 넣는거 없는데?」 → 다시 넣음, 안내 두 줄은 빼서 낮게 */
+.tray{padding-top:9px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+.tray .in{gap:7px}
+.tray a.tk{height:40px;font-size:15.5px;padding:0 22px}
 
 .sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(42,35,29,.45)}
 .sheet.on{display:flex}
@@ -440,12 +471,22 @@ footer a{text-decoration:none}
   </footer>
 </div>
 
-<div class="tray" aria-label="담은 가전">
+<div class="tray" id="tray" aria-label="바로 상담 신청">
   <div class="in">
-    <div class="th" id="trayTh"><button type="button" tabindex="-1" aria-label="담은 가전 칸"></button><button type="button" tabindex="-1" aria-label="담은 가전 칸"></button></div>
-    <div class="tx" id="trayTx"></div>
-    <a class="tk" href="http://pf.kakao.com/_xowzxhX/chat">카톡</a>
-    <a href="#apply" data-go="">상담 신청</a>
+    <p class="tx" id="trayTx"></p>
+    <div class="bf">
+      <input id="bn" type="text" placeholder="이름" autocomplete="name" maxlength="20" aria-label="이름">
+      <input id="bp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" aria-label="휴대폰 번호">
+      <button type="button" id="bgo">상담 신청</button>
+    </div>
+    <div class="br">
+      <div class="bagwrap">
+        <label class="bag" id="bag"><input type="checkbox" id="ba"><span>[필수] 개인정보 수집·이용 동의</span></label>
+        <button type="button" class="blook" id="blook" aria-expanded="false" aria-controls="bagtxt">내용 보기</button>
+      </div>
+      <a class="tk" href="http://pf.kakao.com/_xowzxhX/chat">카톡</a>
+    </div>
+    <p class="bagtxt" id="bagtxt" hidden>수집 항목(필수): 이름, 휴대폰번호 (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다) · 이용 목적: 가전결합 멤버십 상담 연락 · 보유 기간: 접수일로부터 90일 보관 후 파기 · 동의를 거부할 수 있으나, 거부하면 온라인 신청이 제한됩니다. <a href="../privacy.html">개인정보처리방침</a></p>
   </div>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="가전 자세히"><div class="box" id="sheetBox"></div></div>
@@ -508,10 +549,7 @@ footer a{text-decoration:none}
     });
   }
   function sync(){
-    var th=$("trayTh").children;
-    for(var k=0;k<2;k++){var p=sel[k];th[k].className=p?"on":"";th[k].style.backgroundImage=p?'url("'+IMG(p)+'")':"";th[k].tabIndex=p?0:-1;th[k].setAttribute("aria-label",p?p.title+" 빼기":"담은 가전 칸")}
-    $("trayTh").classList.toggle("empty",!sel.length);
-    $("trayTx").innerHTML=sel.length?"<b>담은 가전 "+sel.length+"/2</b>"+esc(sel.map(function(p){return p.gooja+" 월 "+won(p.monthly)+"원"}).join(" · ")):"<b>상담은 이름·번호만</b>가전은 안 골라도 돼요";
+    $("trayTx").innerHTML=sel.length?"담은 가전 "+sel.length+"/2 · "+esc(sel.map(function(p){return p.title}).join(" · ")):"";
     var box=$("picked");box.innerHTML="";
     if(!sel.length){var n=document.createElement("div");n.className="pk none";n.textContent="담은 가전이 없어요 · 상담 신청은 안 골라도 돼요";box.appendChild(n)}
     sel.forEach(function(p){
@@ -522,7 +560,6 @@ footer a{text-decoration:none}
     });
   }
 
-  [].forEach.call($("trayTh").children,function(b,k){b.addEventListener("click",function(){if(sel[k])toggle(sel[k])})});
 
   // 구좌 고르기 → 월 납입금 · 그 금액 가전 줄
   function calc(g){
@@ -690,6 +727,45 @@ footer a{text-decoration:none}
       else{say("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.","err");btn.disabled=false}
     }).catch(function(){say("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.","err");btn.disabled=false});
   });
+  // 고정 바 — 어느 위치에서든 바로 상담 신청 (12-17 대표님 「고정바도 만들고」)
+  (function(){
+    var bn=$("bn"), bp=$("bp"), ba=$("ba"), bgo=$("bgo"), bag=$("bag"), sent=false;
+    function tail0(){return "\n월 납입 상품 안내 확인: 예\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+new Date().toLocaleString("ko-KR")}
+    bp.addEventListener("input",function(){var d=bp.value.replace(/[^0-9]/g,"").slice(0,11);bp.value=d.length>7?d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4):d.length>3?d.slice(0,3)+"-"+d.slice(3):d});
+    [bn,bp].forEach(function(el){el.addEventListener("input",function(){el.classList.remove("bad")})});
+    ba.addEventListener("change",function(){if(ba.checked) bag.classList.remove("bad")});
+    var blook=$("blook"), bagtxt=$("bagtxt");
+    blook.addEventListener("click",function(){var open=bagtxt.hidden;bagtxt.hidden=!open;blook.setAttribute("aria-expanded",open?"true":"false");blook.textContent=open?"내용 닫기":"내용 보기"});
+    bgo.addEventListener("click",function(){
+      if(sent) return;
+      var n=bn.value.trim(), ph=bp.value.replace(/[^0-9]/g,"");
+      bn.classList.remove("bad");bp.classList.remove("bad");bag.classList.remove("bad");
+      if(!n){bn.classList.add("bad");bn.focus();return toast("이름을 적어 주세요.",true)}
+      if(!/^01[0-9]{8,9}$/.test(ph)){bp.classList.add("bad");bp.focus();return toast("휴대폰 번호 10~11자리를 적어 주세요.",true)}
+      if(!ba.checked){bag.classList.add("bad");return toast("개인정보 수집·이용에 동의해 주세요.",true)}
+      var items=sel.length?sel.map(function(p,i){return (i+1)+") "+p.full+" — "+p.gooja+" 월 "+won(p.monthly)+"원"}).join("\n"):"아직 못 정함(상담하며 추천)";
+      var text="\u{1F514} [보람상조피플] 상담 신청 (고정 바)\n\n이름: "+n+"\n연락처: "+bp.value+"\n관심상품:\n"+items+"\n신청 위치: 가전 고르기 /pick/ 고정 바"+tail0();
+      bgo.disabled=true;bgo.textContent="보내는 중";
+      send(text).then(function(d){
+        if(d&&d.ok){sent=true;lastName=n;lastPhone=bp.value;bgo.textContent="접수 완료";if(window.fbq)window.fbq("track","Lead");toast("접수됐어요. 곧 연락드릴게요")}
+        else{bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)}
+      }).catch(function(){bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)});
+    });
+    // 본문 신청 폼이 화면에 들어오면 고정 바를 내려 겹치지 않게
+    var tray=$("tray"), applyEl=$("apply");
+    if("IntersectionObserver" in window&&tray&&applyEl){
+      new IntersectionObserver(function(e){tray.classList.toggle("hide",e[0].isIntersecting)},{rootMargin:"0px 0px -45% 0px",threshold:0}).observe(applyEl);
+    }
+    // 바가 커진 만큼 본문 아래 여백·토스트 위치를 실제 높이에 맞춘다
+    (function(){
+      var wrapEl=document.querySelector(".w"), toastEl=$("toast");
+      function fitTray(){var h=tray.offsetHeight;if(!h)return;wrapEl.style.paddingBottom=(h+28)+"px";if(toastEl)toastEl.style.bottom=(h+14)+"px"}
+      fitTray();
+      if("ResizeObserver" in window)new ResizeObserver(fitTray).observe(tray);
+      addEventListener("resize",fitTray);
+      setTimeout(fitTray,600);setTimeout(fitTray,1800);
+    })();
+  })();
   document.querySelectorAll("#when button").forEach(function(b){b.addEventListener("click",function(){
     if($("when").dataset.sent) return; $("when").dataset.sent="1";
     document.querySelectorAll("#when button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
