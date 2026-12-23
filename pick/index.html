@@ -292,13 +292,20 @@ footer a{text-decoration:none}
 .hero .big100 sup{font-size:22px;vertical-align:super;line-height:0}
 .hero h1{font-size:27px}
 .hero p.base{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--sub)}
-.hk{display:flex;align-items:center;justify-content:center;min-height:62px;margin-top:18px;border-radius:16px;background:var(--kakao);color:#3c1e1e;font-family:var(--disp);font-weight:700;font-size:20px;text-decoration:none}
+.hk{display:flex;align-items:center;justify-content:center;min-height:62px;margin-top:12px;border-radius:16px;background:var(--kakao);color:#3c1e1e;font-family:var(--disp);font-weight:700;font-size:20px;text-decoration:none}
 .hq{display:block;width:100%;min-height:54px;margin-top:9px;border:0;border-radius:16px;background:var(--taupe);color:#fff;font-family:var(--disp);font-weight:700;font-size:17px;cursor:pointer}
 .story{margin-top:40px}
 .story h2{margin-top:14px;font-family:var(--disp);font-weight:700;font-size:26px;line-height:1.38;letter-spacing:-.03em}
 .gtbl{margin-top:14px;text-align:center}
 .gtbl>b{font-size:15.5px}
 @media (max-width:359px){.hero .big100{font-size:50px}}
+/* 12-24 경쟁 랜딩 2곳 대조 — 첫 화면에 가전 사진(실제 목록 상품) */
+.hps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
+.hp{min-width:0;padding:7px 5px 8px;border:1px solid var(--line,#e6dccf);border-radius:14px;background:#fff;color:var(--taupe);font-size:13px;font-weight:750;letter-spacing:-.03em;white-space:nowrap;cursor:pointer}
+.hp img{display:block;width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:4px}
+.hero p.hpn{margin-top:7px;font-size:12.5px;color:var(--sub)}
+.hero{padding-top:20px}
+@media (max-width:359px){.hp{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -309,6 +316,8 @@ footer a{text-decoration:none}
     <span class="due">12월 31일 가입 신청까지</span>
     <h1>새 가전 먼저 받고<br>현금도 최대<span class="big100">100만 원<sup>*</sup></span></h1>
     <p class="base">*5구좌 모두 채울 때 · 1구좌는 18만 원<br>월 29,900원부터 200회 내는 상조 결합상품이에요</p>
+    <div class="hps" id="hps"><button type="button" class="hp" data-hp="109909" aria-label="냉장고 자세히 보기"><img src="../img/109909.jpg" alt="" width="80" height="80">냉장고</button><button type="button" class="hp" data-hp="140046" aria-label="세탁기 자세히 보기"><img src="../img/140046.jpg" alt="" width="80" height="80">세탁기</button><button type="button" class="hp" data-hp="uPTVZ01357_01_0001" aria-label="TV 자세히 보기"><img src="../img/uPTVZ01357_01_0001.jpg" alt="" width="80" height="80">TV</button><button type="button" class="hp" data-hp="uPVAZ00311_01_0001" aria-label="로봇청소기 자세히 보기"><img src="../img/uPVAZ00311_01_0001.jpg" alt="" width="80" height="80">로봇청소기</button></div>
+    <p class="hpn">각각 2구좌 · 월 59,800원 · 누르면 자세히</p>
     <a class="hk" href="http://pf.kakao.com/_xowzxhX/chat">카톡으로 물어보기</a>
     <button type="button" class="hq" data-go="q">이름·번호만 남기고 상담 신청</button>
     <div class="story">
@@ -656,6 +665,8 @@ footer a{text-decoration:none}
     calc(lead?lead.gooja:"2구좌");
     if(lead) toggle(lead,true);
     render(true); sync();
+    document.querySelectorAll("#hps .hp").forEach(function(b){var p=P.filter(function(x){return x.id===b.dataset.hp&&x.gooja==="2구좌"})[0]; // 목록에서 빠지거나 구좌가 바뀐 가전은 첫 화면에서도 숨김
+      if(p)b.addEventListener("click",function(){detail(p)});else b.style.display="none"});
   }).catch(function(){$("count").textContent="가전 목록을 못 불러왔어요";$("grid").innerHTML='<p class="empty"><a href="../">전체 가전 보기</a></p>';sync()});
 
   // 유입
