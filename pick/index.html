@@ -8,10 +8,9 @@
 <meta name="theme-color" content="#f6f1e9">
 <meta name="description" content="상조 가입하면서 가전을 먼저 받고, 세 가지 조건을 채우면 만기에 낸 돈을 100% 돌려받는 보람상조피플 가전결합 멤버십. 월 납입금과 가전을 직접 골라 보세요.">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 12-23 대표님 「ㅇㅇ」: 문의가 오던 12-08판(465e093)으로 되돌림 · 첫 화면 현금 100만 원+카톡 버튼 크게 · 자정 리셋 시계 삭제(실제 마감 12-31) · 직전판 = 0c4d3f8 -->
 <!-- 가전 고르기 v4 대화형 (12-03 대표님 「이 링크 참고해봐 좋다」 care-story 간병 대화형 — 짜임만 참고, 문구·그림·색은 우리 것 / 「비교를 왜 함? 같은 상품 아닌데」 → 비교 뺌)
-     순서: 친구 대화 → 보통은 어떻게 사나 → 구조 3단계 → 가전 아이쇼핑 → 상담/셀프 신청 → 조건. (12-17 대표님 「이 두부분 삭제해」로 월 납입금 고르기·30초 체크 섹션 삭제)
-     (12-17 대표님 「가전 고르기 보다 가전 아이쇼핑하기 어때? 그리고 제품 펼쳐보기 해서 짧게해봐」 → 제목 아이쇼핑, 기본은 인기 대표 4종 + 「제품 펼쳐보기」, 검색·필터를 쓰면 자동으로 펼침)
-     (12-17 전환율 3종 — 첫 화면 인기 가전 미리보기 띠(#all로 이동) · 매일 KST 자정 리셋 실시간 마감 타이머 · 「보통 어떻게 하세요」 슬림 비교 카드+안내 문구 완화)
+     순서: 친구 대화 → 보통은 어떻게 사나 → 구조 3단계 → 월 납입금 고르기(그 금액 가전 줄) → 30초 체크 → 가전 전체 → 상담/셀프 신청 → 조건.
      상품은 메인 index.html의 PRODUCTS를 그때그때 읽는다. ?pick=<id> 담긴 채 시작 · ?self=1 셀프 신청서로 시작 -->
 <style>
 @font-face{font-family:"GmarketSans";font-weight:700;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff")}
@@ -19,14 +18,13 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{overflow-x:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;line-height:1.6;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-.w{max-width:540px;margin:0 auto;padding-bottom:190px}
+.w{max-width:540px;margin:0 auto;padding-bottom:104px}
 a{color:inherit}
 img{display:block;max-width:100%}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 section{scroll-margin-top:12px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media (max-width:359px){.seg button{font-size:12.5px}.seg button small{font-size:10px}.peek .hd{font-size:11.5px}.peek .hd a{font-size:10.5px}.pk2 .nm{font-size:11px}.pk2 .pr{font-size:10.5px}}
 h2.t{font-family:var(--disp);font-weight:700;font-size:25px;line-height:1.35;text-align:center;letter-spacing:-.02em}
 p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .blk{padding:52px 20px 0}
@@ -41,30 +39,6 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .hcash{display:inline-block;margin-top:14px;background:#fff;border:1.5px solid var(--hi);border-radius:14px;padding:10px 18px;font-size:15px;font-weight:650;color:var(--ink)}
 .hcash b{font-family:var(--disp);font-size:21px;color:var(--pink-d)}
 .hcash small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--faint)}
-/* 12-18 대표님 — 첫 화면 구좌별 현금 금액을 작은 글씨 말고 크게 (1~5구좌 18·36·54·72·100만 원) */
-.cashg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.2fr);gap:4px;margin:11px 0 2px}
-.cashg div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 8px;border-radius:11px;background:#fff6e3;border:1.5px solid var(--hi)}
-.cashg span{font-size:clamp(11.5px,3.4vw,12.5px);font-weight:750;color:var(--taupe);letter-spacing:-.02em;white-space:nowrap}
-.cashg b{font-family:var(--disp);font-size:clamp(15px,4.5vw,20px);font-weight:700;line-height:1.15;color:var(--pink-d);letter-spacing:-.03em;white-space:nowrap}
-.cashg b i{font-style:normal;font-size:clamp(10.5px,3vw,12px);margin-left:1px}
-.cashg .top{background:var(--pink);border-color:var(--pink)}
-.cashg .top span,.cashg .top b{color:#fff} /* 12-18 5구좌 100만 원 — 좁은 화면(360px)에서 칸 넘침 방지 */ @media (max-width:420px){.hcash{padding:10px 10px}.cashg{gap:3px}} .cashg div{container-type:inline-size} .cashg b{font-size:min(clamp(15px,4.5vw,20px),33cqi)} .cashg .top b{font-size:min(clamp(15px,4.5vw,20px),27cqi)}
-/* 12-17 매일 KST 자정(24:00)마다 리셋되는 오늘 혜택 마감 실시간 타이머 */
-.hcash .timer{display:flex;width:max-content;max-width:100%;align-items:center;justify-content:center;margin:8px auto 0;padding:4px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.hcash .timer .tmr-n{display:inline-block;margin:0 3px;font-family:var(--disp);font-weight:700;font-size:13.5px;letter-spacing:.01em}
-/* 12-17 첫 화면 인기 가전 미리보기 띠 — 실제 인기 4종, 누르면 #all(가전 아이쇼핑하기)로 이동 */
-.peek{margin-top:14px;padding:9px 12px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;text-align:left}
-.peek[hidden]{display:none}
-.peek .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:750;color:var(--taupe);letter-spacing:-.01em}
-.peek .hd a{flex:none;font-size:12px;font-weight:750;color:var(--brass);text-decoration:none;white-space:nowrap}
-.peek-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
-.pk2{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit}
-.pk2 .ph{display:block;height:64px;border-radius:12px;background:var(--bg);overflow:hidden}
-.pk2 .ph img{width:100%;height:100%;object-fit:contain;padding:6px;mix-blend-mode:multiply}
-.pk2 .br{margin-top:4px;font-size:10px;font-weight:650;color:var(--faint);line-height:1.2}
-.pk2 .nm{margin-top:1px;font-size:11.5px;font-weight:700;line-height:1.3;letter-spacing:-.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
-.pk2 .pr{margin-top:1px;font-size:11.5px;font-weight:800;color:var(--pink-d);letter-spacing:-.02em;white-space:nowrap}
-.pk2:active .ph{opacity:.85}
 /* 12-07 상담 신청 쉽게 — 중간 버튼 */
 .cta{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:15px;background:var(--taupe);color:#fff;font-family:var(--disp);font-weight:700;font-size:17px;cursor:pointer}
 .ctas{margin-top:8px;text-align:center;font-size:13px;color:var(--sub)}
@@ -85,19 +59,18 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .typing .b i:nth-child(2){animation-delay:.15s}.typing .b i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
 @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
-.hero p.q{display:none;margin:16px auto 0;width:max-content;max-width:100%;font-family:var(--disp);font-weight:750;font-size:19px;background:var(--taupe);color:#fff;border-radius:14px;padding:10px 18px;transform:rotate(-2deg);animation:pop .3s ease-out;-webkit-text-fill-color:#fff}
-.hero p.q.on{display:block}
+.q{display:none;margin:16px auto 0;width:max-content;max-width:100%;font-family:var(--disp);font-weight:700;font-size:19px;background:var(--taupe);color:#fff;border-radius:14px;padding:10px 18px;transform:rotate(-2deg);animation:pop .3s ease-out}
+.q.on{display:block}
 
-/* 12-17 슬림 비교 카드 — 카드 한 장 38px 내외(기존 84px의 절반 이하), 한 줄로 압축 */
-.opts{display:grid;gap:6px;margin-top:14px}
-.opt{display:flex;align-items:center;gap:8px;min-height:38px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:5px 11px}
-.opt .ic{flex:none;width:24px;height:24px;border-radius:7px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
-.opt b{flex:none;font-size:13px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
-.opt .why{flex:1;min-width:0;font-size:11.5px;color:var(--sub);text-align:right;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.how{margin-top:14px;background:var(--taupe-d);color:#fff;border-radius:22px;padding:22px 16px 18px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.opt .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:21px}
+.opt b{display:block;font-size:16px;font-weight:750}
+.opt span{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+.how{margin-top:14px;background:var(--taupe-d);color:#fff;border-radius:22px;padding:26px 18px 22px}
 .how h3{font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.4;text-align:center}
-.how ol{list-style:none;margin-top:14px;display:grid;gap:8px}
-.how li{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px}
+.how ol{list-style:none;margin-top:18px;display:grid;gap:10px}
+.how li{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;background:rgba(255,255,255,.07);border-radius:14px;padding:14px}
 .how li i{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--hi);color:var(--taupe-d);font-style:normal;font-family:var(--disp);font-weight:700;display:flex;align-items:center;justify-content:center}
 .how li b{font-size:16px}
 .how li span{font-size:13.5px;color:#d8cbb9}
@@ -144,9 +117,7 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .find button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:var(--bg);color:var(--sub);font-size:16px;cursor:pointer;display:none}
 .find.has button{display:block}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;padding:4px;background:#ece4d7;border-radius:14px}
-.seg button{border:0;background:transparent;border-radius:10px;padding:7px 2px;font-size:13.5px;font-weight:650;color:var(--sub);cursor:pointer;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.seg button small{display:block;font-size:clamp(9.5px,2.6vw,10.5px);font-weight:600;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--faint);line-height:1.35}
-.seg button[aria-pressed=true] small{color:var(--sub)}
+.seg button{border:0;background:transparent;border-radius:10px;padding:9px 0;font-size:14px;font-weight:650;color:var(--sub);cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:780;box-shadow:0 1px 3px rgba(47,39,31,.12)}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:10px -20px 0;padding:0 20px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -169,18 +140,6 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .it[data-on="1"] .ph{box-shadow:inset 0 0 0 2px var(--taupe)}
 .empty{grid-column:1/-1;padding:30px 0;text-align:center;color:var(--sub);font-size:14.5px}
 .more2{display:block;width:100%;margin-top:20px;padding:14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;font-weight:700;cursor:pointer}
-.more2[hidden]{display:none}
-/* 12-17 「가전 아이쇼핑하기」·「제품 펼쳐보기」 — 기본은 인기 대표 4종만 보여 주고, 누르면 펼침 */
-.foldwrap{margin-top:18px;text-align:center}
-.foldwrap[hidden]{display:none}
-.fold{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--taupe);color:var(--taupe);border-radius:999px;padding:12px 20px;font-size:15px;font-weight:750;cursor:pointer;box-shadow:0 2px 8px rgba(47,39,31,.07)}
-.fold small{font-size:12.5px;font-weight:700;color:var(--brass);background:var(--bg);border-radius:999px;padding:2px 9px;line-height:1.5}
-.fold small:empty{display:none}
-.fold .car{font-size:11px;transition:transform .2s}
-.fold[aria-expanded=true] .car{transform:rotate(180deg)}
-.fold[hidden]{display:none}
-.allb{display:block;margin:10px auto 0;border:0;background:none;padding:5px 2px;font-family:inherit;font-size:13.5px;font-weight:650;color:var(--sub);text-decoration:underline;cursor:pointer}
-.allb[hidden]{display:none}
 .fine2{margin-top:12px;font-size:12px;color:var(--faint)}
 
 .apply{margin:52px 20px 0;padding:24px 18px;background:var(--card);border:1.5px solid var(--line-2);border-radius:26px;box-shadow:0 10px 30px rgba(74,61,49,.08);scroll-margin-top:12px}
@@ -191,8 +150,6 @@ p.s{margin-top:8px;text-align:center;color:var(--sub);font-size:14.5px}
 .mode button.pink[aria-pressed=true]{background:var(--pink)}
 .apply h2{font-family:var(--disp);font-weight:700;font-size:23px;line-height:1.38;letter-spacing:-.02em}
 .apply .lead{margin-top:6px;color:var(--sub);font-size:14px}
-.assure{margin-top:10px;padding:8px 12px;border-radius:11px;background:var(--bg);font-size:12.5px;font-weight:650;color:var(--taupe);text-align:center;line-height:1.45;letter-spacing:-.01em}
-.assure b{font-weight:800}
 .picked{margin-top:16px;display:grid;gap:8px}
 .pk{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 10px}
 .pk img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
@@ -257,44 +214,17 @@ label.f input.bad,.chs.bad button{border-color:var(--err)}
 footer{margin-top:48px;padding:24px 20px;font-size:12px;color:var(--sub);line-height:1.75;border-top:1px solid var(--line)}
 footer a{text-decoration:none}
 
-/* 12-17 대표님 「상담바 너무 작아」 — 불투명 카드형 고정 바 + 입력칸·버튼·체크박스 확대 */
-.tray{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fdfaf4;border-top:2px solid var(--taupe);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 30px rgba(47,39,31,.18);transition:transform .25s ease}
-.tray.hide{transform:translateY(115%)}
-.tray .in{max-width:540px;margin:0 auto;display:grid;gap:8px}
-.tray .thint{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:750;color:var(--taupe);line-height:1.3;letter-spacing:-.01em}
-.tray .thint span{color:var(--sub);font-weight:600}
-.tray .tx{font-size:12.5px;font-weight:600;color:var(--brass);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tray .tassure{font-size:12.5px;font-weight:650;color:var(--sub);line-height:1.35;letter-spacing:-.01em}
-.tray .tassure b{color:var(--taupe);font-weight:800}
-.tray .tx:empty{display:none}
-.tray .bf{display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px}
-.tray .bf input{width:100%;min-width:0;height:48px;border:1.5px solid #b9a58b;border-radius:12px;background:#fff;padding:0 12px;font-family:inherit;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
-.tray .bf input::placeholder{color:#9b8e81;font-size:15px}
-.tray .bf input:focus{outline:2px solid var(--hi);outline-offset:1px;border-color:var(--brass)}
-.tray .bf input.bad{border-color:var(--err);background:#fff5f4}
-.tray .bf button{height:48px;border:0;border-radius:12px;background:var(--taupe);color:#fff;font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:-.02em;padding:0 16px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px rgba(47,39,31,.22)}
-.tray .bf button:active{transform:translateY(1px)}
-.tray .bf button:disabled{opacity:.62;cursor:default;box-shadow:none}
-.tray .br{display:flex;align-items:center;gap:8px}
-.tray .bagwrap{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
-.tray .bag{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.35;color:var(--ink);font-weight:650}
-.tray .bag input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--taupe)}
-.tray .bag.bad span{color:var(--err);font-weight:750}
-.tray .blook{border:0;background:none;padding:0;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--faint);text-decoration:underline;cursor:pointer}
-.tray .bagtxt{margin-top:-2px;font-size:12px;line-height:1.5;color:var(--sub);max-height:104px;overflow:auto}
-.tray .bagtxt[hidden]{display:none}
-.tray .bagtxt a{color:var(--brass)}
-.tray a.tk{flex:none;display:inline-flex;align-items:center;justify-content:center;height:36px;background:var(--kakao);color:#3c1e1e;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:14px;padding:0 14px;border-radius:11px;line-height:1.25;box-shadow:0 2px 8px rgba(160,124,70,.16)}
-@media (min-width:700px){
-  .tray{background:none;border-top:0;box-shadow:none;padding:0 16px 12px}
-  .tray .in{max-width:600px;background:#fdfaf4;border:2px solid var(--taupe);border-radius:18px;padding:12px 14px 14px;box-shadow:0 12px 34px rgba(47,39,31,.20)}
-}
-@media (max-width:389px){
-  .tray{padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
-  .tray .bf{grid-template-columns:.72fr 1.45fr auto;gap:7px}
-  .tray .bf input{padding:0 10px}
-  .tray .bf button{padding:0 14px}
-}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(246,241,233,.97);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+.tray .in{max-width:540px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.tray .th{display:flex;gap:5px}
+.tray .th button{position:relative;width:44px;height:44px;border-radius:11px;background:#fff center/80% no-repeat;border:1.5px dashed var(--line-2);padding:0;cursor:default}
+.tray .th button.on{border:1.5px solid var(--taupe);cursor:pointer}
+.tray .th button.on::after{content:"×";position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--taupe);color:#fff;font-size:13px;line-height:18px;text-align:center}
+.tray .tx{flex:1;min-width:0;font-size:12px;color:var(--sub);line-height:1.35}
+.tray .tx b{display:block;color:var(--ink);font-size:14px;font-weight:750}
+.tray a{flex:none;background:var(--taupe);color:#fff;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:15px;padding:13px 17px;border-radius:13px}
+.tray a.tk{background:var(--kakao);color:#3c1e1e;padding:13px 14px}
+.tray .th.empty{display:none}
 
 .sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(42,35,29,.45)}
 .sheet.on{display:flex}
@@ -318,6 +248,26 @@ footer a{text-decoration:none}
 .sheet .btns button[aria-pressed=true]{background:#ece4d7;color:var(--taupe)}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;white-space:nowrap}
 .toast.on{opacity:.95}
+/* 12-23 대표님 「ㅇㅇ」 — 문의가 오던 12-08판으로 되돌림 + 첫 화면 현금 100만 원·카톡 버튼 크게 · 자정마다 되감기던 마감 시계는 뺌 */
+.cashg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.2fr);gap:4px;margin:11px 0 2px}
+.cashg div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 8px;border-radius:11px;background:#fff6e3;border:1.5px solid var(--hi)}
+.cashg span{font-size:clamp(11.5px,3.4vw,12.5px);font-weight:750;color:var(--taupe);letter-spacing:-.02em;white-space:nowrap}
+.cashg b{font-family:var(--disp);font-size:clamp(15px,4.5vw,20px);font-weight:700;line-height:1.15;color:var(--pink-d);letter-spacing:-.03em;white-space:nowrap}
+.cashg b i{font-style:normal;font-size:clamp(10.5px,3vw,12px);margin-left:1px}
+.cashg .top{background:var(--pink);border-color:var(--pink)}
+.cashg .top span,.cashg .top b{color:#fff} /* 12-18 5구좌 100만 원 — 좁은 화면(360px)에서 칸 넘침 방지 */ @media (max-width:420px){.hcash{padding:10px 10px}.cashg{gap:3px}} .cashg div{container-type:inline-size} .cashg b{font-size:min(clamp(15px,4.5vw,20px),33cqi)} .cashg .top b{font-size:min(clamp(15px,4.5vw,20px),27cqi)}
+.hero .due{display:inline-block;font-size:14px;font-weight:750;background:var(--pink-d);color:#fff;border-radius:999px;padding:6px 14px}
+.hero .big100{display:block;margin-top:2px;font-size:60px;line-height:1.15;letter-spacing:-.05em;color:var(--pink-d);white-space:nowrap}
+.hero .big100 sup{font-size:22px;vertical-align:super;line-height:0}
+.hero h1{font-size:27px}
+.hero p.base{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--sub)}
+.hk{display:flex;align-items:center;justify-content:center;min-height:62px;margin-top:18px;border-radius:16px;background:var(--kakao);color:#3c1e1e;font-family:var(--disp);font-weight:700;font-size:20px;text-decoration:none}
+.hq{display:block;width:100%;min-height:54px;margin-top:9px;border:0;border-radius:16px;background:var(--taupe);color:#fff;font-family:var(--disp);font-weight:700;font-size:17px;cursor:pointer}
+.story{margin-top:40px}
+.story h2{margin-top:14px;font-family:var(--disp);font-weight:700;font-size:26px;line-height:1.38;letter-spacing:-.03em}
+.gtbl{margin-top:14px;text-align:center}
+.gtbl>b{font-size:15.5px}
+@media (max-width:359px){.hero .big100{font-size:50px}}
 </style>
 </head>
 <body>
@@ -325,13 +275,15 @@ footer a{text-decoration:none}
 
   <section class="hero">
     <span class="brand">보람상조 가전결합 멤버십</span>
-    <span class="pill">이런 얘기, 들어 보셨어요?</span>
-    <h1>가전 먼저 쓰고,<br>낸 돈은 <span class="mark">만기에 돌려받는다고?</span></h1>
-    <p>친구한테 이 얘기 듣고 처음엔 안 믿었어요</p>
-    <div class="hcash">12월 한정 · 가입하면 현금 최대 <b>100만 원</b>*<div class="cashg" aria-label="구좌별 현금 지원 금액"><div><span>1구좌</span><b>18만<i>원</i></b></div><div><span>2구좌</span><b>36만<i>원</i></b></div><div><span>3구좌</span><b>54만<i>원</i></b></div><div><span>4구좌</span><b>72만<i>원</i></b></div><div class="top"><span>5구좌</span><b>100만<i>원</i></b></div></div><span class="timer" id="timer"><span aria-hidden="true">⏳</span> 오늘 혜택 마감까지 <span class="tmr-n" id="tmr">00시간 00분 00초</span> 남음</span><small>*5구좌 모두 채울 때(1구좌 18만 원) · 12월 31일 가입 신청까지 · 가전 설치 확인되면 바로 지급</small></div>
-    <div class="peek" id="peek" hidden>
-      <div class="hd"><span>👀 인기 가전 미리보기</span><a href="#all">월 29,900원~ 구경하기 ›</a></div>
-      <div class="peek-row" id="peekRow"></div>
+    <span class="due">12월 31일 가입 신청까지</span>
+    <h1>새 가전 먼저 받고<br>현금도 최대<span class="big100">100만 원<sup>*</sup></span></h1>
+    <p class="base">*5구좌 모두 채울 때 · 1구좌는 18만 원<br>월 29,900원부터 200회 내는 상조 결합상품이에요</p>
+    <a class="hk" href="http://pf.kakao.com/_xowzxhX/chat">카톡으로 물어보기</a>
+    <button type="button" class="hq" data-go="q">이름·번호만 남기고 상담 신청</button>
+    <div class="story">
+      <span class="pill">이런 얘기, 들어 보셨어요?</span>
+      <h2>낸 돈은 <span class="mark">만기에 돌려받는다고?</span></h2>
+      <p>친구한테 이 얘기 듣고 처음엔 안 믿었어요</p>
     </div>
     <div class="chat" aria-label="친구와 나눈 대화">
       <div class="hd"><span>💬 친구랑 카톡</span><button type="button" id="replay">다시 보기</button></div>
@@ -344,9 +296,9 @@ footer a{text-decoration:none}
     <h2 class="t">새 가전 들일 때<br>보통은 어떻게 하세요?</h2>
     <p class="s">10년 넘은 세탁기·냉장고, 언젠가는 바꿔야 하죠</p>
     <div class="opts">
-      <div class="opt"><span class="ic" aria-hidden="true">💳</span><b>목돈 주고 한 번에 산다</b><span class="why">한 번에 수백만 원이 빠져나가요</span></div>
-      <div class="opt"><span class="ic" aria-hidden="true">🗓️</span><b>카드 할부로 나눠 낸다</b><span class="why">다 갚고 나면 남는 돈은 없어요</span></div>
-      <div class="opt"><span class="ic" aria-hidden="true">📦</span><b>렌탈로 매달 낸다</b><span class="why">다 내고 나도 돌려받는 돈은 없어요</span></div>
+      <div class="opt"><span class="ic">💳</span><div><b>목돈 주고 한 번에 산다</b><span>한 번에 수백만 원이 빠져나가요</span></div></div>
+      <div class="opt"><span class="ic">🗓️</span><div><b>카드 할부로 나눠 낸다</b><span>다 갚고 나면 남는 돈은 없어요</span></div></div>
+      <div class="opt"><span class="ic">📦</span><div><b>렌탈로 매달 낸다</b><span>다 내고 나도 돌려받는 돈은 없어요</span></div></div>
     </div>
     <div class="how">
       <h3>그런데 친구네는<br>어떻게 한 걸까요?</h3>
@@ -355,27 +307,61 @@ footer a{text-decoration:none}
         <li><i>2</i><b>가전은 가입하면서 먼저 받아요</b><span>가전 렌탈(60개월)이 결합돼 있어서, 월 납입금 안에 렌탈료가 들어 있어요</span></li>
         <li><i>3</i><b>세 조건을 채우면 만기에 낸 돈 100% 환급</b><span>행사·부가서비스 미사용 · 200회 완납 · 만기 익월 이후 해약 신청</span></li>
       </ol>
-      <p class="note">가전 렌탈(60개월)이 결합된 상조 상품이에요 · 자세한 조건은 아래 '가입 전에 꼭 확인하세요'에 정리해 뒀어요</p>
+      <p class="note">예·적금이 아니에요. 60개월 안에 해지하면 남은 렌탈료를 한 번에 내야 해요.</p>
     </div>
   </section>
 
+  <section class="blk" id="calc">
+    <h2 class="t">우리 집 가전은<br>매달 얼마일까?</h2>
+    <p class="s">구좌를 골라 보세요</p>
+    <div class="calc">
+      <span class="lb">구좌</span>
+      <div class="gch" role="group" aria-label="구좌 고르기">
+        <button type="button" data-g="1구좌" aria-pressed="false">1구좌</button>
+        <button type="button" data-g="2구좌" aria-pressed="true">2구좌</button>
+        <button type="button" data-g="3구좌" aria-pressed="false">3구좌</button>
+      </div>
+      <div class="res" aria-live="polite">
+        <small>매달 내는 돈</small>
+        <strong id="rM">59,800<em>원</em></strong>
+        <p id="rP">200회 다 내면 총 <b>1,196만 원</b><br>세 조건 채우면 만기에 <b>100% 환급</b></p>
+        <p class="cash" id="rC">가입하면 현금 <b>36만 원</b> 추가 지원<br>5구좌 모두 채우면 <b>100만 원</b></p>
+      </div>
+      <div class="fits"><b id="fitsT">이 금액으로 고르는 가전</b><a href="#all" id="fitsAll">모두 보기</a></div>
+      <div class="strip" id="strip" aria-label="이 금액의 가전"></div>
+      <p class="fine">한 번 누르면 담기고, 한 번 더 누르면 빠져요. 제품 이미지는 실제와 다를 수 있어요.</p>
+    </div>
+    <div class="gtbl"><b>가입하면 드리는 현금</b><div class="cashg" aria-label="구좌별 현금 지원 금액"><div><span>1구좌</span><b>18만<i>원</i></b></div><div><span>2구좌</span><b>36만<i>원</i></b></div><div><span>3구좌</span><b>54만<i>원</i></b></div><div><span>4구좌</span><b>72만<i>원</i></b></div><div class="top"><span>5구좌</span><b>100만<i>원</i></b></div></div></div>
+    <button type="button" class="cta" data-go="q">이 금액으로 상담 받아 보기</button>
+    <p class="ctas">이름·번호만 남기시면 조건을 정리해서 먼저 연락드려요 · 가전은 안 골라도 돼요</p>
+  </section>
+
+  <section class="blk">
+    <h2 class="t">우리 집도 맞을까?<br>30초 체크</h2>
+    <p class="s">해당되는 걸 눌러 보세요</p>
+    <div class="chk" id="chk">
+      <button type="button" aria-pressed="false"><i>✓</i>10년 넘게 쓴 가전이 있다</button>
+      <button type="button" aria-pressed="false"><i>✓</i>목돈 들여 가전 사기가 부담된다</button>
+      <button type="button" aria-pressed="false"><i>✓</i>부모님이나 나를 위한 상조 준비가 아직 없다</button>
+      <button type="button" aria-pressed="false"><i>✓</i>매달 3~9만 원 정도는 꾸준히 낼 수 있다</button>
+      <button type="button" aria-pressed="false"><i>✓</i>5년 안에 해지할 생각은 없다</button>
+    </div>
+    <p class="chkr" id="chkr"></p>
+  </section>
+
   <section class="blk" id="all">
-    <h2 class="t">👀 가전 아이쇼핑하기</h2>
-    <p class="s">마음에 드는 가전을 구경해 보세요. 인기 가전부터 보여 드려요.<br>찾는 가전은 이름·종류로 바로 찾을 수 있고, 2개까지 담을 수 있어요.</p>
+    <h2 class="t">가전 고르기</h2>
+    <p class="s">이름으로 찾거나 종류로 거르세요. 2개까지 담을 수 있어요.</p>
     <div class="find" id="findBox"><input id="qq" type="search" placeholder="예) 로봇청소기, 스타일러, 삼성" aria-label="가전 검색" autocomplete="off"><button type="button" id="qx" aria-label="검색어 지우기">×</button></div>
     <div class="seg" role="group" aria-label="구좌로 거르기">
-      <button type="button" data-g="" aria-pressed="true">전체<small>모든 가전</small></button>
-      <button type="button" data-g="1구좌" aria-pressed="false">1구좌<small>월 29,900원<br>하루 약 1,000원</small></button>
-      <button type="button" data-g="2구좌" aria-pressed="false">2구좌<small>월 59,800원<br>하루 약 2,000원</small></button>
-      <button type="button" data-g="3구좌" aria-pressed="false">3구좌<small>월 89,700원<br>하루 약 3,000원</small></button>
+      <button type="button" data-g="" aria-pressed="true">전체</button>
+      <button type="button" data-g="1구좌" aria-pressed="false">1구좌</button>
+      <button type="button" data-g="2구좌" aria-pressed="false">2구좌</button>
+      <button type="button" data-g="3구좌" aria-pressed="false">3구좌</button>
     </div>
     <div class="chips" id="cats" role="group" aria-label="종류로 거르기"></div>
     <div class="bar"><span id="count">가전 목록을 불러오고 있어요</span><button type="button" id="sort">추천순</button></div>
     <div class="grid" id="grid"></div>
-    <div class="foldwrap" id="foldwrap">
-      <button type="button" class="fold" id="fold" aria-expanded="false" aria-controls="grid"><span id="foldTx">제품 펼쳐보기</span><small id="foldN"></small><span class="car" aria-hidden="true">▾</span></button>
-      <button type="button" class="allb" id="allb">전체 204종 보기</button>
-    </div>
     <button type="button" class="more2" id="more" hidden>더 보기</button>
     <p class="fine2">※ 제품 이미지·구성·색상은 실제와 다를 수 있고 재고에 따라 바뀔 수 있어요. 정확한 모델은 상담 때 안내해 드려요.</p>
   </section>
@@ -390,7 +376,6 @@ footer a{text-decoration:none}
       <h2 class="sonly">가입 신청서를<br>직접 써 주세요</h2>
       <p class="lead qonly">이름과 번호만 남기시면, 담은 가전의 월 납입금과 조건을 정리해서 먼저 연락드려요.</p>
       <p class="lead sonly">전화를 기다리지 않아도 돼요. 담당자가 확인한 뒤 카톡·문자로 안내드려요.</p>
-      <p class="assure"><b>김다혜 매니저</b> 직접 상담 · 원치 않으시면 추가 연락 안 드려요</p>
       <div class="picked" id="picked"></div>
       <form id="f" novalidate>
         <label class="f">이름<input name="name" autocomplete="name" placeholder="홍길동" maxlength="20"></label>
@@ -405,7 +390,7 @@ footer a{text-decoration:none}
         <label class="agree"><input type="checkbox" name="agree"><span>[필수] 개인정보 수집·이용에 동의합니다
           <details><summary>내용 보기</summary><span class="qonly">수집 항목: 이름·휴대폰번호(필수), 상담 희망 시간(선택)</span><span class="sonly">수집 항목(필수): 이름, 휴대폰번호, 생년월일, 성별, 설치 주소, 상담 희망 시간</span> (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다) · 이용 목적: 가전결합 멤버십 <span class="qonly">상담 연락</span><span class="sonly">가입 신청 확인과 상담 연락</span> · 보유 기간: 접수일로부터 90일 보관 후 파기 · 동의를 거부할 수 있으나, 거부하면 온라인 신청이 제한됩니다. <a href="../privacy.html">개인정보처리방침</a></details></span></label>
         <label class="agree sonly"><input type="checkbox" name="understand"><span>[필수] 가전을 그냥 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이라는 걸 알고 신청해요</span></label>
-        <p class="qnote qonly">가전만 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이에요.</p>
+        <p class="qnote qonly">가전만 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이에요.<br>가입 조건: 만 24~74세 · 신용점수 KCB 620점 이상</p>
         <button class="go" type="submit"><span class="qonly">상담 신청하기</span><span class="sonly">가입 신청서 보내기</span></button>
         <p class="free"><span class="qonly">상담 신청만으로는 가입되지 않아요</span><span class="sonly">신청서 작성만으로는 가입되지 않아요 · 만 24~74세 · 신용 KCB 620점 이상</span></p>
         <p class="msg" id="msg" role="status"></p>
@@ -455,24 +440,12 @@ footer a{text-decoration:none}
   </footer>
 </div>
 
-<div class="tray" id="tray" aria-label="바로 상담 신청">
+<div class="tray" aria-label="담은 가전">
   <div class="in">
-    <p class="thint">⚡ 빠른 상담 신청 <span>· 이름·번호만 남기면 바로 연락드려요</span></p>
-    <p class="tassure"><b>김다혜 매니저</b> 직접 상담 · 원치 않으시면 추가 연락 안 드려요</p>
-    <p class="tx" id="trayTx"></p>
-    <div class="bf">
-      <input id="bn" type="text" placeholder="이름" autocomplete="name" maxlength="20" aria-label="이름">
-      <input id="bp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" aria-label="휴대폰 번호">
-      <button type="button" id="bgo">상담 신청</button>
-    </div>
-    <div class="br">
-      <div class="bagwrap">
-        <label class="bag" id="bag"><input type="checkbox" id="ba"><span>[필수] 개인정보 수집·이용 동의</span></label>
-        <button type="button" class="blook" id="blook" aria-expanded="false" aria-controls="bagtxt">내용 보기</button>
-      </div>
-      <a class="tk" href="http://pf.kakao.com/_xowzxhX/chat">카톡</a>
-    </div>
-    <p class="bagtxt" id="bagtxt" hidden>수집 항목(필수): 이름, 휴대폰번호 (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다) · 이용 목적: 가전결합 멤버십 상담 연락 · 보유 기간: 접수일로부터 90일 보관 후 파기 · 동의를 거부할 수 있으나, 거부하면 온라인 신청이 제한됩니다. <a href="../privacy.html">개인정보처리방침</a></p>
+    <div class="th" id="trayTh"><button type="button" tabindex="-1" aria-label="담은 가전 칸"></button><button type="button" tabindex="-1" aria-label="담은 가전 칸"></button></div>
+    <div class="tx" id="trayTx"></div>
+    <a class="tk" href="http://pf.kakao.com/_xowzxhX/chat">카톡</a>
+    <a href="#apply" data-go="">상담 신청</a>
   </div>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="가전 자세히"><div class="box" id="sheetBox"></div></div>
@@ -485,33 +458,15 @@ footer a{text-decoration:none}
   var won=function(n){return n.toLocaleString("ko-KR")};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var HOT="__hot__", P=[], sel=[], fG="", fC=HOT, fQ="", sortLow=false, shown=0, STEP=20, FOLD=4, foldOpen=false, lead=null;
+  var HOT="__hot__", P=[], sel=[], fG="", fC=HOT, fQ="", sortLow=false, shown=0, STEP=20, calcG="2구좌", lead=null;
   var IMG=function(p){return "../"+p.thumb};
   var FEATURE={ // 첫 화면 구좌 줄 — 대표님 선택 (12-04, choose.html)
     "1구좌":["138079","149710","115129","150384","150389","105999","115144"],
     "2구좌":["138034","uPVAZ00311_01_0001","148245","uPTVZ01222_01_0001","uPTVZ01357_01_0001","121856","134711","109909","107304","151424","139432","140046","107124"],
     "3구좌":["uPTVZ01355_01_0001","149738","uPMPZ00073_01_0001","149716","144348","148180"]};
-  var TOT={"1구좌":"598만 원","2구좌":"1,196만 원","3구좌":"1,794만 원"};
+  var MON={"1구좌":29900,"2구좌":59800,"3구좌":89700}, TOT={"1구좌":"598만 원","2구좌":"1,196만 원","3구좌":"1,794만 원"};
   function isSel(p){return sel.indexOf(p)>=0}
   function toast(t,err){var x=$("toast");x.textContent=t;x.classList.toggle("err",!!err);x.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){x.classList.remove("on")},err?3000:1700)}
-
-  // 12-17 「매일 24시간 마감 카운트다운」 — 매초 줄어들고 KST 자정(24:00)마다 리셋 · 12월 31일 23:59:59까지만
-  (function(){
-    var el=$("tmr"), box=$("timer"); if(!el||!box) return;
-    var KST=9*3600*1000, DAY=86400000;
-    var END=Date.UTC(2026,11,31,15,0,0); // 2027-01-01 00:00 KST = 12월 31일 23:59:59 마감
-    function pad(n){return (n<10?"0":"")+n}
-    var iv;
-    function tick(){
-      var now=Date.now();
-      if(now>=END){box.textContent="12월 한정 혜택이 마감됐어요";if(iv)clearInterval(iv);return}
-      var left=DAY-((now+KST)%DAY); // 다음 KST 00:00까지 남은 ms
-      if(now+left>END) left=END-now;
-      var s=Math.ceil(left/1000); if(s>86399) s=86399; if(s<0) s=0;
-      el.textContent=pad(Math.floor(s/3600))+"시간 "+pad(Math.floor(s%3600/60))+"분 "+pad(s%60)+"초";
-    }
-    tick(); iv=setInterval(tick,1000);
-  })();
 
   // 친구 대화 — 상품 구조를 쉽게 보여 주는 예시(맨 아래에 예시라고 밝힘)
   var CHAT=[["f","나 이번에 세탁기랑 건조기 싹 바꿨어 ㅎㅎ"],["m","오 부럽다… 목돈 꽤 들었겠는데?"],["f","아니? 한 번에 낸 돈은 없어"],["f","상조 가입하면서 <b>가전을 먼저 받았거든</b>"],["m","상조?? 그거 장례 때 쓰는 거 아냐?"],["f","응 그거 매달 나눠 내는 건데,<br>만기까지 다 내고 조건만 맞추면<br><b>낸 돈 100% 돌려받는대</b>"],["m","헐… 가전 쓰면서 돈도 돌려받는다고??"]];
@@ -531,6 +486,13 @@ footer a{text-decoration:none}
   $("replay").addEventListener("click",play);
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect()}},{threshold:.3});io.observe($("msgs"))}else play();
 
+  // 30초 체크
+  document.querySelectorAll("#chk button").forEach(function(b){b.addEventListener("click",function(){
+    b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");
+    var n=document.querySelectorAll('#chk button[aria-pressed="true"]').length;
+    $("chkr").textContent=n>=4?n+"개 해당 — 상담 받아 보시면 잘 맞을 수 있어요":n>=2?n+"개 해당 — 조건을 한번 들어 보세요":n?n+"개 해당":"";
+  })});
+
   // 담기
   function toggle(p,quiet){
     var i=sel.indexOf(p);
@@ -546,7 +508,10 @@ footer a{text-decoration:none}
     });
   }
   function sync(){
-    $("trayTx").innerHTML=sel.length?"담은 가전 "+sel.length+"/2 · "+esc(sel.map(function(p){return p.title}).join(" · ")):"";
+    var th=$("trayTh").children;
+    for(var k=0;k<2;k++){var p=sel[k];th[k].className=p?"on":"";th[k].style.backgroundImage=p?'url("'+IMG(p)+'")':"";th[k].tabIndex=p?0:-1;th[k].setAttribute("aria-label",p?p.title+" 빼기":"담은 가전 칸")}
+    $("trayTh").classList.toggle("empty",!sel.length);
+    $("trayTx").innerHTML=sel.length?"<b>담은 가전 "+sel.length+"/2</b>"+esc(sel.map(function(p){return p.gooja+" 월 "+won(p.monthly)+"원"}).join(" · ")):"<b>상담은 이름·번호만</b>가전은 안 골라도 돼요";
     var box=$("picked");box.innerHTML="";
     if(!sel.length){var n=document.createElement("div");n.className="pk none";n.textContent="담은 가전이 없어요 · 상담 신청은 안 골라도 돼요";box.appendChild(n)}
     sel.forEach(function(p){
@@ -557,23 +522,40 @@ footer a{text-decoration:none}
     });
   }
 
+  [].forEach.call($("trayTh").children,function(b,k){b.addEventListener("click",function(){if(sel[k])toggle(sel[k])})});
+
+  // 구좌 고르기 → 월 납입금 · 그 금액 가전 줄
+  function calc(g){
+    calcG=g;
+    document.querySelectorAll(".gch button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.g===g?"true":"false")});
+    $("rM").innerHTML=won(MON[g])+"<em>원</em>";
+    $("rP").innerHTML="200회 다 내면 총 <b>"+TOT[g]+"</b><br>세 조건 채우면 만기에 <b>100% 환급</b>";
+    $("rC").innerHTML="가입하면 현금 <b>"+({"1구좌":"18만","2구좌":"36만","3구좌":"54만"}[g]||"")+" 원</b> 추가 지원<br>5구좌 모두 채우면 <b>100만 원</b>"; // 12-04 대표님: 1구좌당 18만, 5구좌 다 채우면 100만
+    if(!P.length) return;
+    var L=P.filter(function(p){return p.gooja===g});
+    // 12-04 대표님이 choose.html에서 직접 고른 가전·순서. 상품이 빠지면 그 칸만 건너뛰고, 다 빠지면 예전 방식(추천 먼저 12개)
+    var F=(FEATURE[g]||[]).map(function(id){return L.filter(function(p){return p.id===id})[0]}).filter(Boolean);
+    if(!F.length){F=L.filter(function(p){return p.best}).concat(L.filter(function(p){return !p.best})).slice(0,12)}
+    if(lead&&lead.gooja===g) F=[lead].concat(F.filter(function(p){return p!==lead}));
+    $("fitsT").textContent=g+" 가전 "+L.length+"종";
+    var s=$("strip"); s.innerHTML=""; s.scrollLeft=0;
+    F.forEach(function(p){
+      var b=document.createElement("button");b.type="button";b.dataset.pid=p.id;
+      b.innerHTML='<span class="ph"><img loading="lazy" alt="" src="'+esc(IMG(p))+'"><i>+ 담기</i></span><span class="n">'+esc(p.title)+'</span>';
+      b.setAttribute("aria-label",p.full+" 담기·빼기");
+      b.addEventListener("click",function(){toggle(p)}); s.appendChild(b);
+    });
+    var m=document.createElement("button");m.type="button";m.innerHTML='<span class="more">'+esc(g)+' 가전<br>'+L.length+'종 모두 보기</span>';
+    m.addEventListener("click",function(){setCat("");setSeg(g);$("all").scrollIntoView()}); s.appendChild(m);
+    paintSel();
+  }
+  document.querySelectorAll(".gch button").forEach(function(b){b.addEventListener("click",function(){calc(b.dataset.g)})});
+  $("fitsAll").addEventListener("click",function(){setCat("");setSeg(calcG)});
+
   // 가전 전체
   function norm(s){return String(s).toLowerCase().replace(/\s+/g,"")}
   // 「인기 최고」 = 대표님이 고른 가전(FEATURE) 모음 — 종류 칸 맨 앞, 처음 열면 이게 보임 (12-04 대표님). 검색하면 전체에서 찾음
   function hot(){var o=[];["1구좌","2구좌","3구좌"].forEach(function(g){(FEATURE[g]||[]).forEach(function(id){var p=P.filter(function(x){return x.id===id})[0];if(p)o.push(p)})});return o}
-  // 12-17 첫 화면 인기 가전 미리보기 띠 — 대표 4종(실제 상품 데이터에서 이미지·브랜드·월 금액을 읽음), 누르면 #all로 이동
-  var PEEK=[["138034","비스포크 로봇청소기"],["115129","물걸레 청소기"],["148245","스탠바이미2 MAX 32"],["121856","안마의자 파우제 M6"]];
-  function paintPeek(){
-    var box=$("peekRow"); if(!box) return;
-    PEEK.forEach(function(x){
-      var p=P.filter(function(o){return o.id===x[0]})[0]; if(!p) return;
-      var a=document.createElement("a"); a.className="pk2"; a.href="#all";
-      a.setAttribute("aria-label",p.full+" · "+p.gooja+" 월 "+won(p.monthly)+"원 · 가전 아이쇼핑하기로 이동");
-      a.innerHTML='<span class="ph"><img alt="" src="'+esc(IMG(p))+'"></span><span class="br">'+esc(p.brand)+'</span><span class="nm">'+esc(x[1])+'</span><span class="pr">월 '+won(p.monthly)+'원</span>';
-      box.appendChild(a);
-    });
-    $("peek").hidden=!box.children.length;
-  }
   function list(){
     var q=norm(fQ);
     if(fC===HOT&&!q){var H=hot().filter(function(p){return !fG||p.gooja===fG});if(sortLow)H=H.slice().sort(function(a,b){return a.monthly-b.monthly});return H}
@@ -591,29 +573,16 @@ footer a{text-decoration:none}
     d.querySelector(".add").addEventListener("click",function(){toggle(p)});
     return d;
   }
-  // 검색·구좌·종류·정렬로 직접 찾는 중이면 4종 제한에 갇히지 않고 바로 펼쳐 보여 준다 (12-17)
-  function browsing(){return !!fQ||!!fG||fC!==HOT||sortLow}
   function render(reset){
     var L=list(), g=$("grid");
     if(reset){g.innerHTML="";shown=0}
-    var busy=browsing(), folded=!busy&&!foldOpen;
-    var limit=folded?FOLD:(busy?shown+STEP:L.length);
     if(!L.length){g.innerHTML='<p class="empty">찾는 가전이 없어요. 다른 이름으로 찾거나, 상담 때 원하시는 가전을 말씀해 주세요.</p>'}
-    L.slice(shown,limit).forEach(function(p){g.appendChild(item(p))});
-    shown=Math.min(L.length,limit);
+    L.slice(shown,shown+STEP).forEach(function(p){g.appendChild(item(p))});
+    shown=Math.min(L.length,shown+STEP);
     $("count").textContent=(fC===HOT&&!fQ?"인기 최고 ":"")+L.length+"종";
-    var more=$("more"), fold=$("fold"), allb=$("allb");
-    more.hidden=folded||shown>=L.length; more.textContent="더 보기 ("+(L.length-shown)+"종 남음)";
-    fold.hidden=busy||L.length<=FOLD;
-    fold.setAttribute("aria-expanded",foldOpen?"true":"false");
-    $("foldTx").textContent=foldOpen?"접기":"제품 펼쳐보기";
-    $("foldN").textContent=foldOpen?"":(L.length-FOLD)+"종 더";
-    allb.hidden=busy; allb.textContent="전체 "+P.length+"종 보기";
-    $("foldwrap").hidden=fold.hidden&&allb.hidden;
+    $("more").hidden=shown>=L.length; $("more").textContent="더 보기 ("+(L.length-shown)+"종 남음)";
     paintSel();
   }
-  $("fold").addEventListener("click",function(){foldOpen=!foldOpen;render(true)});
-  $("allb").addEventListener("click",function(){setCat("");setSeg("");if($("grid").scrollIntoView)$("grid").scrollIntoView({block:"start",behavior:"smooth"})});
   function setCat(k){fC=k;document.querySelectorAll("#cats button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.k===k?"true":"false")})}
   function setSeg(g){fG=g;document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.g===g?"true":"false")});render(true)}
   document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){setSeg(b.dataset.g)})});
@@ -647,8 +616,9 @@ footer a{text-decoration:none}
       var b=document.createElement("button");b.type="button";b.textContent=(k===HOT?"🔥 인기 최고":(k||"모든 종류"))+" "+n;b.dataset.k=k;b.setAttribute("aria-pressed",k===fC?"true":"false");
       b.addEventListener("click",function(){c.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});fC=k;render(true)});c.appendChild(b)});
     var m2=location.search.match(/[?&]pick=([^&#]+)/); lead=m2&&P.filter(function(p){return p.id===decodeURIComponent(m2[1])})[0]||null;
+    calc(lead?lead.gooja:"2구좌");
     if(lead) toggle(lead,true);
-    render(true); sync(); paintPeek();
+    render(true); sync();
   }).catch(function(){$("count").textContent="가전 목록을 못 불러왔어요";$("grid").innerHTML='<p class="empty"><a href="../">전체 가전 보기</a></p>';sync()});
 
   // 유입
@@ -701,7 +671,8 @@ footer a{text-decoration:none}
     }
     if(!E.agree.checked) return bad(E.agree.closest(".agree"),"개인정보 수집·이용에 동의해야 신청할 수 있어요.");
     if(SELF&&!E.understand.checked) return bad(E.understand.closest(".agree"),"월 납입 200회 상품이라는 안내에 체크해 주세요.");
-    var text, tail="\n월 납입 상품 안내 확인: 예"+"\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+now.toLocaleString("ko-KR");
+    var nChk=document.querySelectorAll('#chk button[aria-pressed="true"]').length;
+    var text, tail="\n월 납입 상품 안내 확인: 예"+(nChk?"\n30초 체크: "+nChk+"/5":"")+"\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+now.toLocaleString("ko-KR");
     if(SELF){
       var p=sel[0];
       text="\u{1F514} [보람상조피플] 상담 신청\n\n이름: "+name+"\n연락처: "+E.phone.value
@@ -719,46 +690,6 @@ footer a{text-decoration:none}
       else{say("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.","err");btn.disabled=false}
     }).catch(function(){say("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.","err");btn.disabled=false});
   });
-  // 고정 바 — 어느 위치에서든 바로 상담 신청 (12-17 대표님 「고정바도 만들고」)
-  (function(){
-    var bn=$("bn"), bp=$("bp"), ba=$("ba"), bgo=$("bgo"), bag=$("bag"), sent=false;
-    function tail0(){return "\n월 납입 상품 안내 확인: 예\n유입: "+src()+"\n페이지: "+location.href+"\n개인정보 동의: 예\n시각: "+new Date().toLocaleString("ko-KR")}
-    bp.addEventListener("input",function(){var d=bp.value.replace(/[^0-9]/g,"").slice(0,11);bp.value=d.length>7?d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4):d.length>3?d.slice(0,3)+"-"+d.slice(3):d});
-    [bn,bp].forEach(function(el){el.addEventListener("input",function(){el.classList.remove("bad")})});
-    ba.addEventListener("change",function(){if(ba.checked) bag.classList.remove("bad")});
-    var blook=$("blook"), bagtxt=$("bagtxt");
-    blook.addEventListener("click",function(){var open=bagtxt.hidden;bagtxt.hidden=!open;blook.setAttribute("aria-expanded",open?"true":"false");blook.textContent=open?"내용 닫기":"내용 보기"});
-    bgo.addEventListener("click",function(){
-      if(sent) return;
-      var n=bn.value.trim(), ph=bp.value.replace(/[^0-9]/g,"");
-      bn.classList.remove("bad");bp.classList.remove("bad");bag.classList.remove("bad");
-      if(!n){bn.classList.add("bad");bn.focus();return toast("이름을 적어 주세요.",true)}
-      if(!/^01[0-9]{8,9}$/.test(ph)){bp.classList.add("bad");bp.focus();return toast("휴대폰 번호 10~11자리를 적어 주세요.",true)}
-      if(!ba.checked){bag.classList.add("bad");return toast("개인정보 수집·이용에 동의해 주세요.",true)}
-      var items=sel.length?sel.map(function(p,i){return (i+1)+") "+p.full+" — "+p.gooja+" 월 "+won(p.monthly)+"원"}).join("\n"):"아직 못 정함(상담하며 추천)";
-      var text="\u{1F514} [보람상조피플] 상담 신청 (고정 바)\n\n이름: "+n+"\n연락처: "+bp.value+"\n관심상품:\n"+items+"\n신청 위치: 가전 고르기 /pick/ 고정 바"+tail0();
-      bgo.disabled=true;bgo.textContent="보내는 중";
-      send(text).then(function(d){
-        if(d&&d.ok){sent=true;lastName=n;lastPhone=bp.value;bgo.textContent="접수 완료";if(window.fbq)window.fbq("track","Lead");toast("접수됐어요. 곧 연락드릴게요")}
-        else{bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)}
-      }).catch(function(){bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)});
-    });
-    // 본문 신청 폼이 화면에 들어오면 고정 바를 내려 겹치지 않게
-    var tray=$("tray"), applyEl=$("apply");
-    if("IntersectionObserver" in window&&tray&&applyEl){
-      new IntersectionObserver(function(e){tray.classList.toggle("hide",e[0].isIntersecting)},{rootMargin:"0px 0px -45% 0px",threshold:0}).observe(applyEl);
-    }
-    // 바가 커진 만큼 본문 아래 여백·토스트 위치를 실제 높이에 맞춘다
-    (function(){
-      var wrapEl=document.querySelector(".w"), toastEl=$("toast");
-      function fitTray(){var h=tray.offsetHeight;if(!h)return;wrapEl.style.paddingBottom=(h+28)+"px";if(toastEl)toastEl.style.bottom=(h+14)+"px"}
-      fitTray();
-      if("ResizeObserver" in window)new ResizeObserver(fitTray).observe(tray);
-      addEventListener("resize",fitTray);
-      setTimeout(fitTray,600);setTimeout(fitTray,1800);
-    })();
-  })();
-
   document.querySelectorAll("#when button").forEach(function(b){b.addEventListener("click",function(){
     if($("when").dataset.sent) return; $("when").dataset.sent="1";
     document.querySelectorAll("#when button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
