@@ -19,6 +19,7 @@ window.VISITLOG = "https://script.google.com/macros/s/AKfycbzPiRuMQ0x3xVLYvB8nBH
     try{ if(navigator.sendBeacon && navigator.sendBeacon(u,new Blob([body],{type:"text/plain"}))) return; }catch(e){}
     try{ fetch(u,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:body}); }catch(e){}
   }
+  window.VLOG=log;  // 12-24 폼 없이 버튼으로 보내는 칸(pick 고정 바)이 결과를 남길 때 쓴다. 이름·번호는 넣지 않는다.
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("a,button"); if(!a) return;
     var h=a.getAttribute("href")||"", t=(a.textContent||"").replace(/\s+/g," ").trim().slice(0,20);

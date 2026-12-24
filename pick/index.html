@@ -747,20 +747,21 @@ footer a{text-decoration:none}
     ba.addEventListener("change",function(){if(ba.checked) bag.classList.remove("bad")});
     var blook=$("blook"), bagtxt=$("bagtxt");
     blook.addEventListener("click",function(){var open=bagtxt.hidden;bagtxt.hidden=!open;blook.setAttribute("aria-expanded",open?"true":"false");blook.textContent=open?"내용 닫기":"내용 보기"});
+    function rec(w){if(window.VLOG)window.VLOG("제출 "+w+"(고정 바)")}  // 결과만 남긴다 — 이름·번호 값은 넣지 않는다 (12-24)
     bgo.addEventListener("click",function(){
       if(sent) return;
       var n=bn.value.trim(), ph=bp.value.replace(/[^0-9]/g,"");
       bn.classList.remove("bad");bp.classList.remove("bad");bag.classList.remove("bad");
-      if(!n){bn.classList.add("bad");bn.focus();return toast("이름을 적어 주세요.",true)}
-      if(!/^01[0-9]{8,9}$/.test(ph)){bp.classList.add("bad");bp.focus();return toast("휴대폰 번호 10~11자리를 적어 주세요.",true)}
-      if(!ba.checked){bag.classList.add("bad");return toast("개인정보 수집·이용에 동의해 주세요.",true)}
+      if(!n){rec("이름없음");bn.classList.add("bad");bn.focus();return toast("이름을 적어 주세요.",true)}
+      if(!/^01[0-9]{8,9}$/.test(ph)){rec("번호오류("+ph.length+"자리)");bp.classList.add("bad");bp.focus();return toast("휴대폰 번호 10~11자리를 적어 주세요.",true)}
+      if(!ba.checked){rec("동의안함");bag.classList.add("bad");return toast("개인정보 수집·이용에 동의해 주세요.",true)}
       var items=sel.length?sel.map(function(p,i){return (i+1)+") "+p.full+" — "+p.gooja+" 월 "+won(p.monthly)+"원"}).join("\n"):"아직 못 정함(상담하며 추천)";
       var text="\u{1F514} [보람상조피플] 상담 신청 (고정 바)\n\n이름: "+n+"\n연락처: "+bp.value+"\n관심상품:\n"+items+"\n신청 위치: 가전 고르기 /pick/ 고정 바"+tail0();
       bgo.disabled=true;bgo.textContent="보내는 중";
       send(text).then(function(d){
-        if(d&&d.ok){sent=true;lastName=n;lastPhone=bp.value;bgo.textContent="접수 완료";if(window.fbq)window.fbq("track","Lead");toast("접수됐어요. 곧 연락드릴게요")}
-        else{bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)}
-      }).catch(function(){bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)});
+        if(d&&d.ok){sent=true;rec("통과");lastName=n;lastPhone=bp.value;bgo.textContent="접수 완료";if(window.fbq)window.fbq("track","Lead");toast("접수됐어요. 곧 연락드릴게요")}
+        else{rec("전송실패");bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)}
+      }).catch(function(){if(!sent)rec("전송실패");bgo.disabled=false;bgo.textContent="상담 신청";toast("접수되지 않았어요. 전화 010-2165-7015로 연락 주세요.",true)});
     });
     // 본문 신청 폼이 화면에 들어오면 고정 바를 내려 겹치지 않게
     var tray=$("tray"), applyEl=$("apply");

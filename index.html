@@ -11,7 +11,7 @@
 <meta name="naver-site-verification" content="ce24d7654decc1e02f8c5ca5aa65bf10ae4ce7bb" />
 <meta name="theme-color" content="#f4f2ee">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-subset.min.css">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
 <style>
 /* ───────── 쇼룸 v2 토큰 — 흰 벽 · 베이지 바닥 · 진한 토프 한 색 · 가격표는 황동 (10-30 대표님 "남색 말고 고급스러운 베이지로, 이 계열로 쭉") ───────── */
@@ -126,6 +126,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,25
 .hv-track::-webkit-scrollbar{display:none}
 .hv-track a{flex:0 0 100%;min-width:0;max-width:100%;scroll-snap-align:start;display:block}
 .hv-track img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hv-cond{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--ink);text-align:center;word-break:keep-all}
+.hv-cond b{font-weight:700}.hv-cond span{white-space:nowrap}
 .hv-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
 .hv-dots span{width:8px;height:8px;border-radius:50%;background:var(--line-2);transition:background .2s}
 .hv-dots span.on{background:var(--navy)}
@@ -377,6 +379,7 @@ footer{background:var(--navy-deep);color:var(--on-navy);padding:40px 0 120px;fon
   .hero-copy .quick{order:1;margin-top:8px}
   .hero-copy .hero-fit{order:2;margin-top:14px}
   .hero-copy .hero-rule{order:3}
+  .hv-cond{margin-top:8px;padding:0 var(--gutter);font-size:14px;line-height:1.45}
   .hv-dots{margin-top:6px}
   .hero-wall .wall{display:flex}
   .hero h1{font-size:clamp(30px,8vw,40px)}
@@ -500,7 +503,7 @@ body{padding-bottom:110px}
 
 <section class="me" id="me" aria-label="담당자 김다혜 매니저">
   <div class="wrap me-in">
-    <img class="me-photo" src="img/profile.jpg" alt="담당자 김다혜 매니저" width="1200" height="1499">
+    <img class="me-photo" src="img/profile_s.jpg" alt="담당자 김다혜 매니저" width="480" height="600">
     <div class="me-body">
       <p class="me-name">김다혜<small>매니저</small></p>
       <p class="me-lead">가전결합 멤버십, 좋은 말보다 조건부터 설명드립니다. 상담부터 설치·만기 안내까지 제가 직접 맡습니다.</p>
@@ -518,6 +521,7 @@ body{padding-bottom:110px}
           <a href="peopleU/p/uPVAZ00311_01_0001.html" data-pid="uPVAZ00311_01_0001"><img src="img/hero_roborock.jpg" alt="로보락 S10 MaxV Ultra 먼저 받고 만기엔 돌려받기 — 가전결합 멤버십 월 59,800원(2구좌), 만기 100% 환급(조건 충족 시)" width="1080" height="1350" fetchpriority="high"></a>
           <a href="peopleU/p/148245.html" data-pid="148245"><img src="img/hero_stanbyme.jpg" alt="LG 스탠바이미2 MAX 먼저 받고 만기엔 돌려받기 — 가전결합 멤버십 월 59,800원(2구좌), 만기 100% 환급(조건 충족 시)" width="1080" height="1350" loading="lazy"></a>
         </div>
+        <p class="hv-cond"><b>만기 환급 조건</b> 만기 200회 완납 · 행사·부가서비스 미사용 · <span>만기 익월 이후 해약 신청</span></p>
         <div class="hv-dots" id="hvDots"><span class="on"></span><span></span></div>
       </div>
       <div class="hero-copy">
@@ -680,7 +684,7 @@ body{padding-bottom:110px}
 
 <section class="manager" id="manager">
   <div class="wrap mg">
-    <img class="mg-photo" src="img/profile.jpg" alt="담당자 김다혜" loading="lazy">
+    <img class="mg-photo" src="img/profile_s.jpg" alt="담당자 김다혜" loading="lazy">
     <div class="mg-body">
       <p class="mg-name">김다혜<small>매니저</small></p>
       <p class="mg-lead">가전결합 멤버십, 좋은 말보다 조건부터 설명드립니다. 상담부터 설치·만기 안내까지 제가 직접 맡습니다.</p>
