@@ -581,7 +581,7 @@ body{padding-bottom:110px}
       <p>카테고리·구좌로 좁히거나 모델명으로 검색하세요. 카드를 누르면 상세 페이지로 이동합니다.</p></div>
     <div class="controls">
       <div class="search">
-        <input id="q" type="search" placeholder="브랜드·제품·모델명 검색 (예: 삼성 냉장고, KU85)">
+        <input id="q" type="search" placeholder="브랜드·제품·모델명 검색 (예: 삼성 냉장고, KU75)">
         <select id="sortsel">
           <option value="def">추천순</option>
           <option value="low">월 납입금 낮은순</option>
@@ -797,11 +797,14 @@ document.querySelectorAll(".chip").forEach(function(el){el.addEventListener("cli
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render(true);});
 document.getElementById("sortsel").addEventListener("change",function(e){state.sort=e.target.value;render(true);});
 moreBtn.addEventListener("click",function(){state.shown+=PER;paint();});
+// 띄어 쓴 말은 단어마다 찾고, 같은 말(티비=TV 등)과 띄어쓰기 차이는 하나로 본다 (12-24)
+function qnorm(s){ return String(s||"").toLowerCase().split(" ").join("").replace(/티비|텔레비전|텔레비젼|테레비/g,"tv").replace(/엘지/g,"lg").replace(/에어콘/g,"에어컨"); }
+function qwords(s){ return s.split(" ").filter(Boolean).map(qnorm); }
 function filtered(){
   var r=PRODUCTS.filter(function(p){
     if(state.cat!=="전체" && p.cat!==state.cat) return false;
     if(state.gj!=="전체" && p.gooja!==state.gj) return false;
-    if(state.q){ var hay=(p.full+" "+p.model+" "+p.brand+" "+p.cat).toLowerCase(); if(hay.indexOf(state.q)<0) return false; }
+    if(state.q){ var hay=[p.full,p.model,p.brand,p.cat].map(qnorm).join("|"); if(!qwords(state.q).every(function(w){return hay.indexOf(w)>=0;})) return false; }
     return true;
   });
   if(state.sort==="low") r=r.slice().sort(function(a,b){return a.monthly-b.monthly;});
@@ -822,11 +825,25 @@ var cur=[];
 function render(reset){ cur=filtered(); if(reset) state.shown=PER; paint(); }
 function paint(){
   var slice=cur.slice(0,state.shown);
-  grid.innerHTML=slice.map(card).join("") || '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0">검색 결과가 없습니다.</p>';
+  grid.innerHTML=slice.map(card).join("") || '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0">찾으시는 가전이 목록에 없습니다.<br>모델명을 알려 주시면 확인해 드릴게요.<br><a class="btn btn-kakao" style="margin-top:14px" href="http://pf.kakao.com/_xowzxhX/chat" target="_blank" rel="noopener">카톡으로 물어보기</a></p>';
   gcount.innerHTML='총 <b>'+cur.length+'</b>종'+(state.cat!=="전체"?' \u00b7 '+state.cat:"")+(state.gj!=="전체"?' \u00b7 '+state.gj:"");
   moreBtn.style.display = state.shown<cur.length ? "inline-flex":"none";
 }
 render(true);
+// 상세에 갔다가 뒤로 오면 보던 목록 그대로 — 편 개수·필터·검색어·정렬·자리 (12-24)
+window.addEventListener("pagehide",function(){ try{ sessionStorage.setItem("listState",JSON.stringify({s:state,y:Math.round(window.scrollY)})); }catch(e){} });
+(function(){
+  var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0], sv;
+  if(!nav||nav.type!=="back_forward") return;
+  try{ sv=JSON.parse(sessionStorage.getItem("listState")||"null"); }catch(e){}
+  if(!sv||!sv.s) return;
+  Object.keys(state).forEach(function(k){ if(typeof sv.s[k]===typeof state[k]) state[k]=sv.s[k]; });
+  function mark(){ document.getElementById("q").value=state.q; document.getElementById("sortsel").value=state.sort; }
+  mark(); document.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x.dataset.val===state[x.dataset.group]);});
+  render(false);
+  function go(){ mark(); window.scrollTo({top:sv.y,behavior:"instant"}); }
+  window.addEventListener("load",function(){ go(); setTimeout(go,60); });
+})();
 var bestGrid=document.getElementById("bestGrid");
 if(bestGrid){ bestGrid.innerHTML=PRODUCTS.filter(function(p){return p.best;}).map(card).join(""); }
 </script>
