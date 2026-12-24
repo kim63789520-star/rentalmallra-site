@@ -78,6 +78,14 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,25
 @media(min-width:1061px) and (max-width:1360px){.nav-links{gap:14px;font-size:14px}.logo span{display:none}.nav-cta .btn{padding:0 16px;font-size:15px}}
 
 /* ───────── 히어로 : 왼쪽 말·오른쪽 가전 벽 ───────── */
+/* 맨 앞 담당자 얼굴 (12-24 대표님 "맨앞에 내얼굴 나왔을때가 문의 더 많았던것 같아") — 부담스럽지 않은 크기(10-28)로 */
+.me{padding:0;background:#fff;border-bottom:1px solid var(--line)}
+.me-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:center;padding-top:24px;padding-bottom:24px}
+.me-photo{width:200px;height:236px;object-fit:cover;object-position:50% 8%;border-radius:8px;display:block}
+.me-name{font-family:var(--serif);font-size:42px;line-height:1.2}
+.me-name small{font-family:var(--sans);font-size:17px;color:var(--muted);margin-left:10px}
+.me-lead{margin-top:12px;font-size:19px;line-height:1.6;word-break:keep-all}
+.me-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .hero{background:var(--stone);padding:clamp(40px,6vw,88px) 0 0;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .hero-grid>*{min-width:0}
@@ -351,6 +359,12 @@ footer{background:var(--navy-deep);color:var(--on-navy);padding:40px 0 120px;fon
   body{padding-top:58px;padding-bottom:60px}
   .nav{height:58px}
   .nav-cta .btn{height:38px;padding:0 14px;font-size:13.5px}
+  .me-in{grid-template-columns:92px minmax(0,1fr);gap:14px;padding-top:12px;padding-bottom:12px}
+  .me-photo{width:92px;height:92px;border-radius:50%;object-position:50% 10%}
+  .me-name{font-size:25px}
+  .me-name small{font-size:14px;margin-left:6px}
+  .me-lead{margin-top:4px;font-size:14px;line-height:1.5}
+  .me-cta{display:none}  /* 폰은 아래 고정 바에 전화·카톡·상담신청이 늘 떠 있다 */
   .hero{padding-top:0}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:0}
   /* 10-30 대표님 "광고 이미지처럼" — 폰은 광고 그림을 화면 끝까지, 제목은 그림 안에 있으니 글 제목은 숨김(검색용으로만 남김) */
@@ -483,6 +497,17 @@ body{padding-bottom:110px}
     <div class="nav-cta"><a class="btn btn-kakao" href="http://pf.kakao.com/_xowzxhX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.5-.8 2.9 0 .2.1.3.3.2.2 0 2.9-2 3.4-2.3.8.1 1.5.2 2.4.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>카톡 상담</a></div>
   </div>
 </header>
+
+<section class="me" id="me" aria-label="담당자 김다혜 매니저">
+  <div class="wrap me-in">
+    <img class="me-photo" src="img/profile.jpg" alt="담당자 김다혜 매니저" width="1200" height="1499">
+    <div class="me-body">
+      <p class="me-name">김다혜<small>매니저</small></p>
+      <p class="me-lead">가전결합 멤버십, 좋은 말보다 조건부터 설명드립니다. 상담부터 설치·만기 안내까지 제가 직접 맡습니다.</p>
+      <div class="me-cta"><a class="btn btn-kakao" href="http://pf.kakao.com/_xowzxhX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.5-.8 2.9 0 .2.1.3.3.2.2 0 2.9-2 3.4-2.3.8.1 1.5.2 2.4.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>카톡으로 물어보기</a><a class="btn btn-line" href="tel:01021657015">전화 010-2165-7015</a></div>
+    </div>
+  </div>
+</section>
 
 <section class="hero" id="top">
   <div class="wrap">
