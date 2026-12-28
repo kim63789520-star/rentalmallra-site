@@ -183,6 +183,11 @@ label.f input.bad,.chs.bad button{border-color:var(--err)}
 .cond b.nogo{margin-top:6px;font-size:14.5px;font-weight:800}
 .nogo{display:block;margin-top:4px;font-size:14.5px;font-weight:800;color:var(--err)}
 .qnote{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:13px;line-height:1.5;color:var(--sub);text-align:center}
+/* 12-28 대표님 「오와열 맞춰」 — 상자 글도 입력 칸 글자와 같은 왼쪽 줄 */
+#formBox .qnote{text-align:left;padding:13px 15.5px;line-height:1.6;letter-spacing:-.01em}
+#formBox .qnote .nogo{margin-top:2px}
+#formBox .pk.none{justify-content:flex-start;padding:14px;letter-spacing:-.025em}
+#formBox .free,#formBox .msg{text-align:left}
 .toast.err{background:var(--err);white-space:normal;width:max-content;max-width:calc(100% - 32px);text-align:center;line-height:1.45;padding:11px 18px;font-size:14.5px}
 .sonly{display:none}
 .is-self .sonly{display:block}
@@ -435,7 +440,7 @@ footer a{text-decoration:none}
         <label class="agree"><input type="checkbox" name="agree"><span>[필수] 개인정보 수집·이용·위탁 동의
           <details><summary>내용 보기</summary><span class="qonly">수집 항목: 이름·휴대폰번호(필수), 상담 희망 시간(선택)</span><span class="sonly">수집 항목(필수): 이름, 휴대폰번호, 생년월일, 성별, 설치 주소, 상담 희망 시간</span> (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다) · 이용 목적: 가전결합 멤버십 <span class="qonly">상담 연락</span><span class="sonly">가입 신청 확인과 상담 연락</span> · 보유 기간: 접수일로부터 90일 보관 후 파기 · 동의를 거부할 수 있으나, 거부하면 온라인 신청이 제한됩니다. · 처리 위탁(국외 이전): 신청 확인·안내 전화를 AI 비서 피클(Pickle, Inc., 미국)에 맡길 수 있습니다. 맡기는 항목: 이름, 휴대폰번호, 관심 상품, 상담 희망 시간, 통화 내용(글로 기록, 음성은 보관하지 않음). 원하지 않으면 온라인 신청 대신 전화·카카오톡으로 상담하실 수 있습니다. <a href="../privacy.html">개인정보처리방침</a></details></span></label>
         <label class="agree sonly"><input type="checkbox" name="understand"><span>[필수] 가전을 그냥 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이라는 걸 알고 신청해요</span></label>
-        <p class="qnote qonly">가전만 받는 게 아니라, 월 납입금을 200회 내는 상조 결합 상품이에요.<br>가입 조건: 만 24~74세<b class="nogo">신불자·개인회생은 절대 신청 불가</b></p>
+        <p class="qnote qonly">가전만 받는 게 아니라,<br>월 납입금을 200회 내는 상조 결합 상품이에요.<br>가입 조건: 만 24~74세<b class="nogo">신불자·개인회생은 절대 신청 불가</b></p>
         <button class="go" type="submit"><span class="qonly">상담 신청하기</span><span class="sonly">가입 신청서 보내기</span></button>
         <p class="free"><span class="qonly">상담 신청만으로는 가입되지 않아요</span><span class="sonly">신청서 작성만으로는 가입되지 않아요 · 만 24~74세<b class="nogo">신불자·개인회생은 절대 신청 불가</b></span></p>
         <p class="msg" id="msg" role="status"></p>
