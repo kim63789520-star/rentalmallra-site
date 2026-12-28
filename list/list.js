@@ -21,14 +21,6 @@
     box.innerHTML=list.map(function(v){return '<button type="button" class="chip'+(st[key]===v?' on':'')+'" data-v="'+esc(v)+'">'+esc(v)+'</button>';}).join("");
     box.onclick=function(e){var b=e.target.closest(".chip"); if(!b) return; st[key]=b.getAttribute("data-v"); chips(box,list,key); paint();};
   }
-  function prices(gjs){  // 구좌마다 월 얼마인지 (상품 자료의 금액 그대로)
-    var box=document.getElementById("gjp"); if(!box) return;
-    box.innerHTML=gjs.map(function(g){
-      var seen={}, rows=ALL.filter(function(p){var k=p.plan+"|"+p.monthly; if(p.gooja!==g||seen[k]) return false; seen[k]=1; return true;});
-      rows.sort(function(a,b){return a.monthly-b.monthly;});
-      return '<div class="gp"><span class="gj">'+esc(g)+'</span>'+rows.map(function(p){
-        return '<p><b>월 '+won(p.monthly)+'</b><i>'+esc(p.plan||"")+'</i></p>';}).join("")+'</div>';}).join("");
-  }
   function paint(){
     var k=st.q.trim().toLowerCase().replace(/\s+/g,"");
     var r=ALL.filter(function(p){
@@ -47,7 +39,7 @@
     cats=cats.filter(function(c){return c==="전체"||ALL.some(function(p){return p.cat===c;});});
     var gjs=["전체"]; ALL.forEach(function(p){if(gjs.indexOf(p.gooja)<0) gjs.push(p.gooja);});
     gjs=["전체"].concat(gjs.slice(1).sort(function(a,b){return a.localeCompare(b,"ko",{numeric:true});}));
-    chips(catBox,cats,"cat"); chips(gjBox,gjs,"gj"); if(C.gj) prices(gjs.slice(1)); paint();
+    chips(catBox,cats,"cat"); chips(gjBox,gjs,"gj"); paint();
   }).catch(function(){grid.innerHTML='<p class="empty">상품을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';});
   q.addEventListener("input",function(){st.q=q.value; paint();});
 })();
