@@ -8,197 +8,145 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" as="style" crossorigin href="/fonts/pretendard.css">
 <style>
-
-:root{
-  --navy:#14243f; --navy2:#1d3358; --sand:#b98a4b; --sand-soft:#e7d8bf;
-  --bg:#f6f3ee; --card:#ffffff; --ink:#1c2530; --muted:#6d7686; --line:#e7e3db;
-  --ok:#1f7a4d; --shadow:0 6px 24px rgba(20,36,63,.08);
-}
+:root{--c:#0b7446;--deep:#083f29;--tint:#e6f2eb;--floor:#d0e6da;--ring:rgba(11,116,70,.22);--navy:var(--deep);--navy2:var(--c);--sand:var(--c);--bg:#f3f5f7;--card:#fff;--ink:#14181f;--muted:#59626f;--line:#e1e5ea;--ok:#1f7a4d;--shadow:0 6px 20px rgba(20,24,31,.08)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);padding-top:62px;padding-bottom:84px;word-break:keep-all;overflow-wrap:break-word;
-  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
-  line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+::selection{background:var(--c);color:#fff}
+body{margin:0;background:#fff;color:var(--ink);padding-top:60px;word-break:keep-all;overflow-wrap:break-word;
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;font-size:16px;
+  line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;caret-color:var(--c)}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 26px;font-weight:700;
-  font-size:15px;border:0;cursor:pointer;transition:.18s;white-space:nowrap}
-.btn-primary{background:var(--sand);color:#fff}
-.btn-primary:hover{background:#a6773a}
-.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
-.btn-ghost:hover{background:rgba(255,255,255,.12)}
-.btn-dark{background:var(--navy);color:#fff}
-.btn-dark:hover{background:var(--navy2)}
-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(20,36,63,.97);backdrop-filter:blur(6px);
-  border-bottom:1px solid rgba(255,255,255,.08)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{display:flex;align-items:baseline;gap:9px;color:#fff}
-.logo b{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.logo span{font-size:12px;color:var(--sand-soft);font-weight:600}
-.nav-links{display:flex;gap:26px;color:#dfe4ee;font-size:15px;font-weight:600}
-.nav-links a:hover{color:var(--sand-soft)}
-.nav-cta .btn{padding:9px 18px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;min-height:52px;padding:0 24px;font-weight:700;
+  font-size:16.5px;border:0;cursor:pointer;transition:background .16s,border-color .16s;white-space:nowrap}
+.btn-primary,.btn-dark{background:var(--c);color:#fff}
+.btn-primary:hover,.btn-dark:hover{background:var(--deep)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid #c9d0d8}
+.btn-ghost:hover{border-color:var(--ink)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:baseline;gap:8px}
+.logo b{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--deep)}
+.logo span{font-size:14px;color:var(--muted);font-weight:600}
+.nav-links{display:flex;gap:30px;font-size:15.5px;font-weight:600}
+.nav-links a{padding:8px 0}
+.nav-links a:hover{color:var(--c)}
+.nav-cta .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:820px){.nav-links{display:none}}
-section{padding:64px 0}
-.sec-head{text-align:center;max-width:680px;margin:0 auto 44px}
-.sec-head .tag{color:var(--sand);font-weight:800;font-size:14px;letter-spacing:.04em}
-.sec-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;margin:8px 0 12px;color:var(--navy)}
-.sec-head p{color:var(--muted);font-size:16px;margin:0}
-.refund{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:44px 40px;margin-top:8px}
-.refund h3{font-size:24px;font-weight:800;margin:0 0 6px}
-.refund .rlead{color:#d6dcea;margin:0 0 26px;font-size:16px}
-.conds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cond-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:20px}
-.cond-card .n{color:var(--sand-soft);font-weight:800;font-size:13px;margin-bottom:8px}
-.cond-card b{display:block;font-size:16px;margin-bottom:4px}
-.cond-card span{font-size:13.5px;color:#aeb8ca}
-.refund .allthree{margin-top:20px;font-size:14px;color:#d6dcea;text-align:center}
-.refund .allthree em{color:var(--sand-soft);font-style:normal;font-weight:700}
-@media(max-width:820px){.conds{grid-template-columns:1fr}.refund{padding:32px 24px}}
-.notice{background:#fff}
-.notice-inner{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:30px 30px}
-.notice h3{margin:0 0 14px;font-size:17px;color:var(--navy);font-weight:800}
-.notice ul{margin:0;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.9}
-.notice ul li b{color:var(--ink)}
-.ctaband{background:linear-gradient(120deg,var(--sand),#a6773a);color:#fff;text-align:center;padding:56px 0}
-.ctaband h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin:0 0 10px}
-.ctaband p{margin:0 0 26px;font-size:16px;color:#fff7ec}
-.ctaband .btn-dark{background:var(--navy)}
-.ctaband .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-footer{background:var(--navy);color:#aeb8ca;padding:40px 0 48px;font-size:13px}
-footer .logo b{color:#fff;font-size:18px}
-footer .biz{margin-top:16px;line-height:1.9}
-footer .biz .k{color:#7f8aa0}
-footer .disc{margin-top:18px;color:#7f8aa0;font-size:12px;line-height:1.7;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
-.fill{color:#d9b483;font-weight:700}
-.foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.foot-biz .fb-name{color:#fff;font-size:18px;font-weight:800}
-.foot-biz .fb-name span{font-size:13px;font-weight:600;color:#aeb8ca;margin-left:6px}
-.foot-biz .fb-line{margin-top:8px;line-height:1.8}
-.foot-biz .fb-copy{margin-top:14px;color:#7f8aa0}
-.foot-cs{text-align:right;min-width:210px}
-.foot-cs .cs-title{color:var(--sand-soft);font-weight:800;letter-spacing:.08em;font-size:13px}
-.foot-cs .cs-num{color:#fff;font-size:24px;font-weight:800;letter-spacing:-.01em;margin:4px 0 8px}
-.foot-cs .cs-sub{color:#aeb8ca;font-size:12.5px}
-@media(max-width:640px){.foot-cs{text-align:left}}
-/* consult form */
-.consult{background:#fff}
-.consult-card{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:var(--navy);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
-.consult-card .cs-left{padding:44px 40px;color:#fff;background:linear-gradient(155deg,var(--navy),var(--navy2))}
-.consult-card .cs-tag{color:var(--sand-soft);font-weight:800;font-size:13px;letter-spacing:.06em}
-.consult-card .cs-left h2{color:#fff;font-size:28px;font-weight:800;margin:8px 0 12px}
-.consult-card .cs-left p{color:#d6dcea;font-size:15px;margin:0 0 24px}
-.cs-alt{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
-/* 구 .cs-alt a 규칙 제거 — 전화(초록)·카카오(노랑) 버튼은 아래 .alt-btn 규칙이 담당 */
-.cs-hours{font-size:12.5px;color:#8f9ab0}
-.cs-form{padding:44px 40px;display:flex;flex-direction:column;gap:16px;background:#fff}
-.cs-form label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:700;color:var(--navy)}
-.cs-form input{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;font-family:inherit;font-weight:500;color:var(--ink)}
-.cs-form input:focus{outline:none;border-color:var(--sand);box-shadow:0 0 0 3px rgba(185,138,75,.15)}
-.cs-form button{margin-top:6px;background:var(--sand);color:#fff;border:0;border-radius:12px;padding:16px;font-size:16px;
-  font-weight:800;cursor:pointer;transition:.18s;font-family:inherit}
-.cs-form button:hover{background:#a6773a}
+section{padding:72px 0;scroll-margin-top:60px}
+@media(max-width:720px){section{padding:52px 0}}
+.sec-head{margin:0 0 26px}
+.sec-head h2,.how h2,.notice h3,.consult h2{font-size:clamp(25px,3.2vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.3;margin:0 0 8px;color:var(--ink);text-wrap:balance}
+.sec-head p{color:var(--muted);font-size:16.5px;margin:0;max-width:44em}
+/* 돌려받는 때 */
+.how{background:var(--tint)}
+.how .lead{margin:0 0 26px;font-size:17px;max-width:42em}
+.how-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start}
+.tl{display:flex;height:64px;border-radius:12px;overflow:hidden;font-size:15px;font-weight:700;color:#fff}
+.tl i{font-style:normal;display:flex;align-items:center;padding:0 12px;min-width:0;white-space:nowrap}
+.tl .a{background:var(--deep)}.tl .b{background:var(--c)}.tl .r{background:#fff;color:var(--c);padding:0}
+.tl-x{position:relative;height:26px;margin-top:6px;font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-x span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tl-x span:nth-last-child(2):not(:nth-child(2)){transform:translateX(calc(-100% - 7px))}
+.tl-x span:first-child{transform:none}.tl-x span:last-child{transform:translateX(-100%)}
+.tl-d{list-style:none;margin:16px 0 0;padding:0}
+.tl-d li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:13px 0;border-top:1px solid rgba(20,24,31,.12);font-size:15.5px}
+.tl-d b{font-weight:800}
+.cd{background:#fff;border-radius:16px;padding:26px 26px 22px}
+.cd h3{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.cd>p{margin:0;color:var(--muted);font-size:15px}
+.cd ol{list-style:none;margin:14px 0 0;padding:0}
+.cd li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.cd li svg{width:24px;height:24px;color:var(--c);margin-top:1px}
+.cd li b{display:block;font-size:16.5px;font-weight:700}
+.cd li span{display:block;font-size:15px;color:var(--muted)}
+.how .all{margin:20px 0 0;font-size:15px;color:#3f4854}
+@media(max-width:860px){.how-g{grid-template-columns:1fr;gap:26px}.cd{padding:22px 20px 16px}}
+@media(max-width:480px){.tl{height:56px;font-size:13.5px}.tl i{padding:0 9px}.tl .r{padding:0}.tl-d li{grid-template-columns:88px 1fr}}
+.notice{padding-top:0}
+.how+.notice{padding-top:56px}
+.notice h3{font-size:20px;margin-bottom:10px}
+.notice ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:14.5px;line-height:1.75}
+.notice li{padding:9px 0;border-top:1px solid var(--line)}
+.notice li b{color:var(--ink)}
+footer{background:var(--bg);color:var(--muted);padding:36px 0 112px;font-size:14px}
+footer>p,footer>div:not(.wrap){max-width:1160px;margin:12px auto 0!important;padding:0 20px!important;text-align:left!important}
+.foot-top{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.foot-biz .fb-name{color:var(--ink);font-size:17px;font-weight:800}
+.foot-biz .fb-name span{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+.foot-biz .fb-line,.foot-biz .fb-copy{margin-top:6px;line-height:1.7}
+.foot-cs .cs-title{font-weight:700}
+.foot-cs .cs-num{color:var(--ink);font-size:24px;font-weight:800;letter-spacing:-.01em}
+footer .disc{margin-top:20px;font-size:13px;line-height:1.75;border-top:1px solid #d9dee4;padding-top:16px}
+/* 상담 신청 */
+.consult{background:var(--bg)}
+.consult-card{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.cs-left p{margin:0 0 22px;color:var(--muted);font-size:16.5px}
+.cs-steps{list-style:none;margin:0 0 24px;padding:0}
+.cs-steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px solid #dbe0e6}
+.cs-steps li>b{color:var(--c);font-size:18px;font-weight:800;line-height:1.45}
+.cs-steps strong{display:block;font-size:16.5px;font-weight:700}
+.cs-steps span{display:block;color:var(--muted);font-size:15px}
+.cs-alt{display:flex;gap:10px;flex-wrap:wrap}
+.alt-btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:10px;font-weight:700;font-size:16px}
+.alt-btn svg{width:22px;height:22px}
+.alt-kakao{background:#FEE500;color:#191919}.alt-kakao:hover{background:#f3da00}
+.alt-call{background:#fff;border:1px solid #c9d0d8}.alt-call:hover{border-color:var(--ink)}
+.cs-form{display:flex;flex-direction:column;gap:16px;background:#fff;border-radius:16px;padding:30px 28px}
+.cs-form label{display:flex;flex-direction:column;gap:7px;font-size:15px;font-weight:700}
+.cs-form input{border:1px solid #c3cad3;border-radius:10px;height:54px;padding:0 16px;font-size:17px;font-weight:500;color:var(--ink);background:#fff}
+input::placeholder{color:#737c88;opacity:1}
+.cs-form input:focus,.search input:focus,.lb-form input:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px var(--ring)}
+.cs-form button{min-height:58px;background:var(--c);color:#fff;border:0;border-radius:10px;font-size:18px;font-weight:800;cursor:pointer;transition:background .16s}
+.cs-form button:hover{background:var(--deep)}
 .cs-form button:disabled{opacity:.6;cursor:default}
-.cs-msg{margin:2px 0 0;font-size:14px;font-weight:700;min-height:20px}
-.cs-msg.ok{color:var(--ok)}
-.cs-msg.err{color:#c0392b}
-.cs-privacy{margin:0;font-size:11.5px;color:var(--muted);line-height:1.6}
-@media(max-width:760px){.consult-card{grid-template-columns:1fr}.consult-card .cs-left,.cs-form{padding:30px 24px}}
-section{scroll-margin-top:72px}
-/* 전화(초록) · 카카오(노랑) 상담 버튼 */
-.cs-alt{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
-.cs-steps{list-style:none;margin:24px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:16px}
-.cs-steps li{display:flex;gap:14px;align-items:flex-start}
-.cs-steps b{flex:0 0 30px;height:30px;border-radius:50%;background:rgba(255,255,255,.13);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
-.cs-steps strong{display:block;color:#fff;font-size:15.5px;font-weight:800;line-height:1.4}
-.cs-steps span{display:block;color:var(--on-navy,#c0cad8);font-size:13.5px;margin-top:2px;line-height:1.5}
-.cs-mgr{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.07)}
-.cs-mgr img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 52px}
-.cs-mgr strong{display:block;color:#fff;font-size:15.5px}
-.cs-mgr span{display:block;color:var(--on-navy,#c0cad8);font-size:13px;margin-top:1px}
-.cs-left .cs-hours{margin-top:20px}
-.alt-btn{display:flex;align-items:center;gap:14px;border-radius:14px;padding:14px 18px;transition:.18s;border:0;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.alt-btn svg{width:30px;height:30px;flex:0 0 30px}
-.alt-btn span{display:flex;flex-direction:column;line-height:1.2}
-.alt-btn span b{font-size:17px;font-weight:800}
-.alt-btn span i{font-style:normal;font-size:13px;opacity:.92;margin-top:3px}
-.alt-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.24)}
-.alt-call{background:#19b25b;color:#fff}
-.alt-call:hover{background:#149a4d}
-.alt-kakao{background:#FEE500;color:#3C1E1E}
-.alt-kakao:hover{background:#f5dc00}
-/* 상담 신청하기 버튼 강조 */
-.cs-form button{font-size:18px;padding:18px;background:linear-gradient(135deg,#d3a45c,#b98a4b);box-shadow:0 8px 22px rgba(185,138,75,.45);animation:csPulse 2.2s ease-in-out infinite}
-.cs-form button:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(185,138,75,.55);animation:none}
-@keyframes csPulse{0%,100%{box-shadow:0 8px 22px rgba(185,138,75,.45)}50%{box-shadow:0 8px 32px rgba(185,138,75,.8)}}
-/* 왼쪽 플로팅 빠른상담 버튼 */
-.floatbtns{position:fixed;left:16px;bottom:104px;z-index:80;display:flex;flex-direction:column;gap:10px}
-.fb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;
-  box-shadow:0 8px 22px rgba(0,0,0,.25);transition:.18s;font-size:10.5px;font-weight:800;line-height:1.15;text-align:center}
-.fb svg{width:24px;height:24px;margin-bottom:2px}
-.fb:hover{transform:scale(1.08)}
-.fb-kakao{background:#FEE500;color:#3C1E1E}
-.fb-call{background:#19b25b;color:#fff}
-/* 하단 고정 상담바 */
-.leadbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--navy);border-top:2px solid var(--sand);box-shadow:0 -6px 24px rgba(0,0,0,.25)}
-.lb-inner{display:flex;align-items:center;gap:16px;padding:12px 20px}
-.lb-title{display:flex;align-items:center;gap:10px;color:#fff;white-space:nowrap}
-.lb-title svg{width:26px;height:26px;color:var(--sand-soft)}
-.lb-title span{display:flex;flex-direction:column;line-height:1.15}
-.lb-title b{font-size:16px;font-weight:800}
-.lb-title i{font-style:normal;font-size:11.5px;color:#aeb8ca;margin-top:2px}
-.lb-tel{flex:0 0 auto;align-self:stretch;display:flex;align-items:center;background:#1a9e57;color:#fff;border-radius:10px;padding:13px 18px;font-size:15px;line-height:1.35;font-weight:800;text-decoration:none;white-space:nowrap}
-.lb-form{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-.lb-form input{flex:1;min-width:0;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:12px 14px;font-size:16px;font-family:inherit}
-.lb-form input::placeholder{color:#8f9ab0}
-.lb-form input:focus{outline:none;border-color:var(--sand);background:rgba(255,255,255,.14)}
-.lb-form button{flex:0 0 auto;background:linear-gradient(135deg,#d3a45c,#b98a4b);color:#fff;border:0;border-radius:10px;padding:13px 24px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 6px 16px rgba(185,138,75,.45);transition:.15s}
-.lb-form button:hover{transform:translateY(-1px);filter:brightness(1.06)}
-.lb-form button:disabled{opacity:.6}
-@media(max-width:1000px){.lb-title{display:none}}
-@media(max-width:820px){.lb-tel span{display:none}}
-@media(max-width:640px){
-  .lb-inner{gap:8px;padding:8px 10px}
-  .lb-tel{padding:11px 12px;border-radius:9px}
-  .lb-long{display:none}
-  .lb-form{gap:6px}
-  .lb-form input{padding:11px 8px;border-radius:9px}
-  .lb-form input[name=name]{flex:.62}
-  .lb-form input::placeholder{font-size:14.5px}
-  .lb-form button{padding:11px 14px;font-size:14px;border-radius:9px}
-  .floatbtns{bottom:82px;left:auto;right:10px;gap:8px}
-  .fb{width:54px;height:54px;font-size:9.5px}
-  .fb svg{width:20px;height:20px}
-  body{padding-bottom:76px}
-}
-/* 접수 결과 토스트 */
-.tg-toast{position:fixed;top:78px;left:50%;transform:translate(-50%,-12px);z-index:200;background:var(--navy);color:#fff;
-  padding:13px 20px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transition:.3s;max-width:92vw;text-align:center}
-.tg-toast.show{opacity:1;transform:translate(-50%,0)}
-.tg-toast.ok{background:var(--ok)}
-.tg-toast.err{background:#c0392b}
-/* 개인정보 동의 (보람과 동일) */
-.cs-form label.cs-agree{flex-direction:row;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
-.cs-form .cs-agree input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;padding:0;accent-color:var(--navy)}
-.cs-policy{margin-top:-8px;font-size:12.5px;color:var(--muted)}
-.cs-policy summary{cursor:pointer;text-decoration:underline;padding-left:26px}
+.cs-msg{margin:0;font-size:15px;font-weight:700}
+.cs-msg:empty{display:none}
+.cs-msg.ok{color:var(--ok)}.cs-msg.err{color:#c0392b}
+.cs-form label.cs-agree{flex-direction:row;align-items:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;min-height:32px}
+.cs-form .cs-agree input{flex:0 0 auto;width:22px;height:22px;margin:0;padding:0;accent-color:var(--c);box-shadow:none}
+.cs-policy{margin-top:-8px;font-size:13.5px;color:var(--muted)}
+.cs-policy summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding-left:32px}
+@media(max-width:760px){.consult-card{grid-template-columns:1fr;gap:26px}.cs-form{padding:24px 20px}.cs-alt .alt-btn{flex:1;justify-content:center;padding:0 12px;white-space:nowrap}}
 .pv-block{margin-top:10px}
-.pv-h{display:block;color:var(--ink);font-size:13px}
+.pv-h{display:block;color:var(--ink);font-size:13.5px}
 .pv-block ul{margin:4px 0 0;padding-left:18px;line-height:1.7}
 .pv-link{margin:10px 0 0}
-.pv-link a,.fb-pp{text-decoration:underline}
+.pv-link a,.fb-pp{text-decoration:underline;text-underline-offset:3px}
+/* 아래 고정 줄: 폰 = 전화·카톡·상담 신청 / PC = 바로 남기기 */
+.leadbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(20,24,31,.07);padding-bottom:env(safe-area-inset-bottom)}
+.lb-inner{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.lb-title{font-size:16px;font-weight:800;white-space:nowrap;margin-right:8px}
+.lb-a{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;height:50px;padding:0 18px;border-radius:10px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.lb-a svg{width:20px;height:20px}
+.lb-tel{border:1px solid #c9d0d8}.lb-kk{background:#FEE500;color:#191919}
+.lb-go{display:none;background:var(--c);color:#fff}
+.lb-form{display:flex;gap:8px;flex:1;min-width:0}
+.lb-form input{flex:1;min-width:0;height:50px;border:1px solid #c3cad3;border-radius:10px;padding:0 14px;font-size:16px;color:var(--ink);background:#fff}
+.lb-form button{flex:0 0 auto;height:50px;background:var(--c);color:#fff;border:0;border-radius:10px;padding:0 22px;font-size:16px;font-weight:800;cursor:pointer;white-space:nowrap}
+.lb-form button:hover{background:var(--deep)}
+.lb-form button:disabled{opacity:.6}
+@media(max-width:1040px){.lb-title,.lb-tel span{display:none}}
+@media(max-width:720px){.lb-form{display:none}.lb-inner{padding:8px 12px;gap:8px}.lb-go{display:flex;flex:1;font-size:17px;font-weight:800}.lb-a{padding:0 16px}footer{padding-bottom:96px}}
+.tg-toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-12px);z-index:400;background:var(--ink);color:#fff;
+  padding:14px 20px;border-radius:12px;font-size:15px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:.3s;width:max-content;max-width:92vw;text-align:center}
+.tg-toast.show{opacity:1;transform:translate(-50%,0)}
+.tg-toast.ok{background:var(--ok)}.tg-toast.err{background:#b3261e}
 .cm-back{position:fixed;inset:0;z-index:300;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .cm-back[hidden]{display:none}
-.cm-box{background:#fff;border-radius:8px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:22px 20px}
-.cm-box h3{margin:0 0 12px;font-size:18px;color:var(--ink)}
-.cm-notice{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 14px 12px;max-height:38vh;overflow:auto;margin-bottom:12px}
-.cm-agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--ink);margin:10px 0;cursor:pointer}
-.cm-agree input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy)}
+.cm-box{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:24px 20px}
+.cm-box h3{margin:0 0 12px;font-size:20px}
+.cm-notice{font-size:13.5px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:2px 14px 12px;max-height:38vh;overflow:auto;margin-bottom:12px}
+.cm-agree{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;margin:10px 0;cursor:pointer}
+.cm-agree input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--c)}
 .cm-btns{display:flex;gap:8px;margin-top:16px}
-.cm-btns button{flex:1;border-radius:6px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;border:1.5px solid var(--navy)}
-.cm-cancel{background:#fff;color:var(--navy)}
-.cm-ok{background:var(--navy);color:#fff}
+.cm-btns button{flex:1;border-radius:10px;min-height:52px;font-size:16px;font-weight:700;cursor:pointer;border:1px solid #c9d0d8}
+.cm-cancel{background:#fff;color:var(--ink)}
+.cm-btns .cm-ok{background:var(--c);border-color:var(--c);color:#fff;flex:1.6}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
 
 .pp{max-width:760px;padding:48px 20px 24px}
@@ -215,12 +163,10 @@ section{scroll-margin-top:72px}
 <header>
   <div class="wrap nav">
     <a class="logo" href="index.html"><b>더리본상조</b><span>가전결합</span></a>
-    <nav class="nav-links">
-
-      <a href="index.html#tiers">구좌 안내</a>
-      <a href="index.html#how">결합 구조</a>
-      <a href="index.html#refund">환급 조건</a>
-      <a href="index.html#catalog">가전 보기</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="index.html#tiers">월 납입금</a>
+      <a href="index.html#catalog">가전 고르기</a>
+      <a href="index.html#refund">돌려받는 조건</a>
       <a href="index.html#faq">자주 묻는 질문</a>
     </nav>
     <div class="nav-cta"><a class="btn btn-primary" href="#consult">상담 신청</a></div>
@@ -270,7 +216,7 @@ section{scroll-margin-top:72px}
         <div class="fb-copy">Copyright &copy; 다콩 All rights reserved.</div>
       </div>
       <div class="foot-cs">
-        <div class="cs-title">CS CENTER</div>
+        <div class="cs-title">상담 전화</div>
         <div class="cs-num"><a href="tel:01021657015" style="color:inherit;text-decoration:none">010-2165-7015</a></div>
         <div class="cs-sub">상담 신청 24시간 자동 접수</div>
       </div>
@@ -284,12 +230,6 @@ section{scroll-margin-top:72px}
   </div>
 </footer>
 
-<div class="floatbtns">
-  <a class="fb fb-kakao" href="http://pf.kakao.com/_xowzxhX/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.5-.8 2.9 0 .2.1.3.3.2.2 0 2.9-2 3.4-2.3.8.1 1.5.2 2.4.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>
-    <span>카카오톡<br>상담</span>
-  </a>
-</div>
 <div class="cm-back" id="consentModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
   <div class="cm-box">
     <h3 id="cmTitle">상담 신청 전 동의가 필요합니다</h3>
@@ -300,17 +240,14 @@ section{scroll-margin-top:72px}
 </div>
 <div class="leadbar">
   <div class="wrap lb-inner">
-    <div class="lb-title">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>
-      <span><b>상담 신청 24시간 접수</b><i>이름·연락처만 남기세요</i></span>
-    </div>
-    <a class="lb-tel" href="tel:01021657015" aria-label="전화 010-2165-7015">전화<span>&nbsp;010-2165-7015</span></a>
+    <div class="lb-title">번호 남기면 안내해 드려요</div>
     <form class="lb-form tg-consult" novalidate>
-      <input type="text" name="name" placeholder="이름" autocomplete="name" required>
-      <input type="tel" name="phone" placeholder="휴대폰 번호" inputmode="numeric" autocomplete="tel" required>
+      <input type="text" name="name" aria-label="이름" placeholder="이름" autocomplete="name" required>
+      <input type="tel" name="phone" aria-label="휴대폰 번호" placeholder="휴대폰 번호" inputmode="numeric" autocomplete="tel" required>
       <input type="hidden" name="product">
-      <button type="submit"><span class="lb-long">상담 </span>신청하기</button>
+      <button type="submit">상담 신청하기</button>
     </form>
+    <a class="lb-a lb-tel" href="tel:01021657015" aria-label="전화 010-2165-7015"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>전화<span>010-2165-7015</span></a><a class="lb-a lb-kk" href="http://pf.kakao.com/_xowzxhX/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.5-.8 2.9 0 .2.1.3.3.2.2 0 2.9-2 3.4-2.3.8.1 1.5.2 2.4.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>카톡</a><a class="lb-a lb-go" href="#consult">상담 신청</a>
   </div>
 </div>
 
