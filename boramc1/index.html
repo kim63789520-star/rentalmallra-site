@@ -3,35 +3,58 @@
 <title>보람상조피플 가전결합 | 홍길동 매니저 (시안 C)</title>
 <link rel="stylesheet" href="/fonts/pretendard.css"><link rel="stylesheet" href="../boramdemo/core.css">
 <style>
-:root{--f:Pretendard,system-ui,sans-serif;--bg:#fff;--paper:#fff;--ink:#111;--mut:#5c5c5c;--line:#e2e2e2;--on:#fff;--focus:#111;--pri:#d9480f;--pri2:#b53a0a;--tile:#f5f4f2;--askbg:#f5f4f2}
-.w{max-width:1320px;margin:0 auto;padding:0 40px}
-.say{padding-top:60px;padding-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 64px;align-items:end}
-.say h1{font-size:52px;font-weight:700;letter-spacing:-.05em;line-height:1.24}.say .fn{padding-bottom:8px;color:var(--mut);max-width:56ch;justify-self:end}
-.cf{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:48px;align-items:start;padding-top:46px}
-.opt fieldset{border:0;margin:0 0 34px;padding:0;min-width:0}.opt legend{font-size:20px;font-weight:700;letter-spacing:-.04em;padding:0;margin-bottom:12px}
-.ko,.go{display:grid;gap:8px}.ko{grid-template-columns:repeat(4,1fr)}.go{grid-template-columns:repeat(4,1fr)}
-.ko button,.go button{border:1px solid #d6d3cf;border-radius:8px;text-align:center;font-weight:600;letter-spacing:-.03em}
-.ko button{display:grid;justify-items:center;align-content:end;gap:10px;height:150px;font-size:16px;line-height:1.25;padding:14px 6px}.ko .cut,.ko .frame{width:auto;height:auto;max-height:82px;max-width:80%;object-fit:contain}
-.go button{min-height:72px;font-size:18.5px;line-height:1.35;padding:6px 4px}.go .u{display:none}.go span{display:block;font-size:14px;font-weight:400;letter-spacing:-.01em;color:var(--mut)}
-.kt,.bo{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bo{margin:0}.kt button,.bo button{border:1px solid #d6d3cf;border-radius:99px;min-height:42px;padding:0 16px;font-size:15.5px;font-weight:500;letter-spacing:-.02em}.kt .x2{border:0;padding:0 2px;text-decoration:underline;text-underline-offset:5px}
-.opt button:hover:not(:disabled):not([aria-pressed=true]){border-color:#111}.opt .x2:hover{border:0}.opt [aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);color:var(--pri2)}.opt button:disabled{color:#767676;background:#f5f4f2;cursor:not-allowed}
-.stg{position:sticky;top:92px}.stg .big{height:min(56vh,540px);min-height:380px;border-radius:10px;cursor:pointer;background:radial-gradient(60% 34% at 50% 88%,rgba(70,50,35,.13),transparent 70%),linear-gradient(#f1efec 0 76%,#e4e0db 76.2%,#efece8)}.stg .big .cut{max-height:76%;max-width:74%;margin-bottom:9%}
-.inf{padding-top:18px}.inf h2{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.4;text-wrap:wrap}.inf p{font-size:16px;color:var(--mut)}.inf .won{font-size:38px;font-weight:700;letter-spacing:-.045em;line-height:1.25;color:var(--ink);margin-top:4px}.ac{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:16px}.ac>*{min-height:56px}
-.th{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:16px}.th button{border:1px solid transparent;border-radius:6px;overflow:hidden}.th .tl{aspect-ratio:1}.th [aria-pressed=true]{border-color:var(--pri)}.th button:hover:not([aria-pressed=true]){border-color:#111}.th .mr{font-size:14.5px;font-weight:600;text-align:center;line-height:1.3}
-@media(max-width:1180px){.say h1{font-size:42px}.ko button{font-size:15px}.go button{font-size:17px}.th{grid-template-columns:repeat(6,1fr)}}
-@media(max-width:860px){.w{padding:0 18px}.say{grid-template-columns:minmax(0,1fr);padding-top:26px;padding-bottom:0;gap:12px}.say h1{font-size:36px}.say .fn{padding:0;justify-self:start}
-.cf{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:26px}.stg{position:static}.opt fieldset{margin-bottom:22px}.opt legend{font-size:19px;margin-bottom:10px}
-.ko{gap:6px}.ko button{height:112px;font-size:14px;gap:6px;padding:8px 2px}.ko .cut,.ko .frame{max-height:56px}.go{gap:6px}.go button{min-height:62px;font-size:16px}.go span{font-size:13px}
-.kt,.bo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:0 18px;white-space:nowrap}.kt button,.bo button{flex:none;font-size:15px;padding:0 14px}
-.stg .big{height:320px;min-height:0}.inf h2{font-size:19px}.inf .won{font-size:32px}.ac>*{padding:0 8px;font-size:16px}.th{grid-template-columns:repeat(5,1fr)}}
+:root{--f:Pretendard,system-ui,sans-serif;--bg:#fff;--paper:#fff;--ink:#14201f;--mut:#566463;--line:#d9dfde;--on:#fff;--focus:#e8590c;--pri:#0d5c5f;--pri2:#08474a;--deep:#0e3f42;--won:#14201f;--tile:#fff;--askbg:#0e3f42;--askk:#fff;--br:3px;--dr:4px;--h2:32px}
+/* 굵기는 400·700·800만(공통 파일의 500·600을 여기서 맞춘다) */
+.demo b,.hd>button,.hd>.b1,.ptx,.pd .won small,.pd dd,.dt button,.fm .msg,.ft .nm,.nt li b,.more{font-weight:700}.demo a,.fm label,.fm .ag,.fm .want,.toast,.fn{font-weight:400}
+.w{max-width:1160px;margin:0 auto}
+.pk{background:var(--deep);color:#fff;padding:28px 0 48px}
+.cf{display:grid;grid-template-columns:600px minmax(0,1fr);grid-template-areas:"h f" "p o" "i o";grid-template-rows:auto auto 1fr}
+.cf h1{grid-area:h;font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1.2;padding-bottom:22px}
+.cf .fn{grid-area:f;align-self:end;padding:0 0 24px 28px;color:#d3e2e1;font-size:14px;line-height:1.65}
+#sg{display:contents}
+.big{grid-area:p;position:relative;height:clamp(400px,calc(100vh - 330px),476px);overflow:hidden;background:#fff;cursor:pointer;width:100%}
+.big:focus-visible{outline-offset:-3px}
+.ly{position:absolute;inset:0;background:#fff;animation:sh .45s ease both}.ly>img{width:100%;height:100%;object-fit:cover}.ly .pz{height:100%;padding:18px 0}
+@keyframes sh{from{opacity:0}}
+.inf{grid-area:i;background:#fff;color:var(--ink);padding:14px 24px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;align-content:start}
+.inf h2{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.4;text-wrap:wrap}.inf .won{font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1.3}.inf .won span{font-size:15px;font-weight:400;letter-spacing:-.01em;color:var(--mut);margin-left:8px}
+.ac{display:grid;gap:6px}.ac>*{min-height:44px;padding:6px 20px;font-size:16px}
+.opt{grid-area:o;background:#fff;color:var(--ink);border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.st{border-bottom:1px solid var(--line)}
+.st>button{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 28px;font-size:16px}.st>button span{color:var(--mut)}.st>button b{font-size:20px;font-weight:700;letter-spacing:-.03em}.st>button b.no{font-size:16px;font-weight:400;letter-spacing:-.01em;color:var(--mut)}.st>button i{font-style:normal;font-size:15px;text-decoration:underline;text-underline-offset:4px}.st>button:hover{background:#eef4f3}
+.st fieldset{border:0;margin:0;padding:22px 28px 26px;min-width:0}.st legend{float:left;width:100%;padding:0;margin-bottom:14px;font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.35}.st legend+*{clear:both}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gr button{border:1px solid #aab6b5;border-radius:3px;min-height:54px;padding:6px 12px;font-size:16.5px;font-weight:700;letter-spacing:-.035em;line-height:1.25;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:background .15s,color .15s}
+.gr button span{font-size:14px;font-weight:400;letter-spacing:0;color:var(--mut);flex:none}
+@media(hover:hover){.gr button:not([aria-pressed=true]):hover:not(:disabled){border-color:var(--pri);background:#eef4f3}}.gr button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}.gr button[aria-pressed=true] span{color:#fff}
+.gr button:disabled{color:#7d8988;border-color:var(--line);cursor:not-allowed}.gr button:disabled span{color:inherit}
+.gr.r1{grid-template-columns:minmax(0,1fr)}.gr.r1 button{min-height:62px;padding:8px 18px;font-size:22px;font-weight:800}.gr.r1 button span{font-size:15.5px}
+#wd{min-height:44px;margin-top:8px;font-size:15.5px;text-decoration:underline;text-underline-offset:4px}
+.en{margin-top:auto;padding:18px 28px;display:flex;align-items:center;gap:20px;min-height:84px}.en p{font-size:17px;margin-right:auto}.en p b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--pri);margin:0 2px 0 6px}.en button,.en a{font-size:15.5px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.ls{padding-top:56px}.ls h2{font-size:var(--h2);font-weight:800;letter-spacing:-.04em}
+.gd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 20px;margin-top:24px}
+.gd button{display:block;width:100%}.gd .pz{aspect-ratio:1;border:1px solid var(--line);border-radius:3px}.gd button:hover .pz{border-color:var(--ink)}
+.gd .n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15.5px;line-height:1.45;margin-top:12px;min-height:2.9em}.gd .p{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.sec h2,.ask h2{font-weight:800;letter-spacing:-.04em}.tb td b,.faq summary,.df dt,.sum{font-weight:700}
+.ask .fm{border-radius:4px}
+@media(min-width:861px){.w{width:calc(100% - 64px)}}
+@media(max-width:1180px) and (min-width:861px){.cf{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.cf h1{font-size:38px}.inf{grid-template-columns:minmax(0,1fr)}.ac{grid-template-columns:1.4fr 1fr;margin-top:10px}.st>button,.st fieldset,.en{padding-left:20px;padding-right:20px}.gr button{padding:6px 9px;font-size:15.5px}.gd{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){.w{padding:0 18px}.pk{padding:22px 0 0}.pk .w{padding:0}
+.cf{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "o" "i" "f";grid-template-rows:none}.cf h1{font-size:33px;padding:0 18px 18px}.cf .fn{padding:18px 18px 24px;font-size:13.5px}
+.big{height:min(66vw,300px);scroll-margin-top:58px}.opt{border-left:0}.st>button{grid-template-columns:82px minmax(0,1fr) auto;min-height:56px;padding:6px 18px}.st>button b{font-size:18px}
+.st fieldset{padding:18px 18px 20px}.st legend{font-size:21px;margin-bottom:12px}.gr:not(.r1) button{min-height:58px;padding:6px 10px;font-size:15.5px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}.gr button span{font-size:13px}.gr.r1 button{min-height:56px;font-size:20px;padding:6px 14px}
+.en{padding:12px 18px;min-height:68px;gap:16px}.en p{font-size:16px}.en p b{font-size:26px}
+.inf{grid-template-columns:minmax(0,1fr);padding:20px 18px 22px;border-top:1px solid var(--line)}.inf .won{font-size:28px}.ac{grid-template-columns:1.4fr 1fr;margin-top:12px}.ac>*{padding:6px 8px;min-height:52px}
+.ls{padding-top:44px}.ls h2{font-size:27px}.gd{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;margin-top:18px}}
+@media(max-width:374px){.cf h1{font-size:30px}.gr:not(.r1) button{font-size:15px;padding:5px 8px}}
 </style>
 </head><body>
 <div class="demo"><b>시안 C 차례로 고르기</b><span>영업자 이름·번호는 보기용이고 전화·신청은 연결되지 않습니다</span><nav aria-label="다른 시안"><a href="../borama1/" title="쇼핑몰형">A</a><a href="../boramb1/" title="우리 집">B</a><a href="../boramc1/" aria-current="page" title="차례로 고르기">C</a><a href="../boramd1/" title="금액별 진열대">D</a><a href="../borame1/" title="담당자 명함">E</a><a href="../boramf1/" title="고급">F</a><a class="ptn" href="https://sangjo-shop.sangjo-jeopsu.workers.dev/boram/dahye/partner.html">파트너 신청</a><script>addEventListener("DOMContentLoaded",function(){var c=document.querySelector(".hd [data-call],.top .tel,.nc .go"),a=document.createElement("a");a.href="https://sangjo-shop.sangjo-jeopsu.workers.dev/boram/dahye/partner.html";a.className="ptx";a.textContent="파트너 신청";c.insertAdjacentElement(c.classList.contains("go")?"afterend":"beforebegin",a);});</script></nav></div>
 <div class="hdw"><header class="w hd"><b>보람상조피플 가전결합</b><button type="button" data-call>홍길동 매니저 <span class="nb">010-0000-0000</span></button><button type="button" class="b1" data-consult="">상담 신청</button></header></div>
-<section><div class="w say"><h1>원하는 가전을 골라<br>먼저 받으세요</h1><p class="fn">보람상조 가전결합 가입 접수처. 가전 185종, 1구좌 월 29,900원, 200회 납입. 가전마다 구좌 수가 달라요.<br>예·적금이 아닌 선불식 할부거래 상품. 60개월 안에 해지하면 남은 렌탈료 일시 납부. 제품 이미지는 실제와 다를 수 있어요.</p></div></section>
 <main>
-<div class="w cf"><div class="opt" id="op"></div><div class="stg" id="sg"></div></div>
-<p class="w" style="margin-top:36px;font-size:14.5px;line-height:1.7;color:var(--mut)">만기 200회를 모두 내고, 행사·부가서비스를 쓰지 않았고, 만기 다음 달 이후 해약을 신청하면 납입금을 100% 돌려받습니다. 세 조건을 모두 지켜야 합니다. 선불식 할부거래 결합상품이며 만 24~74세가 가입할 수 있습니다.</p>
+<section class="pk"><div class="w cf"><h1>원하는 가전을 골라<br>먼저 받으세요</h1><p class="fn">보람상조 가전결합 가입 접수처. 가전 185종, 1구좌 월 29,900원, 200회 납입. 가전마다 구좌 수가 달라요.<br>예·적금이 아닌 선불식 할부거래 상품. 60개월 안에 해지하면 남은 렌탈료 일시 납부. 제품 이미지는 실제와 다를 수 있어요.</p><div id="sg"></div><div class="opt" id="op"></div></div></section>
+<section class="ls" id="ls"><div class="w"><h2 id="lh"></h2><div class="gd" id="gd"></div><button type="button" class="more" id="mr"></button></div></section>
+<p class="w" style="margin-top:44px;font-size:14.5px;line-height:1.7;color:var(--mut)">만기 200회를 모두 내고, 행사·부가서비스를 쓰지 않았고, 만기 다음 달 이후 해약을 신청하면 납입금을 100% 돌려받습니다. 세 조건을 모두 지켜야 합니다. 선불식 할부거래 결합상품이며 만 24~74세가 가입할 수 있습니다.</p>
 <section class="sec"><div class="w"><div><h2>월 납입금은 세 가지입니다</h2><p class="ld">렌탈료까지 합한 금액이고, 1회부터 200회까지 같습니다. 200회는 16년 8개월입니다.</p></div><div><table class="tb"><thead><tr><th>구좌</th><th>월 납입금</th><th>200회 합계</th><th>가전</th></tr></thead><tbody><tr><td>1구좌</td><td><b>29,900원</b></td><td>598만원</td><td>52종</td></tr><tr><td>2구좌</td><td><b>59,800원</b></td><td>1,196만원</td><td>82종</td></tr><tr><td>3구좌</td><td><b>89,700원</b></td><td>1,794만원</td><td>51종</td></tr></tbody></table></div></div></section>
 <section class="sec"><div class="w"><div><h2>납입금을 돌려받는 조건</h2><p class="ld">60개월 안에 해지하면 남은 렌탈료를 한 번에 내야 합니다.</p></div><div><dl class="df"><div><dt>200회 모두 내기</dt><dd>정해진 200회 납입을 중단 없이 마쳐야 합니다.</dd></div><div><dt>행사·부가서비스 안 쓰기</dt><dd>장례(상조)·여행 등 행사와 부가서비스를 사용하지 않아야 합니다.</dd></div><div><dt>만기 다음 달부터 신청</dt><dd>만기가 지난 다음 달 이후에 해약을 신청해야 합니다.</dd></div></dl>
 <p class="sum">세 가지를 모두 지키면 렌탈 몫까지 포함한 납입금 전액을 돌려받습니다.</p></div></div></section>
@@ -70,25 +93,45 @@
 <script src="../boramdemo/data.js"></script><script src="../boramdemo/core.js"></script>
 <script>
 (function(){
-var $=BR.$,P=BR.P,kn=BR.kinds(),S={k:BR.KO[0],g:0,b:""},cur=null,N=8,wide=false,TOP=8;
-function list(o){o=Object.assign({},S,o);return P.filter(function(p){return p.k===o.k&&(!o.g||p.g===o.g)&&(!o.b||p.b===o.b);}).sort(function(a,b){return (b===BR.rep(o.k))-(a===BR.rep(o.k));});}
-function bt(a,v,on,h,off){return '<button type="button" data-'+a+'="'+v+'" aria-pressed="'+on+'"'+(off?" disabled":"")+'>'+h+'</button>';}
-function opts(){var sc=["ko","kt","bo"].map(function(c){var e=$("."+c);return e?e.scrollLeft:0;});
- var bs={};list({b:"",g:S.g}).forEach(function(p){bs[p.b]=(bs[p.b]||0)+1;});
- $("#op").innerHTML='<fieldset><legend>가전</legend><div class="ko">'+BR.KO.slice(0,TOP).map(function(k){return bt("k",k,S.k===k,BR.cut(BR.rep(k),false)+'<span>'+k.replace("+","+<wbr>")+'</span>');}).join("")+'</div><div class="kt">'+(wide||BR.KO.indexOf(S.k)>=TOP?BR.KO.slice(TOP).map(function(k){return bt("k",k,S.k===k,k);}).join(""):'<button type="button" class="x2" id="wd">다른 가전 '+(BR.KO.length-TOP)+'가지 보기</button>')+'</div></fieldset>'
- +'<fieldset><legend>월 납입금</legend><div class="go">'+[0,1,2,3].map(function(g){var n=list({g:g,b:""}).length;return bt("g",g,S.g===g,(g?'<b style="font-weight:inherit"><i class="u" style="font-style:normal">월 </i>'+BR.WON[g]+'<i class="u" style="font-style:normal">원</i></b>':"모두 보기")+'<span>'+(n?n+"종":"없음")+'</span>',!n);}).join("")+'</div></fieldset>'
- +'<fieldset><legend>브랜드</legend><div class="bo">'+bt("b","",!S.b,"상관없음")+Object.keys(bs).map(function(b){return bt("b",b,S.b===b,b);}).join("")+'</div></fieldset>';
- ["ko","kt","bo"].forEach(function(c,i){var e=$("."+c);if(e)e.scrollLeft=sc[i];});}
-function stage(){var l=list();if(l.indexOf(cur)<0)cur=l[0];var p=cur;
- $("#sg").innerHTML='<div class="tl big" data-open="'+p.i+'">'+BR.cut(p,false)+'</div><div class="inf"><h2 aria-live="polite">'+BR.esc(p.b+" "+p.t)+'</h2><p class="won">월 '+BR.WON[p.g]+'원</p><p>'+p.g+'구좌, 200회 합계 '+BR.TOT[p.g]+'</p><div class="ac"><button type="button" class="b1" data-pid="'+p.i+'" data-consult="'+BR.esc(p.n)+'">이 가전 상담 신청</button><button type="button" class="b2" data-open="'+p.i+'">자세히 보기</button></div></div>'
- +(l.length>1?'<div class="th">'+l.slice(0,l.length>N?N-1:N).map(function(q){return '<button type="button" data-p="'+q.i+'" aria-pressed="'+(q===p)+'" aria-label="'+BR.esc(q.n)+'"><span class="tl">'+BR.cut(q,false)+'</span></button>';}).join("")+(l.length>N?'<button type="button" class="mr" id="mr">'+(l.length-N+1)+'종<br>더</button>':"")+'</div>':"");
- $("#bc").dataset.consult=p.n;}
-document.addEventListener("click",function(e){var t=e.target.closest("[data-k],[data-g],[data-b],[data-p],#mr,#wd");if(!t)return;var d=t.dataset,q=null;
- if(t.id==="mr"){N=99;return stage();}if(t.id==="wd"){wide=true;return opts();}
- if(d.p){cur=BR.by[d.p];stage();$('[data-p="'+d.p+'"]').focus({preventScroll:true});return;}
- N=8;if(d.k){S={k:d.k,g:0,b:""};cur=null;q='[data-k="'+d.k+'"]';}if("g" in d){S.g=+d.g;S.b="";q='[data-g="'+d.g+'"]';}if("b" in d){S.b=d.b;q='[data-b="'+d.b+'"]';}
- opts();stage();$(q).focus({preventScroll:true});});
-opts();stage();
+// 큰 사진 = 제조사 상세페이지에서 글자 없는 자리만 자른 것(상품 번호별). 없는 상품은 상품 사진을 크게
+var R="https://rentalmallra.co.kr/img/room/xc_",X={"144280":"50% 40%","150359":"60% 60%","144348":"50% 40%","uPWDZ00241_01_0001":"60% 60%","130848":"","148205":"","138092":"","148245":"50% 30%","149731":"50% 50%","139425":"50% 40%","144285":"50% 40%","144213":"60% 80%","115034":"","121861":"50% 22%","112764":"50% 60%","148942":"","144198":"","116799":"50% 70%","107399":"50% 70%","134711":"50% 40%","110559":"50% 80%","111274":"85% 50%","148931":"","107839":"","150341":"50% 90%","144183":"","107879":"","149738":""};
+var $=BR.$,S,step,wide,N,cur,TOP=12,Q=["어떤 가전이 필요하세요?","한 달에 얼마가 좋으세요?","좋아하는 브랜드가 있으세요?"],T=["가전","월 납입금","브랜드"],XO=Object.keys(X);
+function zero(){S={k:"",g:0,b:""};step=0;wide=false;N=10;cur=null;}
+function url(p){return R+p.i.split("_")[0]+".webp";}
+function list(o){o=Object.assign({},S,o);var l=BR.P.filter(function(p){return (!o.k||p.k===o.k)&&(!o.g||p.g===o.g)&&(!o.b||p.b===o.b);}),f=function(p){return p.i in X?XO.indexOf(p.i):99;};
+ l=l.map(function(p,i){return [f(p),i,p];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).map(function(a){return a[2];});return o.k?l:mix(l);}
+function mix(l){var o={},r=[],n=0,m=l.length;l.forEach(function(p){(o[p.k]=o[p.k]||[]).push(p);});for(;r.length<m;n++)BR.KO.forEach(function(k){if(o[k]&&o[k][n])r.push(o[k][n]);});return r;}
+function bt(a,v,on,h,n){return '<button type="button" data-'+a+'="'+BR.esc(v)+'" aria-pressed="'+on+'"'+(n?"":" disabled")+'>'+h+'<span>'+(n?n+"종":"없음")+'</span></button>';}
+function body(i){var c={},h;
+ if(i===0){list({k:""}).forEach(function(p){c[p.k]=(c[p.k]||0)+1;});var all=wide||BR.KO.indexOf(S.k)>=TOP;
+  return '<div class="gr">'+(all?BR.KO:BR.KO.slice(0,TOP)).map(function(k){return bt("k",k,S.k===k,k.replace("+","+<wbr>"),c[k]||0);}).join("")+'</div>'+(all?"":'<button type="button" id="wd">다른 가전 '+(BR.KO.length-TOP)+'가지 보기</button>');}
+ if(i===1)return '<div class="gr r1">'+[1,2,3,0].map(function(g){return bt("g",g,S.g===g&&(g>0||step>1),g?"월 "+BR.WON[g]+"원":"금액 상관없음",list({g:g,b:""}).length);}).join("")+'</div>';
+ var l=list({b:""});l.forEach(function(p){c[p.b]=(c[p.b]||0)+1;});
+ return '<div class="gr">'+bt("b","",false,"상관없음",l.length)+Object.keys(c).sort(function(a,b){return c[b]-c[a];}).map(function(b){return bt("b",b,S.b===b,BR.esc(b),c[b]);}).join("")+'</div>';}
+function val(i){var d=step>i||[S.k,S.g,S.b][i];if(!d)return "";return [S.k||"상관없음",S.g?"월 "+BR.WON[S.g]+"원":"상관없음",S.b||"상관없음"][i];}
+function opts(){var n=list().length;
+ $("#op").innerHTML=T.map(function(t,i){if(i===step)return '<div class="st"><fieldset><legend>'+Q[i]+'</legend>'+body(i)+'</fieldset></div>';var v=val(i);
+  return '<div class="st"><button type="button" data-s="'+i+'"><span>'+t+'</span>'+(v?'<b>'+BR.esc(v)+'</b><i>바꾸기</i>':'<b class="no">아직 안 골랐어요</b><i>고르기</i>')+'</button></div>';}).join("")
+ +'<div class="en"><p role="status">맞는 가전<b>'+n+'</b>종</p>'+(S.k||S.g||S.b||step?'<button type="button" id="rs">처음으로</button>':"")+'<a href="#ls">모두 보기</a></div>';}
+function stage(nx){var l=list(),p=S.k||S.g||S.b?l[0]:BR.by["121861"]||l[0],o=$("#sg .big");if(!nx&&l.indexOf(cur)>=0)p=cur;else if(p===cur&&l[1]&&l[1].i in X)p=l[1];l=[p].concat(l.filter(function(q){return q!==p;}));
+ if(!o){$("#sg").innerHTML='<button type="button" class="big"></button><div class="inf"></div>';o=$("#sg .big");}
+ if(cur!==p){cur=p;var y=document.createElement("span");y.className="ly";y.innerHTML=p.i in X?'<img src="'+url(p)+'" alt="" style="object-position:'+(X[p.i]||"50% 50%")+'">':BR.img(p,false);o.dataset.open=p.i;o.setAttribute("aria-label",p.n+" 자세히 보기");o.append(y);
+  setTimeout(function(){while(o.firstChild!==y&&y.parentNode===o)o.firstChild.remove();},500);}
+ $(".inf").innerHTML='<div><h2>'+BR.esc(p.b+" "+p.t)+'</h2><p class="won">월 '+BR.WON[p.g]+'원<span>'+p.g+'구좌, 200회 합계 '+BR.TOT[p.g]+'</span></p></div><div class="ac"><button type="button" class="b1" data-pid="'+p.i+'" data-consult="'+BR.esc(p.n)+'">이 가전 상담 신청</button><button type="button" class="b2" data-open="'+p.i+'">자세히 보기</button></div>';
+ $("#bc").dataset.consult=S.k?p.n:"";
+ $("#lh").textContent=(S.b?S.b+" ":"")+(S.k||"가전")+(S.g?", 월 "+BR.WON[S.g]+"원":"")+" "+l.length+"종";
+ $("#gd").innerHTML=l.slice(0,N).map(function(q){return '<button type="button" data-open="'+q.i+'">'+BR.img(q)+'<span class="n">'+BR.esc(q.b+" "+q.t)+'</span><span class="p">월 '+BR.WON[q.g]+'원</span></button>';}).join("");
+ $("#mr").hidden=l.length<=N;$("#mr").textContent="더 보기 ("+(l.length-N)+"종 남음)";}
+function go(){opts();stage(true);var t=$("#op fieldset button:not(:disabled)")||$("#op [data-s]");t.focus({preventScroll:true});
+ var b=$("#sg .big").getBoundingClientRect();if(innerWidth<861&&(b.top<58||b.top>150))$("#sg .big").scrollIntoView({block:"start"});}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-k],[data-g],[data-b],[data-s],#mr,#wd,#rs");if(!t)return;var d=t.dataset;
+ if(t.id==="mr"){var n=N;N+=20;stage();$("#gd").children[n].focus({preventScroll:true});return;}
+ if(t.id==="wd"){wide=true;opts();$("#op .gr").children[TOP].focus({preventScroll:true});return;}
+ if(t.id==="rs"){zero();return go();}
+ if("s" in d){step=+d.s;opts();$("#op fieldset button:not(:disabled)").focus({preventScroll:true});return;}
+ N=10;if("k" in d){S={k:d.k,g:0,b:""};step=1;}else if("g" in d){S.g=+d.g;S.b="";step=2;}else{S.b=d.b;step=3;}go();});
+$("#op").addEventListener("pointerover",function(e){var t=e.target.closest("[data-k]");if(!t||t._p)return;t._p=1;var p=list({k:t.dataset.k})[0];if(p&&p.i in X)new Image().src=url(p);});
+zero();opts();stage(true);
 })();
 </script>
 </body></html>
