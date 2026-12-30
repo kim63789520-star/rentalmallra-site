@@ -3,49 +3,47 @@
 <title>보람상조피플 가전결합 | 홍길동 매니저 (시안 A)</title>
 <link rel="stylesheet" href="/fonts/pretendard.css"><link rel="stylesheet" href="../boramdemo/core.css">
 <style>
-:root{--f:Pretendard,system-ui,sans-serif;--bg:#fff;--paper:#fff;--ink:#111;--mut:#5c5c5c;--line:#e2e2e2;--ad:#dc1f1a;--chip:#c4102a;--pri:#dc1f1a;--pri2:#b81511;--on:#fff;--focus:#111;--tile:#f3f3f3;--askbg:#dc1f1a}
+:root{--f:Pretendard,system-ui,sans-serif;--bg:#fff;--paper:#fff;--ink:#111;--mut:#5c5c5c;--line:#e2e2e2;--wall:#a71b1d;--pri:#a81f20;--pri2:#861718;--on:#fff;--focus:#111;--tile:#f5f4f3;--askbg:#f5f4f3}
 .w{max-width:1400px;margin:0 auto;padding:0 40px}
 .top{position:sticky;top:0;z-index:20;background:#fff}
 .top .r1{display:grid;grid-template-columns:1fr minmax(0,460px) 1fr;gap:32px;align-items:center;height:76px}
-.logo{font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.3}.logo span{display:block;font-size:13.5px;font-weight:400;color:var(--mut);letter-spacing:0}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.3}.logo span{display:block;font-size:13.5px;font-weight:400;color:var(--mut);letter-spacing:0}
 .sr-box{position:relative}.sr-box input{width:100%;height:46px;border:0;border-radius:23px;padding:0 48px 0 22px;font-size:16px;background:#f3f3f2}.sr-box input::placeholder{color:#6a6a6a}.sr-box input::-webkit-search-cancel-button{display:none}
 .sr-box svg{position:absolute;right:17px;top:12px;width:22px;height:22px;pointer-events:none}
-.tel{justify-self:end;font-size:19px;font-weight:800;letter-spacing:-.02em;min-height:44px}
+.tel{justify-self:end;font-size:17.5px;font-weight:700;letter-spacing:-.02em;min-height:44px}
 .kbar{border-bottom:1px solid var(--line)}.kbar .w{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
-.kbar button{flex:none;height:52px;font-size:17px;font-weight:700;letter-spacing:-.03em;color:#333;white-space:nowrap;border-bottom:4px solid transparent;outline-offset:-3px}.kbar button:hover{color:var(--ink)}.kbar [aria-pressed=true]{color:var(--pri);font-weight:900;border-color:var(--pri)}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,760px);gap:0 24px;align-items:end}
-.hero .tx{align-self:center;padding:44px 0}.hero h1{font-size:46px}.hero h1 .y{font-size:104px;line-height:1.06;margin-left:-4px;white-space:nowrap}.hero .chip{margin-top:24px}.hero .fn{margin-top:22px;max-width:56ch}
-.hero .st{align-self:end;padding-top:36px}.hero .st img{width:100%;height:auto}
+.kbar button{flex:none;height:52px;font-size:16px;font-weight:500;letter-spacing:-.02em;color:#444;white-space:nowrap;border-bottom:2px solid transparent;outline-offset:-3px}.kbar button:hover{color:var(--ink)}.kbar [aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.hero h1{font-size:60px}.hero .s{font-size:21px;font-weight:500;letter-spacing:-.03em;margin-top:18px}.hero .fn{margin-top:28px;max-width:50ch;opacity:.86}
 .main{padding-top:36px}
-.bar1{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;margin-bottom:26px}.bar1 p{font-size:34px;font-weight:900;letter-spacing:-.05em;margin-right:auto}
-.fl{display:flex;gap:18px}.fl button{min-height:44px;font-size:17px;font-weight:700;letter-spacing:-.03em;color:#444}.fl button:hover{color:var(--ink)}.fl [aria-pressed=true]{color:var(--pri);font-weight:900;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px}
-.bar1 select{height:44px;border:0;border-bottom:2px solid var(--ink);padding:0 4px;font-size:16.5px;font-weight:700;background:#fff}
+.bar1{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;margin-bottom:26px}.bar1 p{font-size:28px;font-weight:700;letter-spacing:-.04em;margin-right:auto}
+.fl{display:flex;gap:18px}.fl button{min-height:44px;font-size:16px;font-weight:500;letter-spacing:-.02em;color:#555}.fl button:hover{color:var(--ink)}.fl [aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px}
+.bar1 select{height:44px;border:0;border-bottom:1px solid var(--ink);padding:0 4px;font-size:16px;font-weight:500;background:#fff}
 .g{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 20px}
 .it{display:flex;flex-direction:column}.it .op{display:block;width:100%}.it .tl{aspect-ratio:1/1.08}
 .it .br{display:block;font-size:14px;color:var(--mut);margin-top:16px}.it .tt{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
-.it .pr{display:block;font-size:26px;font-weight:900;letter-spacing:-.05em;color:var(--pri);margin-top:8px}
-.put{align-self:stretch;margin-top:12px;min-height:46px;border:2px solid #111;border-radius:9px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;text-align:center}.put:hover{background:#f3f3f3}.put[aria-pressed=true]{background:#111;color:#fff}
+.it .pr{display:block;font-size:21px;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin-top:8px}
+.put{align-self:stretch;margin-top:12px;min-height:44px;border:1px solid #c9c6c3;border-radius:8px;font-size:15.5px;font-weight:600;letter-spacing:-.02em;text-align:center}.put:hover{background:#f3f3f3}.put[aria-pressed=true]{background:#111;color:#fff}
 .none{padding:56px 0;font-size:17px}.none button{font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .tray{position:fixed;inset:auto 0 0;z-index:30;background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}.tray.on{transform:none;visibility:visible}
 .tray .w{display:flex;align-items:center;gap:20px;height:84px}.tray p{font-weight:500}.tray ul{display:flex;gap:8px;margin-right:auto}.tray li button{width:58px;height:58px;position:relative}.tray .tl{width:58px;height:58px}
 .tray li svg{position:absolute;right:-4px;top:-4px;width:18px;height:18px;background:var(--ink);color:#fff;border-radius:50%;padding:5px}
-@media(max-width:1180px){.g{grid-template-columns:repeat(3,1fr)}.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.hero h1{font-size:34px}.hero h1 .y{font-size:72px}}
+@media(max-width:1180px){.g{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:46px}}
 @media(max-width:860px){.w{padding:0 18px}.top .r1{grid-template-columns:1fr auto;height:auto;gap:6px 12px;padding-top:10px;padding-bottom:8px}.sr-box{grid-column:1/-1;order:3}.sr-box input{height:44px}.sr-box svg{top:11px}.logo{font-size:18px}.logo span{display:none}.tel{font-size:16px}.kbar .w{gap:20px}.kbar button{height:44px;font-size:15px}
-.hero .w{grid-template-columns:minmax(0,1fr)}.hero .tx{padding:26px 0 0}.hero h1{font-size:28px}.hero h1 .y{font-size:clamp(58px,18vw,76px);margin-left:-2px}.hero .chip{margin-top:12px}.hero .st{padding-top:16px}
-.main{padding-top:26px}.bar1{gap:2px 12px;margin-bottom:16px}.bar1 p{font-size:25px}.bar1 select{font-size:14.5px;border:0;width:auto;max-width:112px;padding:0}.fl{order:3;width:100%;overflow-x:auto;scrollbar-width:none;gap:18px;white-space:nowrap}.g{grid-template-columns:1fr 1fr;gap:30px 10px}.it .tt{font-size:15px}.it .pr{font-size:22px}
+.hero>.w{padding-top:34px}.hero h1{font-size:38px}.hero .s{font-size:17.5px;margin-top:12px}
+.main{padding-top:26px}.bar1{gap:2px 6px;margin-bottom:16px}.bar1 p{font-size:22px}.bar1 select{font-size:14.5px;border:0;width:auto;max-width:96px;padding:0}.bar1 p{white-space:nowrap}.fl{order:3;width:100%;overflow-x:auto;scrollbar-width:none;gap:18px;white-space:nowrap}.g{grid-template-columns:1fr 1fr;gap:30px 10px}.it .tt{font-size:15px}.it .pr{font-size:18.5px}
 .tray{transform:none;visibility:visible}.tray .w{height:70px;gap:8px;padding:0 14px}.tray ul,.tray p{display:none}.tray .b1,.tray .b2{flex:1;padding:0 8px}.tray .b1{flex:1.5}}
 @media(min-width:861px){.tray .b2{display:none}}
-@media(min-width:861px){.mf{display:none!important}}@media(max-width:860px){.tx .fn{display:none}.mf{margin:12px 0 18px}}
-.r1:has(.ptx){grid-template-columns:1fr minmax(0,420px) 1fr auto}.r1 .ptx{order:4;color:var(--pri)}@media(max-width:860px){.r1:has(.ptx){grid-template-columns:1fr auto auto}.r1 .ptx{order:0;border:0;padding:0;text-decoration:underline;text-underline-offset:4px}.r1 .tel{order:1;font-size:15px}.logo{font-size:16px;white-space:nowrap}}
+@media(min-width:861px){.mf{display:none!important}}@media(max-width:860px){.hero .fn{display:none}.mf{padding-top:16px;color:var(--mut)}}
+.r1:has(.ptx){grid-template-columns:1fr minmax(0,420px) 1fr auto}.r1 .ptx{order:4}@media(max-width:860px){.r1:has(.ptx){grid-template-columns:1fr auto auto}.r1 .ptx{order:0;border:0;padding:0;text-decoration:underline;text-underline-offset:4px}.r1 .tel{order:1;font-size:15px}.logo{font-size:16px;white-space:nowrap}}
 </style>
 </head><body>
-<div class="demo"><b>시안 A 쇼핑몰형</b><span>영업자 이름·번호는 보기용이고 전화·신청은 연결되지 않습니다</span><nav aria-label="다른 시안"><a href="../borama1/" aria-current="page" title="쇼핑몰형">A</a><a href="../boramb1/" title="우리 집">B</a><a href="../boramc1/" title="차례로 고르기">C</a><a href="../boramd1/" title="금액별 진열대">D</a><a href="../borame1/" title="담당자 명함">E</a><a class="ptn" href="https://sangjo-shop.sangjo-jeopsu.workers.dev/boram/dahye/partner.html">파트너 모집</a><script>addEventListener("DOMContentLoaded",function(){var c=document.querySelector(".hd [data-call],.top .tel,.nc .go"),a=document.createElement("a");a.href="https://sangjo-shop.sangjo-jeopsu.workers.dev/boram/dahye/partner.html";a.className="ptx";a.textContent="파트너 모집";c.insertAdjacentElement(c.classList.contains("go")?"afterend":"beforebegin",a);});</script></nav></div>
+<div class="demo"><b>시안 A 쇼핑몰형</b><span>영업자 이름·번호는 보기용이고 전화·신청은 연결되지 않습니다</span><nav aria-label="다른 시안"><a href="../borama1/" aria-current="page" title="쇼핑몰형">A</a><a href="../boramb1/" title="우리 집">B</a><a href="../boramc1/" title="차례로 고르기">C</a><a href="../boramd1/" title="금액별 진열대">D</a><a href="../borame1/" title="담당자 명함">E</a><a href="../boramf1/" title="고급">F</a><a class="ptn" href="https://sangjo-shop.sangjo-jeopsu.workers.dev/boram/dahye/partner.html">파트너 신청</a><script>addEventListener("DOMContentLoaded",function(){var c=document.querySelector(".hd [data-call],.top .tel,.nc .go"),a=document.createElement("a");a.href="https://sangjo-shop.sangjo-jeopsu.workers.dev/boram/dahye/partner.html";a.className="ptx";a.textContent="파트너 신청";c.insertAdjacentElement(c.classList.contains("go")?"afterend":"beforebegin",a);});</script></nav></div>
 <header class="top"><div class="w r1">
  <p class="logo">보람상조피플 가전결합<span>홍길동 매니저</span></p>
  <label class="sr-box"><span class="sr">가전 찾기</span><input id="q" type="search" placeholder="삼성 냉장고, 75인치" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></label>
  <button type="button" class="tel" data-call>010-0000-0000</button>
 </div><nav class="kbar" aria-label="품목"><div class="w" id="kb"></div></nav></header>
-<section class="hero ad"><div class="w"><div class="tx"><h1><span>보람상조 가전결합</span><span class="y">가입 접수처</span></h1><p class="chip">만기엔 낸 돈 100% 돌려받아요*</p><p class="fn">*200회를 모두 내고, 행사·부가서비스를 쓰지 않고, 만기 다음 달 이후 해약할 때. 1구좌 월 29,900원부터.<br>예·적금이 아닌 선불식 할부거래 상품. 60개월 안에 해지하면 남은 렌탈료 일시 납부. 만 24~74세 가입. 제품 이미지는 실제와 다를 수 있어요.</p></div><div class="st"><img src="https://rentalmallra.co.kr/img/room/ad_a.webp" alt="냉장고, TV, 세탁기, 로봇청소기, 안마의자" width="1460" height="960" fetchpriority="high"></div><p class="fn mf">*200회를 모두 내고, 행사·부가서비스를 쓰지 않고, 만기 다음 달 이후 해약할 때. 1구좌 월 29,900원부터.<br>예·적금이 아닌 선불식 할부거래 상품. 60개월 안에 해지하면 남은 렌탈료 일시 납부. 만 24~74세 가입. 제품 이미지는 실제와 다를 수 있어요.</p></div></section>
+<section class="hero sc"><div class="w"><h1>보람상조 가전결합<br>가입 접수처</h1><p class="s">만기엔 낸 돈 100% 돌려받아요*</p><p class="fn">*200회를 모두 내고, 행사·부가서비스를 쓰지 않고, 만기 다음 달 이후 해약할 때. 1구좌 월 29,900원부터.<br>예·적금이 아닌 선불식 할부거래 상품. 60개월 안에 해지하면 남은 렌탈료 일시 납부. 만 24~74세 가입. 제품 이미지는 실제와 다를 수 있어요.</p></div><img src="https://rentalmallra.co.kr/img/room/s_a.webp" alt="붉은 벽 앞에 놓인 세탁기, 건조기, 냉장고" width="2000" height="1080" fetchpriority="high"></section><p class="w fn mf">*200회를 모두 내고, 행사·부가서비스를 쓰지 않고, 만기 다음 달 이후 해약할 때. 1구좌 월 29,900원부터.<br>예·적금이 아닌 선불식 할부거래 상품. 60개월 안에 해지하면 남은 렌탈료 일시 납부. 만 24~74세 가입. 제품 이미지는 실제와 다를 수 있어요.</p>
 <main class="w main">
  <div class="bar1"><p id="cnt" aria-live="polite"></p><div class="fl" id="fg" role="group" aria-label="월 납입금"></div><label><span class="sr">브랜드</span><select id="fb"></select></label><label><span class="sr">정렬</span><select id="so"><option value="0">추천순</option><option value="1">낮은 납입금순</option><option value="2">높은 납입금순</option></select></label></div>
  <div class="g" id="g"></div><button type="button" class="more" id="mo">더 보기</button>
