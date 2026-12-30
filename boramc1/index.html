@@ -1,57 +1,45 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>보람상조피플 가전결합 | 홍길동 매니저 (시안 C)</title>
-<link rel="stylesheet" href="/fonts/pretendard.css"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap"><link rel="stylesheet" href="../boramdemo/core.css">
+<link rel="stylesheet" href="/fonts/pretendard.css"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"><link rel="stylesheet" href="../boramdemo/core.css">
 <style>
-:root{--f:Pretendard,system-ui,sans-serif;--fd:"Do Hyeon",Pretendard,sans-serif;--y:#ffd31a;--bg:#ffd31a;--paper:#fff;--ink:#17150c;--mut:#5b5642;--line:#ddd6bd;--pri:#17150c;--pri2:#3a3625;--on:#fff;--focus:#0b5fff;--br:6px;--dr:8px}
-body{padding-bottom:76px}
-.w{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
-h1,h2,.big{font-family:var(--fd);font-weight:400;letter-spacing:-.02em}
-.hd{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-top:20px;font-size:16.5px}.hd{white-space:nowrap}.hd b{font-weight:700}.hd button{font-weight:700;min-height:44px}
-.say{padding-top:40px;padding-bottom:30px}
-.big{font-size:clamp(33px,6vw,84px);line-height:1.5}
-.big .bl{font-family:inherit;display:inline-flex;align-items:center;gap:.18em;background:#fff;border-bottom:.07em solid var(--ink);padding:0 .22em;line-height:1.22;vertical-align:baseline;border-radius:.06em .06em 0 0;transition:background .15s}
-.big .bl:hover{background:#fff6cc}.big .bl[aria-expanded=true]{background:var(--ink);color:var(--y)}
-.big .bl .cut{height:.86em;width:auto;max-width:1.5em;object-fit:contain}.big .bl .frame{height:.8em;width:1em;object-fit:cover;border-radius:.08em}
-.big .off{color:#8a7a2a}
-.pk{background:#fff;padding:26px 28px 30px;border-radius:0 0 6px 6px;border-top:6px solid var(--ink)}
-.pk h2{font-size:27px;margin-bottom:16px}
-.ko{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
-.ko button{display:grid;justify-items:center;align-content:end;gap:8px;height:138px;padding:10px 4px 12px;border-radius:6px;font-weight:600;font-size:16.5px;text-align:center}.ko button:hover,.ko [aria-pressed=true]{background:var(--y)}
-.ko .cut{max-height:78px;max-width:104px;width:auto;height:auto}.ko .frame{width:98px;height:74px;object-fit:cover;border-radius:4px}.ko small{font-weight:500;font-size:14px;color:var(--mut)}
-.op{display:flex;flex-wrap:wrap;gap:10px}.op button{min-height:74px;padding:10px 24px;border:2px solid var(--ink);border-radius:6px;font-weight:700;font-size:21px;line-height:1.3}.op button span{display:block;font-size:15px;font-weight:500}.op button:hover:not(:disabled),.op [aria-pressed=true]{background:var(--y)}.op button:disabled{opacity:.38;cursor:not-allowed}
-.rs{background:#fff;padding:60px 0 72px}
-.rs h2{font-size:clamp(28px,3.6vw,46px);margin-bottom:26px}
-.li{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-.li>button{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center;padding:22px 0;border-top:2px solid var(--ink);min-height:210px}
-.li .cut{max-height:166px;max-width:180px;width:auto;height:auto;margin:0 auto;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.li .frame{width:180px;height:150px;object-fit:cover;border-radius:6px}.li button:hover .cut{transform:scale(1.05)}
-.li .n{font-size:17.5px;line-height:1.5}.li .n b{display:block;font:400 34px/1.2 var(--fd);margin-top:8px}.li .n small{font-size:15px;color:var(--mut)}
-.more{margin-top:26px;min-height:58px;padding:0 32px;border:2px solid var(--ink);border-radius:6px;font-weight:700}.more:hover{background:var(--y)}
-.tg{background:var(--ink);color:#fff;padding:84px 0}
-.tg .big{font-size:clamp(29px,4.6vw,62px);line-height:1.62}
-.tg .bl{background:var(--y);color:var(--ink);border-color:#fff}.tg .bl:hover{background:#ffe267}.tg .bl.no{background:#5b5642;color:#fff}
-.tg .an{display:inline-block;margin-top:14px;padding:.08em 0;color:var(--y)}.tg .an.no{color:#fff}
-.tg .hint{font-size:17px;margin-top:22px;color:#e6e0c8;max-width:68ch}
-.pr{padding:80px 0;background:var(--y)}.pr .w{display:grid;grid-template-columns:1fr 1.5fr;gap:56px}.pr h2,.qa h2,.ask h2{font-size:clamp(30px,3.6vw,46px)}
-.pr li{display:flex;align-items:baseline;gap:6px 26px;flex-wrap:wrap;border-top:2px solid var(--ink);padding:16px 0 20px;font-size:17.5px}.pr li b{font:400 46px/1.15 var(--fd);min-width:300px}
-.pr p{font-size:16.5px;margin-top:8px}
-.qa{background:#fff;padding:80px 0}.qa .w{display:grid;grid-template-columns:320px 1fr;gap:64px}.qa .w+.w{margin-top:72px}
-.ask{background:var(--y);padding:76px 0}.ask .w{display:grid;grid-template-columns:1fr minmax(0,520px);gap:56px}.ask p.l{font-size:18px;margin-top:12px}.ask .want{background:#fff}
-footer{background:#fff;padding:48px 0 60px;color:var(--mut)}footer .nm{color:var(--ink)}
-.bar{position:fixed;inset:auto 0 0;z-index:30;background:var(--ink);display:grid;grid-template-columns:1fr 1fr;height:68px}.bar button{color:#fff;font-weight:700;font-size:18px;text-align:center;outline-offset:-6px}.bar button+button{background:#fff;color:var(--ink);border-top:2px solid var(--ink)}.bar button:hover{text-decoration:underline;text-underline-offset:5px}
-@media(max-width:860px){.w{padding-left:18px;padding-right:18px}.hd{padding-top:8px;font-size:14.5px;letter-spacing:-.02em}.say{padding-top:22px;padding-bottom:18px}.big{line-height:1.56}.pk{padding:20px 14px 22px}.ko{grid-template-columns:repeat(3,1fr);gap:4px}.ko button{height:126px;font-size:15.5px}.ko small{display:block;line-height:1.3}.ko .cut{max-height:62px;max-width:84px}.ko .frame{width:80px;height:58px}.op button{flex:1 1 100%;min-height:64px}.op.br button{flex:1 1 40%}
-.li{grid-template-columns:1fr}.li>button{grid-template-columns:120px 1fr;gap:16px;min-height:150px;padding:16px 0}.li .cut{max-height:126px;max-width:116px}.li .frame{width:116px;height:100px}.li .n{font-size:16px}.li .n b{font-size:28px}.rs,.tg,.pr,.qa,.ask{padding:52px 0}.pr .w,.qa .w,.ask .w{grid-template-columns:1fr;gap:18px}.pr li b{font-size:36px;min-width:0;width:100%}.qa .w+.w{margin-top:48px}}
+:root{--f:"IBM Plex Sans KR",Pretendard,system-ui,sans-serif;--bg:#fff;--paper:#fff;--ink:#1b2430;--mut:#5d6672;--line:#dde1e6;--pri:#1f3a5f;--pri2:#2d5082;--on:#fff;--focus:#1f3a5f;--br:8px;--dr:12px;--tile:#ebeef1;--askbg:#f1f3f5;--h2w:500}
+.w{max-width:1320px;margin:0 auto;padding:0 36px}
+.say{padding-top:44px;padding-bottom:30px;display:flex;justify-content:space-between;align-items:end;gap:12px 48px}
+.say h1{font-size:40px;font-weight:500;letter-spacing:-.04em}.say p{font-size:16px;color:var(--mut)}
+.cf{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:48px;align-items:start}
+.stg{order:-1;position:sticky;top:92px}
+.stg .big{height:min(52vh,500px);min-height:340px;border-radius:12px;cursor:pointer}.stg .big .cut{max-height:84%;max-width:70%}
+.inf{display:grid;grid-template-columns:1fr auto;gap:4px 28px;align-items:center;padding-top:20px}.inf h2{font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.45;text-wrap:wrap}.inf p{font-size:15px;color:var(--mut)}.inf .won{font-size:27px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-top:4px}.ac{grid-row:1/4;grid-column:2;display:grid;gap:8px}
+.th{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:20px}.th button{border-radius:8px;overflow:hidden;border:1.5px solid transparent}.th .tl{aspect-ratio:1}.th [aria-pressed=true]{border-color:var(--ink)}.th button:hover:not([aria-pressed=true]){border-color:#aeb6c0}
+.th .mr{background:var(--tile);font-size:14px;font-weight:500;text-align:center}
+.opt fieldset{border:0;margin:0 0 34px;padding:0;min-width:0}.opt legend{font-size:19px;font-weight:500;letter-spacing:-.02em;padding:0;margin-bottom:12px}
+.ko{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ko button{border:1px solid var(--line);border-radius:8px;height:116px;padding:12px 4px 10px;display:grid;justify-items:center;align-content:space-between;font-size:14.5px;text-align:center;line-height:1.25}.ko .cut{height:58px;width:auto;max-width:72px;object-fit:contain}.ko .frame{width:70px;height:56px;object-fit:cover;border-radius:4px}
+.kt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.kt button,.bo button{border:1px solid var(--line);border-radius:8px;min-height:46px;padding:0 15px;font-size:15px}.kt .x2{border:0;padding:0 4px;color:var(--mut);text-decoration:underline;text-underline-offset:5px}
+.go{display:grid;gap:8px}.go button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:8px;min-height:60px;padding:0 20px;font-size:17px}.go span{font-size:14.5px;color:var(--mut)}
+.bo{display:flex;flex-wrap:wrap;gap:8px}
+.opt button:hover:not(:disabled){border-color:#8d97a4}.opt [aria-pressed=true]{border-color:var(--pri)!important;box-shadow:inset 0 0 0 1px var(--pri);font-weight:500}.opt button:disabled{color:#767d87;background:#f6f7f8;cursor:not-allowed}
+.cn{font-size:14.5px;color:var(--mut);line-height:1.7;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:1080px){.ko{grid-template-columns:repeat(3,1fr)}.th{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:860px){.w{padding:0 18px}.say{display:block;padding-top:26px;padding-bottom:20px}.say h1{font-size:28px}.say p{font-size:15px;margin-top:8px}
+.cf{grid-template-columns:minmax(0,1fr);gap:26px}.stg{order:0;position:static}.opt fieldset{margin-bottom:20px}.opt legend{font-size:17px;margin-bottom:9px}
+.ko{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.ko button{flex:0 0 88px;height:104px;font-size:14px}.ko .cut{height:48px}.ko .frame{height:48px;width:62px}
+.kt,.bo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:0 18px;white-space:nowrap}.kt button,.bo button{flex:none}
+.go{grid-template-columns:repeat(4,1fr);gap:6px}.go button{flex-direction:column;justify-content:center;min-height:58px;padding:0 2px;font-size:15px;letter-spacing:-.03em;line-height:1.35}.go .u{display:none}.go span{font-size:13.5px}.cn{display:none}
+.stg .big{height:270px;min-height:0}.inf{grid-template-columns:1fr;padding-top:16px}.ac{grid-row:auto;grid-column:1;margin-top:12px;grid-template-columns:1.5fr 1fr}.ac>*{padding:0 8px}.inf h2{font-size:18.5px}.inf .won{font-size:24px}.th{grid-template-columns:repeat(5,1fr);gap:6px}}
 </style>
 </head><body>
-<div class="demo"><b>시안 C 한 문장</b><span>영업자 이름·번호는 보기용이고 전화·신청은 연결되지 않습니다</span><nav aria-label="다른 시안"><a href="../borama1/" title="쇼핑몰형">A</a><a href="../boramb1/" title="우리 집">B</a><a href="../boramc1/" aria-current="page" title="한 문장">C</a><a href="../boramd1/" title="금액별 진열대">D</a><a href="../borame1/" title="담당자 명함">E</a></nav></div>
-<header class="w hd"><b>보람상조피플 가전결합</b><button type="button" data-call>홍길동 매니저 <span class="nb">010-0000-0000</span></button></header>
-<section class="w say"><h1 class="big" id="st"></h1></section>
-<div class="w"><div class="pk" id="pk"></div></div>
-<div class="w" style="padding-top:22px;padding-bottom:56px"><p style="font-size:15.5px;max-width:92ch">보람상조피플 가전결합 185종, 월 29,900원부터. 만기 200회를 모두 내고, 행사·부가서비스를 쓰지 않았고, 만기 다음 달 이후 해약을 신청하면 납입금을 100% 돌려받습니다. 세 조건을 모두 지켜야 합니다. 선불식 할부거래 결합상품이며 만 24~74세가 가입할 수 있습니다.</p></div>
-<section class="rs" id="rs" hidden><div class="w"><h2 id="rt" aria-live="polite"></h2><div class="li" id="li"></div><button type="button" class="more" id="mo"></button></div></section>
-<section class="tg"><div class="w"><h2 class="sr">환급 조건 확인</h2><p class="big" id="tg"></p><p class="hint">노란 칸을 눌러 바꿔 보세요. 세 가지가 모두 맞아야 렌탈 몫까지 포함한 납입금 전액을 돌려받습니다. 60개월 안에 해지하면 남은 렌탈료를 한 번에 내야 합니다.</p></div></section>
-<section class="pr"><div class="w"><div><h2>월 납입금은 세 가지뿐입니다</h2><p>렌탈료까지 합한 금액이고, 1회부터 200회까지 같습니다. 200회는 16년 8개월입니다.</p></div><ul><li><b>월 29,900원</b><span>1구좌, 200회 합계 598만원, 가전 52종</span></li><li><b>월 59,800원</b><span>2구좌, 200회 합계 1,196만원, 가전 82종</span></li><li><b>월 89,700원</b><span>3구좌, 200회 합계 1,794만원, 가전 51종</span></li></ul></div></section>
-<section class="qa"><div class="w"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>정말 납입금을 100% 돌려받나요?</summary><div class="an">세 가지 조건을 <b>모두</b> 충족하면 그동안 낸 납입금을 100% 환급받습니다. ① 행사·부가서비스 미사용 ② 만기 200회 완납 ③ 만기 익월 이후 해약 신청. 하나라도 빠지면 환급 대상이 아닙니다. 예금·투자 상품이 아니며 원금 보장이나 이자 수익을 제공하지 않습니다.</div></details><details><summary>렌탈료가 따로 더 나가나요?</summary><div class="an">아니요. 렌탈 기간(60개월) 동안은 출금이 상조 납입금과 가전 렌탈료 두 건으로 나뉘지만, 두 건을 합한 금액이 구좌별 월 납입금(1구좌 29,900원 · 2구좌 59,800원 · 3구좌 89,700원)과 같습니다. 61회차부터는 한 건으로 출금됩니다.</div></details><details><summary>몇 살까지 가입할 수 있나요?</summary><div class="an"><b>만 24세 이상 ~ 만 74세 이하</b>이면 가입할 수 있습니다. 신불자·개인회생은 절대 신청 불가입니다. 나이가 맞아도 신용 심사 결과에 따라 가입이 어려울 수 있어 상담 때 함께 확인해 드립니다.</div></details><details><summary>납부 기간이 너무 길지 않나요?</summary><div class="an">네, 200회(16년 8개월)로 깁니다. 처음 60회는 납입금 대부분이 가전 렌탈료로 나가고, 61회부터는 같은 금액이 상조 납입금으로 쌓입니다. 60개월 안에 해지하면 남은 렌탈료를 한 번에 내야 하므로, 5년 안에 해지할 가능성이 있으면 가입을 권하지 않습니다.</div></details><details><summary>중간에 해지하면 어떻게 되나요?</summary><div class="an">만기(200회) 전에 해지하면 납입금 100% 환급 대상이 아닙니다. 특히 가전 렌탈 60개월 의무납입기간 중에 해지하면 남은 렌탈료를 일시불로 부담해야 합니다. 기납입금 처리와 위약 조건은 계약서를 기준으로 합니다. 렌탈 60개월 동안 가전 소유권은 렌탈사에 있어 임의 재판매가 안 되며, 납입을 중단하면 채권추심과 신용도에 영향을 줄 수 있습니다.</div></details><details><summary>상조 서비스도 포함인가요?</summary><div class="an">네, 선불식 할부거래 결합상품으로 상조·부가서비스가 함께 들어 있습니다. 다만 이 서비스를 사용하면 만기 납입금 환급 대상에서 제외됩니다. 자세한 계약 성격은 상담 때 안내해 드립니다.</div></details><details><summary>가전은 언제, 어떻게 설치되나요?</summary><div class="an">상담과 계약이 끝나면 배송·설치가 진행됩니다. 제품별로 일정이 달라, 정확한 배송·설치 시점은 상담 때 안내해 드립니다.</div></details><details><summary>이미 보람상조에 가입했는데 상담받을 수 있나요?</summary><div class="an">이 사이트는 <b>신규 가입 상담 전용</b>이라, 이미 가입하신 고객님의 납입·해약·행사·정보 변경 문의는 상담해 드리지 않습니다. 가입하신 보람상조 고객센터(1588-7979)로 연락해 주세요.</div></details><details><summary>안전한가요? 원금은 보장되나요?</summary><div class="an">선수금의 50%가 한국상조공제조합을 통해 보전됩니다(할부거래법). 다만 예금자보호 대상 금융상품은 아니며 '100% 안전'이나 원금 보장을 뜻하지는 않습니다. 실제 계약 조건은 계약서를 기준으로 합니다.</div></details></div></div><div class="w"><h2>가입 전 꼭 확인하세요</h2><div class="nt"><ul>
+<div class="demo"><b>시안 C 차례로 고르기</b><span>영업자 이름·번호는 보기용이고 전화·신청은 연결되지 않습니다</span><nav aria-label="다른 시안"><a href="../borama1/" title="쇼핑몰형">A</a><a href="../boramb1/" title="우리 집">B</a><a href="../boramc1/" aria-current="page" title="차례로 고르기">C</a><a href="../boramd1/" title="금액별 진열대">D</a><a href="../borame1/" title="담당자 명함">E</a></nav></div>
+<div class="hdw"><header class="w hd"><b>보람상조피플 가전결합</b><button type="button" data-call>홍길동 매니저 <span class="nb">010-0000-0000</span></button><button type="button" class="b1" data-consult="">상담 신청</button></header></div>
+<section class="w say"><h1>가전, 금액, 브랜드 순서로 고르세요</h1><p>모두 185종, 월 29,900원부터</p></section>
+<main>
+<div class="w cf"><div class="opt" id="op"></div><div class="stg" id="sg"></div></div>
+<p class="w" style="margin-top:36px;font-size:14.5px;line-height:1.7;color:var(--mut)">만기 200회를 모두 내고, 행사·부가서비스를 쓰지 않았고, 만기 다음 달 이후 해약을 신청하면 납입금을 100% 돌려받습니다. 세 조건을 모두 지켜야 합니다. 선불식 할부거래 결합상품이며 만 24~74세가 가입할 수 있습니다.</p>
+<section class="sec"><div class="w"><div><h2>월 납입금은 세 가지입니다</h2><p class="ld">렌탈료까지 합한 금액이고, 1회부터 200회까지 같습니다. 200회는 16년 8개월입니다.</p></div><div><table class="tb"><thead><tr><th>구좌</th><th>월 납입금</th><th>200회 합계</th><th>가전</th></tr></thead><tbody><tr><td>1구좌</td><td><b>29,900원</b></td><td>598만원</td><td>52종</td></tr><tr><td>2구좌</td><td><b>59,800원</b></td><td>1,196만원</td><td>82종</td></tr><tr><td>3구좌</td><td><b>89,700원</b></td><td>1,794만원</td><td>51종</td></tr></tbody></table></div></div></section>
+<section class="sec"><div class="w"><div><h2>납입금을 돌려받는 조건</h2><p class="ld">60개월 안에 해지하면 남은 렌탈료를 한 번에 내야 합니다.</p></div><div><dl class="df"><div><dt>200회 모두 내기</dt><dd>정해진 200회 납입을 중단 없이 마쳐야 합니다.</dd></div><div><dt>행사·부가서비스 안 쓰기</dt><dd>장례(상조)·여행 등 행사와 부가서비스를 사용하지 않아야 합니다.</dd></div><div><dt>만기 다음 달부터 신청</dt><dd>만기가 지난 다음 달 이후에 해약을 신청해야 합니다.</dd></div></dl>
+<p class="sum">세 가지를 모두 지키면 렌탈 몫까지 포함한 납입금 전액을 돌려받습니다.</p></div></div></section>
+<section class="sec"><div class="w"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>정말 납입금을 100% 돌려받나요?</summary><div class="an">세 가지 조건을 <b>모두</b> 충족하면 그동안 낸 납입금을 100% 환급받습니다. ① 행사·부가서비스 미사용 ② 만기 200회 완납 ③ 만기 익월 이후 해약 신청. 하나라도 빠지면 환급 대상이 아닙니다. 예금·투자 상품이 아니며 원금 보장이나 이자 수익을 제공하지 않습니다.</div></details><details><summary>렌탈료가 따로 더 나가나요?</summary><div class="an">아니요. 렌탈 기간(60개월) 동안은 출금이 상조 납입금과 가전 렌탈료 두 건으로 나뉘지만, 두 건을 합한 금액이 구좌별 월 납입금(1구좌 29,900원 · 2구좌 59,800원 · 3구좌 89,700원)과 같습니다. 61회차부터는 한 건으로 출금됩니다.</div></details><details><summary>몇 살까지 가입할 수 있나요?</summary><div class="an"><b>만 24세 이상 ~ 만 74세 이하</b>이면 가입할 수 있습니다. 신불자·개인회생은 절대 신청 불가입니다. 나이가 맞아도 신용 심사 결과에 따라 가입이 어려울 수 있어 상담 때 함께 확인해 드립니다.</div></details><details><summary>납부 기간이 너무 길지 않나요?</summary><div class="an">네, 200회(16년 8개월)로 깁니다. 처음 60회는 납입금 대부분이 가전 렌탈료로 나가고, 61회부터는 같은 금액이 상조 납입금으로 쌓입니다. 60개월 안에 해지하면 남은 렌탈료를 한 번에 내야 하므로, 5년 안에 해지할 가능성이 있으면 가입을 권하지 않습니다.</div></details><details><summary>중간에 해지하면 어떻게 되나요?</summary><div class="an">만기(200회) 전에 해지하면 납입금 100% 환급 대상이 아닙니다. 특히 가전 렌탈 60개월 의무납입기간 중에 해지하면 남은 렌탈료를 일시불로 부담해야 합니다. 기납입금 처리와 위약 조건은 계약서를 기준으로 합니다. 렌탈 60개월 동안 가전 소유권은 렌탈사에 있어 임의 재판매가 안 되며, 납입을 중단하면 채권추심과 신용도에 영향을 줄 수 있습니다.</div></details><details><summary>상조 서비스도 포함인가요?</summary><div class="an">네, 선불식 할부거래 결합상품으로 상조·부가서비스가 함께 들어 있습니다. 다만 이 서비스를 사용하면 만기 납입금 환급 대상에서 제외됩니다. 자세한 계약 성격은 상담 때 안내해 드립니다.</div></details><details><summary>가전은 언제, 어떻게 설치되나요?</summary><div class="an">상담과 계약이 끝나면 배송·설치가 진행됩니다. 제품별로 일정이 달라, 정확한 배송·설치 시점은 상담 때 안내해 드립니다.</div></details><details><summary>이미 보람상조에 가입했는데 상담받을 수 있나요?</summary><div class="an">이 사이트는 <b>신규 가입 상담 전용</b>이라, 이미 가입하신 고객님의 납입·해약·행사·정보 변경 문의는 상담해 드리지 않습니다. 가입하신 보람상조 고객센터(1588-7979)로 연락해 주세요.</div></details><details><summary>안전한가요? 원금은 보장되나요?</summary><div class="an">선수금의 50%가 한국상조공제조합을 통해 보전됩니다(할부거래법). 다만 예금자보호 대상 금융상품은 아니며 '100% 안전'이나 원금 보장을 뜻하지는 않습니다. 실제 계약 조건은 계약서를 기준으로 합니다.</div></details></div></div></section>
+<section class="sec"><div class="w"><h2>가입 전 꼭 확인하세요</h2><div class="nt"><ul>
         <li><b>선불식 할부거래 상품입니다.</b> 예·적금이나 금융투자 상품이 아니며, 원금 보장이나 이자 수익을 제공하지 않습니다.</li>
         <li><b>지급 보증</b> — 한국상조공제조합을 통해 선수금의 50%가 보전됩니다. "100% 안전"이 아닌, 법정 보전 범위입니다.</li>
         <li><b>가전 소유권</b> — 렌탈 60개월 동안 소유권은 렌탈사에 유보됩니다. 60개월 의무납입기간 중 해지하면 남은 렌탈료를 일시불로 부담해야 합니다. 기간 중 임의 재판매는 불가하며, 납입 중단 시 채권추심 및 신용도에 영향을 줄 수 있습니다.</li>
@@ -61,19 +49,19 @@ footer{background:#fff;padding:48px 0 60px;color:var(--mut)}footer .nm{color:var
         <li><b>서비스 이용</b> — 가입 기간 중 장례 등 행사·부가서비스를 이용하면 잔여 납입금을 완납한 뒤 이용하며, 이용한 계약은 만기 환급 대상에서 제외됩니다.</li>
         <li>제품 이미지·구성·색상은 실제와 다를 수 있으며, 재고 상황에 따라 변경될 수 있습니다. 정확한 계약 조건은 계약서를 기준으로 합니다.</li>
       </ul></div></div></section>
-<section class="ask"><div class="w"><div><h2>상담 신청</h2><p class="l">이름과 번호만 남겨 주시면 맞는 가전과 조건을 안내해 드립니다. 상담만으로는 가입되지 않아요.</p></div><form class="fm" novalidate><p class="want" hidden></p><input type="hidden" name="product">
+<section class="ask" id="ask"><div class="w"><div><h2>상담 신청</h2><p class="ld">이름과 번호만 남겨 주시면 맞는 가전과 조건을 안내해 드립니다. 상담만으로는 가입되지 않습니다.</p></div><form class="fm" novalidate><p class="want" hidden></p><input type="hidden" name="product">
 <label>이름<input name="name" autocomplete="name" placeholder="성함"></label>
 <label>휴대폰 번호<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
 <label class="ag"><input type="checkbox" name="agree"><span>개인정보 수집·이용에 동의합니다 (필수)</span></label>
 <details><summary>동의 내용 보기</summary><ul><li>수집 항목: 이름, 휴대폰번호 (관심 상품, 신청한 페이지 주소, 신청 시각이 함께 기록됩니다)</li><li>이용 목적: 가전결합 멤버십 상담 연락</li><li>보유 기간: 접수일로부터 90일 보관 후 파기</li><li>동의를 거부할 수 있으나, 거부하면 온라인 상담 신청이 제한됩니다.</li></ul></details>
 <p class="who">가입 만 24~74세 · 신불자·개인회생은 절대 신청 불가</p>
 <button class="b1" type="submit">상담 신청</button><p class="msg" role="status"></p></form></div></section>
+</main>
 <footer><div class="w"><div class="ft"><p class="nm">홍길동 매니저</p><p>가입 상담 페이지입니다. 보람상조 공식 홈페이지가 아닙니다.</p>
 <p>상담 전화 010-0000-0000</p><p><button type="button" data-doc>이용약관</button> &nbsp; <button type="button" data-doc>개인정보처리방침</button></p><p class="disc">본 페이지는 보람상조피플 가전결합 멤버십(선불식 할부거래 결합상품)의 가입 상담용입니다. 상조 서비스 계약(보람상조피플(주))과 가전 렌탈(할부) 계약이 따로 체결됩니다.
       선수금은 한국상조공제조합을 통해 50% 범위에서 보전되며, 본 상품은 예금자보호 대상 금융상품이 아닙니다.
       가전은 렌탈(60개월, 소유권 유보) 방식이며, 만기 200회 완납·행사·부가서비스 미사용·만기 익월 이후 해약 신청 조건을 모두 충족할 때 납입금 100% 환급이 적용됩니다.
-      실제 계약 조건·수수료·위약금은 계약서를 기준으로 합니다.</p></div></div></footer>
-<div class="bar"><button type="button" data-call>전화하기</button><button type="button" id="bc" data-consult="">상담 신청</button></div>
+      실제 계약 조건·수수료·위약금은 계약서를 기준으로 합니다.</p></div></div></footer><div class="bar"><button type="button" class="b2" data-call>전화하기</button><button type="button" class="b1" id="bc" data-consult="">상담 신청</button></div>
 
 <template id="fmT"><form class="fm" novalidate><p class="want" hidden></p><input type="hidden" name="product">
 <label>이름<input name="name" autocomplete="name" placeholder="성함"></label>
@@ -85,33 +73,25 @@ footer{background:#fff;padding:48px 0 60px;color:var(--mut)}footer .nm{color:var
 <script src="../boramdemo/data.js"></script><script src="../boramdemo/core.js"></script>
 <script>
 (function(){
-var $=BR.$,P=BR.P,S={k:"",g:0,b:null},step=1,N=8,ok=[1,1,1];
-var ORD=["냉장고","김치냉장고","TV","세탁기","건조기","세탁기+건조기","의류관리기","에어컨","로봇청소기","무선청소기","안마의자","정수기","식기세척기","인덕션","음식물처리기","공기청정기","침대","식탁","소파","의료침대","빔프로젝터","냉난방기","반려동물","전기자전거","뷰티기기","제습기","욕실 환풍기","밥솥","커피머신"],rep={"냉장고":"109904","TV":"uPTVZ01357_01_0001","세탁기":"148200","건조기":"107119","김치냉장고":"130818","로봇청소기":"144306","에어컨":"149731","안마의자":"121861","무선청소기":"uPVAZ00091_01_0001","식기세척기":"127504"},kn=BR.kinds();
-function pic(k){return BR.cut(BR.by[rep[k]]||P.filter(function(p){return p.k===k;})[0],false);}
-function eul(w){if(w==="TV")return "를";if(/반려동물$/.test(w))return " 용품을";var c=w.charCodeAt(w.length-1)-44032;return c%28?"을":"를";}
-function list(o){o=Object.assign({},S,o);return P.filter(function(p){return (!o.k||p.k===o.k)&&(!o.g||p.g<=o.g)&&(!o.b||p.b===o.b);}).sort(function(a,b){return b.g-a.g;});}
-function bl(n,t,off){return '<button type="button" class="bl'+(off?" off":"")+'" data-s="'+n+'" aria-expanded="'+(step===n)+'">'+t+'</button>';}
-function draw(){
- $("#st").innerHTML="우리 집 "+bl(1,S.k?pic(S.k)+S.k:"어떤 가전",!S.k)+(S.k?eul(S.k):"을")+" 바꿀래요.<br>한 달에 "+bl(2,S.g?BR.WON[S.g]+"원":"얼마",!S.g)+"까지 내고,<br>브랜드는 "+bl(3,S.b===null?"고르기":S.b||"상관없어요",S.b===null)+(S.b?eul(S.b==="LG"?"지":S.b==="삼성"?"삼성":S.b).replace("를","로").replace("을","으로")+" 할게요.":(S.b===""?".":""));
- var h="";
- if(step===1)h='<h2>무엇을 바꾸고 싶으세요?</h2><div class="ko">'+ORD.map(function(k){return '<button type="button" data-k="'+k+'" aria-pressed="'+(S.k===k)+'">'+pic(k)+'<span>'+k+' <small>'+kn[k]+'종</small></span></button>';}).join("")+'</div>';
- if(step===2)h='<h2>한 달에 얼마까지 괜찮으세요?</h2><div class="op">'+[1,2,3].map(function(g){var n=list({g:g,b:null}).length;return '<button type="button" data-g="'+g+'" aria-pressed="'+(S.g===g)+'"'+(n?"":" disabled")+'>월 '+BR.WON[g]+'원<span>'+(n?S.k+" "+n+"종":"이 금액에는 없어요")+'</span></button>';}).join("")+'</div>';
- if(step===3){var bs={};list({b:null}).forEach(function(p){bs[p.b]=(bs[p.b]||0)+1;});h='<h2>좋아하는 브랜드가 있으세요?</h2><div class="op br"><button type="button" data-b="" aria-pressed="'+(S.b==="")+'">상관없어요<span>'+list({b:null}).length+'종 모두</span></button>'+Object.keys(bs).map(function(b){return '<button type="button" data-b="'+b+'" aria-pressed="'+(S.b===b)+'">'+b+'<span>'+bs[b]+'종</span></button>';}).join("")+'</div>';}
- $("#pk").innerHTML=h;$("#pk").hidden=!step;
- var l=S.k?list():[];$("#rs").hidden=!S.k;if(S.k){$("#rt").textContent=S.k+" "+l.length+"종이 있습니다";
- $("#li").innerHTML=l.slice(0,N).map(function(p){return '<button type="button" data-open="'+p.i+'">'+BR.cut(p)+'<span class="n">'+BR.esc(p.b+" "+p.t)+'<b>월 '+BR.WON[p.g]+'원</b><small>'+p.g+'구좌, 200회 합계 '+BR.TOT[p.g]+'</small></span></button>';}).join("");$("#mo").hidden=l.length<=N;$("#mo").textContent=(l.length-N)+"종 더 보기";}
- $("#bc").dataset.consult=S.k?S.k+(S.g?", 월 "+BR.WON[S.g]+"원까지":"")+(S.b?", "+S.b:""):"";}
-var T=[["모두 냈고","다 못 냈고"],["안 썼고","썼고"],["다음 달 이후에","전에"]];
-function tg(){function b(i){return '<button type="button" class="bl'+(ok[i]?"":" no")+'" data-t="'+i+'" aria-pressed="'+!!ok[i]+'">'+T[i][ok[i]?0:1]+'</button>';}
- var y=ok[0]&&ok[1]&&ok[2];$("#tg").innerHTML="200회를 "+b(0)+",<br>행사·부가서비스를 "+b(1)+",<br>만기 "+b(2)+" 해약을 신청하면<br><span class=\"an"+(y?"":" no")+"\" role=\"status\">"+(y?"낸 돈을 100% 돌려받습니다.":"100% 환급 대상이 아닙니다.")+"</span>";}
-document.addEventListener("click",function(e){var t=e.target.closest("[data-s],[data-k],[data-g],[data-b],[data-t],#mo");if(!t)return;var d=t.dataset,f=null;
- if(d.t){ok[d.t]^=1;tg();$('[data-t="'+d.t+'"]').focus({preventScroll:true});return;}
- if(t.id==="mo"){N+=12;return draw();}
- if(d.s){var n=+d.s;if(n>1&&!S.k)n=1;step=step===n&&S.k?0:n;f=n;}
- if(d.k){S.k=d.k;S.g=0;S.b=null;step=2;N=8;f=2;}if(d.g){S.g=+d.g;S.b=null;step=3;f=3;}if("b" in d){S.b=d.b;step=0;f=3;N=8;}
- draw();var el=$('[data-s="'+f+'"]');el.focus({preventScroll:true});
- var y=("b" in d?$("#rs"):$("#st")).getBoundingClientRect().top;if("b" in d){if(y>innerHeight*.6)scrollBy({top:y-innerHeight*.42,behavior:"smooth"});}else if(y<0)scrollBy({top:y-20,behavior:"smooth"});});
-draw();tg();
+var $=BR.$,P=BR.P,kn=BR.kinds(),S={k:BR.KO[0],g:0,b:""},cur=null,N=8,wide=false,TOP=8;
+function list(o){o=Object.assign({},S,o);return P.filter(function(p){return p.k===o.k&&(!o.g||p.g===o.g)&&(!o.b||p.b===o.b);}).sort(function(a,b){return (b===BR.rep(o.k))-(a===BR.rep(o.k));});}
+function bt(a,v,on,h,off){return '<button type="button" data-'+a+'="'+v+'" aria-pressed="'+on+'"'+(off?" disabled":"")+'>'+h+'</button>';}
+function opts(){var sc=["ko","kt","bo"].map(function(c){var e=$("."+c);return e?e.scrollLeft:0;});
+ var bs={};list({b:"",g:S.g}).forEach(function(p){bs[p.b]=(bs[p.b]||0)+1;});
+ $("#op").innerHTML='<fieldset><legend>가전</legend><div class="ko">'+BR.KO.slice(0,TOP).map(function(k){return bt("k",k,S.k===k,BR.cut(BR.rep(k),false)+'<span>'+k.replace("+","+<wbr>")+'</span>');}).join("")+'</div><div class="kt">'+(wide||BR.KO.indexOf(S.k)>=TOP?BR.KO.slice(TOP).map(function(k){return bt("k",k,S.k===k,k);}).join(""):'<button type="button" class="x2" id="wd">다른 가전 '+(BR.KO.length-TOP)+'가지 보기</button>')+'</div></fieldset>'
+ +'<fieldset><legend>월 납입금</legend><div class="go">'+[0,1,2,3].map(function(g){var n=list({g:g,b:""}).length;return bt("g",g,S.g===g,(g?'<b style="font-weight:inherit"><i class="u" style="font-style:normal">월 </i>'+BR.WON[g]+'<i class="u" style="font-style:normal">원</i></b>':"모두 보기")+'<span>'+(n?n+"종":"없음")+'</span>',!n);}).join("")+'</div></fieldset>'
+ +'<fieldset><legend>브랜드</legend><div class="bo">'+bt("b","",!S.b,"상관없음")+Object.keys(bs).map(function(b){return bt("b",b,S.b===b,b);}).join("")+'</div></fieldset>';
+ ["ko","kt","bo"].forEach(function(c,i){var e=$("."+c);if(e)e.scrollLeft=sc[i];});}
+function stage(){var l=list();if(l.indexOf(cur)<0)cur=l[0];var p=cur;
+ $("#sg").innerHTML='<div class="tl big" data-open="'+p.i+'">'+BR.cut(p,false)+'</div><div class="inf"><h2 aria-live="polite">'+BR.esc(p.b+" "+p.t)+'</h2><p class="won">월 '+BR.WON[p.g]+'원</p><p>'+p.g+'구좌, 200회 합계 '+BR.TOT[p.g]+'</p><div class="ac"><button type="button" class="b1" data-pid="'+p.i+'" data-consult="'+BR.esc(p.n)+'">이 가전 상담 신청</button><button type="button" class="b2" data-open="'+p.i+'">자세히 보기</button></div></div>'
+ +(l.length>1?'<div class="th">'+l.slice(0,l.length>N?N-1:N).map(function(q){return '<button type="button" data-p="'+q.i+'" aria-pressed="'+(q===p)+'" aria-label="'+BR.esc(q.n)+'"><span class="tl">'+BR.cut(q,false)+'</span></button>';}).join("")+(l.length>N?'<button type="button" class="mr" id="mr">'+(l.length-N+1)+'종<br>더</button>':"")+'</div>':"");
+ $("#bc").dataset.consult=p.n;}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-k],[data-g],[data-b],[data-p],#mr,#wd");if(!t)return;var d=t.dataset,q=null;
+ if(t.id==="mr"){N=99;return stage();}if(t.id==="wd"){wide=true;return opts();}
+ if(d.p){cur=BR.by[d.p];stage();$('[data-p="'+d.p+'"]').focus({preventScroll:true});return;}
+ N=8;if(d.k){S={k:d.k,g:0,b:""};cur=null;q='[data-k="'+d.k+'"]';}if("g" in d){S.g=+d.g;S.b="";q='[data-g="'+d.g+'"]';}if("b" in d){S.b=d.b;q='[data-b="'+d.b+'"]';}
+ opts();stage();$(q).focus({preventScroll:true});});
+opts();stage();
 })();
 </script>
 </body></html>

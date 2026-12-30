@@ -37,6 +37,13 @@ document.addEventListener("submit",function(e){var f=e.target;if(!f.matches(".fm
  if(d.length<10||d.length>11)return er("휴대폰 번호를 확인해 주세요.",h);
  if(!f.elements.agree.checked)return er("개인정보 수집·이용에 동의해 주세요.",f.elements.agree);
  m.className="msg";m.textContent="시안이라 전송되지 않았습니다. 실제 화면에서는 여기서 접수됩니다.";});
-window.BR={P:P,by:by,$:$,esc:esc,img:img,cut:cut,open:open,consult:consult,toast:toast,WON:WON,TOT:TOT,
+// 품목 차례와 대표 사진. 단종돼 없으면 그 품목의 첫 상품을 쓴다
+var KO=["냉장고","세탁기+건조기","TV","에어컨","김치냉장고","안마의자","로봇청소기","의류관리기","세탁기","건조기","무선청소기","정수기","식기세척기","인덕션","음식물처리기","공기청정기","침대","소파","식탁","의료침대","빔프로젝터","커피머신","밥솥","냉난방기","제습기","욕실 환풍기","뷰티기기","전기자전거","반려동물"],
+ REP={"냉장고":"109904","TV":"uPTVZ01357_01_0001","세탁기":"148240","건조기":"107119","세탁기+건조기":"148180","김치냉장고":"130818","로봇청소기":"144306","에어컨":"149731","안마의자":"115034","의류관리기":"139432","무선청소기":"uPVAZ00091_01_0001","식기세척기":"127504","정수기":"148942"};
+P.forEach(function(p){if(KO.indexOf(p.k)<0)KO.push(p.k);});KO=KO.filter(function(k){return P.some(function(p){return p.k===k;});});
+function rep(k){return by[REP[k]]&&by[REP[k]].k===k?by[REP[k]]:P.filter(function(p){return p.k===k;})[0];}
+// 여러 품목이 섞인 목록은 품목을 돌아가며 한 개씩, 대표 상품이 먼저
+function mix(l,ks){var o={},r=[],n=0;l.forEach(function(p){(o[p.k]=o[p.k]||[])[p===rep(p.k)?"unshift":"push"](p);});ks=ks||KO;for(;r.length<l.length&&n<l.length;n++)ks.forEach(function(k){if(o[k]&&o[k][n])r.push(o[k][n]);});return r;}
+window.BR={KO:KO,rep:rep,mix:mix,P:P,by:by,$:$,esc:esc,img:img,cut:cut,open:open,consult:consult,toast:toast,WON:WON,TOT:TOT,
  kinds:function(l){var o={};(l||P).forEach(function(p){o[p.k]=(o[p.k]||0)+1;});return o;}};
 })();
